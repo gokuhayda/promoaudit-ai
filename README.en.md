@@ -2,6 +2,8 @@
 
 ![PromoAudit AI. Discover. Cross-check. Verify. Prize draws, coupons, discounts and prices.](marca/card-en.png)
 
+*Question everything. Verify independently.*
+
 **A plugin that gives your AI the method and the calculator to investigate promotions in Brazil.**
 
 The AI you already use does the searching, reading and talking. PromoAudit adds investigation playbooks, exact arithmetic, evidence control and the official complaint channels. There is no server, account or tracking.
@@ -33,10 +35,10 @@ The AI you already use does the searching, reading and talking. PromoAudit adds 
 /plugin install promoaudit --marketplace gokuhayda/promoaudit-ai
 ```
 
-**Gemini CLI:** download `promoaudit-plugin-*.zip` from the releases page, unzip it and run:
+**Gemini CLI**
 
 ```bash
-gemini extensions install ./promoaudit
+gemini extensions install https://github.com/gokuhayda/promoaudit-ai
 ```
 
 **Codex**
@@ -46,7 +48,7 @@ codex plugin marketplace add gokuhayda/promoaudit-ai
 codex plugin add promoaudit@promoaudit-ai
 ```
 
-All three use [uv](https://docs.astral.sh/uv/) to start the local server; it fetches Python 3.11 if needed. Without uv the skills still work and the engine runs from the terminal. For other apps, see the [install guide](docs/INSTALAR.md), which says what was tested in each.
+All three use [uv](https://docs.astral.sh/uv/) to start the local server with pinned dependencies; it fetches Python 3.11 if needed. Without uv, or in Claude on the web and on mobile, the skill runs the same engine with plain Python. For other apps, see the [install guide](docs/INSTALAR.md), which says what was tested in each.
 
 **Terminal only**, with Python 3.10 or newer and no dependencies:
 

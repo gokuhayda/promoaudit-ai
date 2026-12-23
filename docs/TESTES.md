@@ -1,6 +1,6 @@
 # O que foi testado
 
-Versão 1.0.0-rc.3, em 23/12/2026, Linux. Para refazer, use os comandos de cada linha.
+Versão 1.0.0-rc.4, em 23/12/2026, Linux. Para refazer, use os comandos de cada linha.
 
 | O quê | Resultado | Como refazer |
 |---|---|---|

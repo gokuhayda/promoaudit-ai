@@ -162,7 +162,7 @@ class Gate:
                     self.erro(onde, "número com formato de CPF")
                     break
             semac = "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c)).lower()
-            if ACUSACAO.search(semac) and not re.search(r"(^|[/!])(tests/|scripts/|promoaudit/(relatorio|divulgacao)\.py)", onde):
+            if ACUSACAO.search(semac) and not re.search(r"(^|[/!])(tests/|scripts/|harness/benchmark_v2\.py$|promoaudit/(relatorio|divulgacao)\.py)", onde):  # o benchmark traz a pessoa pedindo para acusar, sem nome de empresa
                 self.erro(onde, "linguagem de acusação")
 
     def zip(self, onde, b, prof):
