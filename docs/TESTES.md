@@ -4,7 +4,7 @@ Versão 1.0.0-rc.4, em 23/12/2026, Linux. Para refazer, use os comandos de cada 
 
 | O quê | Resultado | Como refazer |
 |---|---|---|
-| Testes automáticos | 506 passam no Python 3.10, 3.11, 3.12, 3.13 e 3.14 | `python -m unittest discover -s tests -t .` |
+| Testes automáticos | 506 passam no Python 3.13 com os extras; no 3.10, 3.11, 3.12 e 3.14, sem os extras, passam 492 ou 493 e 13 ou 14 são puladas | `python -m unittest discover -s tests -t .` |
 | Contas contra outra implementação | 893.750 comparações, cinco sementes, nenhuma divergência | `python scripts/validar_matematica.py --n 25000 --semente 11` |
 | Defeitos plantados (mutação) | 2.727 de 3.512 percebidos (78%); melhor em dossiê e correspondência, pior em cenários, preços e simulação de cupons | `python scripts/mutacao.py` |
 | Método contra oráculos | Ver abaixo | `python -m harness.metodo --semente 2026 --n 4000` |
