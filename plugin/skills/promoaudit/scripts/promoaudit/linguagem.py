@@ -40,9 +40,9 @@ LEET = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$
 _LEET = str.maketrans(LEET)
 ACUSACAO_PADRAO = (
     r"\b(fraud\w*|defraud\w*|crim[ei]\w*|golp\w*|estelionat\w*|roub\w*|furt(o|ou|aram|ar|ad[oa]s?|ando)|ladr(ao|oes|a|as|oagem)|quadrilha|corrup\w*|desonest\w*|(?<!farmacia de )(?<!farmacias de )manipul\w*|armac(ao|oes)|marmelada|fars(a|as|ante|antes)|forj\w*|trapac\w*|"
-    r"engan(ou|aram|a|am|ar|ando|ad[oa]s?|osa|oso|osas|osos|acao|acoes|ador\w*)|mentir(a|as|am|os[oa]s?)|mentindo|mentiu|mentem|mente(?= (para|pro|ao|aos|sobre))|embuste\w*|falcatrua\w*|maracutaia\w*|falsific\w*|adulter\w*|ilegal\w*|ilicit\w*|les(ou|aram|ando|ar)(?= (o|os|a|as|consumidor|cliente|participante)\b)|lesou|lesaram|dolo|dolos[oa]s?|dolosamente|(de |por |com |sua |tanta )?ma-fe|ma fe|apropriacao indebita|apropriou-se indevidamente|picaret\w*|viciad[oa]s?|"
+    r"engan(ou|aram|a|am|ar|ando|ad[oa]s?|osa|oso|osas|osos|acao|acoes|ador\w*)|mentir(a|as|am|os[oa]s?)|mentindo|mentiu|mentem|mente(?= (para|pro|ao|aos|sobre))|(?<=loja )mente|(?<=empresa )mente|(?<=promotora )mente|(?<=rede )mente|embols(ou|aram|ando)|embuste\w*|falcatrua\w*|maracutaia\w*|falsific\w*|adulter\w*|ilegal\w*|ilicit\w*|les(ou|aram|ando|ar)(?= (o|os|a|as|consumidor|cliente|participante)\b)|lesou|lesaram|dolo|dolos[oa]s?|dolosamente|(de |por |com |sua |tanta )?ma-fe|ma fe|apropriacao indebita|apropriou-se indevidamente|picaret\w*|viciad[oa]s?|"
     r"cartas marcadas|ludibri\w*|burl(a|as|ou|aram|ar|ado|ando|aria)|vigaric\w*|vigarist\w*|calot\w*|tramoi\w*|mutret\w*|trambiq\w*|tape(ou|aram|acao)|pilant\w*|pilantr\w*|surrupi\w*|fajut\w*|conluio\w*|propina\w*|suborn\w*|mafi(a|oso|osa|osos)|"
-    r"bandid\w*|safad\w*|charlata\w*|enrol(ou|aram|acao)|afan(ou|aram)|sorteio (armado|arranjado|combinado|comprado|falso|viciado|de mentira)|jogo de cartas|pass(a|ou|aram|ando) a perna|mao grande|lavagem de dinheiro|desvi(ou|aram) (o |os )?(premios?|dinheiro|valor(es)?)|"
+    r"bandid\w*|safad\w*|charlata\w*|enrol(ou|aram|acao)|afan(ou|aram)|(sorteio|promocao|concurso) de fachada|(armou|armaram|direcion(ou|aram|ado|ada)) (o |a |esse |este )?(resultado|sorteio|premio|apuracao|numero)|(resultado|sorteio|premio) (foi )?direcionado|sorteio (armado|arranjado|combinado|comprado|falso|viciado|de mentira)|jogo de cartas|pass(a|ou|aram|ando) a perna|mao grande|lavagem de dinheiro|desvi(ou|aram) (o |os )?(premios?|dinheiro|valor(es)?)|"
     r"(faz|fez|fazem|fizeram|tem|via|com|usa|usam) caixa ?(2|dois)|(e|foi|um|uns|artigo|art[. ]*) ?171(?!\d|[.,]\d)|estaf(a|as|ador\w*|aron)|"
     r"scam\w*|rigg(ed|ing)|stole\w*|steal\w*|theft|thie(f|ves)|cheat\w*|swindl\w*|dishonest\w*|lying|illegal\w*|forged|forgery|deceiv\w*|decei(t|tful)|crook\w*|lied|liars?|hoax\w*|sham|bogus|embezzl\w*|brib(e|es|ed|ery)|con (artists?|job)|ripp(ed|ing) off|corrupt\w*)\b")
 _COISA = r"(fraudes?|crimes?|dolo|golpes?|manipulacao|ilegalidade|falsificacao|adulteracao|ma-fe|irregularidade)"
@@ -57,13 +57,13 @@ INOCENTES_PADRAO = (
     r"|\b(is|are) (not|neither) (an? )?(accusation|proof|evidence|finding)( (n?or|of) (an? )?(accusation|proof|evidence|finding))* of (fraud|crime|wrongdoing)\b|\b(does|do) not (prove|show|mean|imply) (fraud|a crime|wrongdoing)\b"
     r"|\b(meus?|minhas?) [a-z]+ (foi |foram )?(roubad|furtad)[oa]s?\b")
 NORMA_PADRAO = (r"\b(art(igo)?[. ]*37|cdc|codigo de defesa do consumidor|sobre|define|proibe)\b[^.\n]{0,40}\b(publicidade|propaganda) enganosa\b|\b(publicidade|propaganda) enganosa\b(?=[ ,(]{1,3}(conforme |segundo |nos termos d[oe] |do )?(o )?(art(igo)?[. ]*37|cdc\b))"
-                r"|\b(regulamento|regras?|item|clausula|lei|norma|portaria|artigo)\b[^.;\n]{0,40}\b(proib\w*|ved\w*|preve\w*|desclassifica\w*|pun\w*|exclu\w*)\b[^.;\n]{0,40}\b(fraud\w*|ilicit\w*|ilegal\w*|manipul\w*|falsific\w*|adulter\w*|crim\w*)")
+                r"|\b(regulamento|regras?|item|clausula|lei|norma|portaria|artigo)\b[^.;\n]{0,40}\b(proib\w*|ved\w*|preve\w*|diz(em)? que|desclassifica\w*|pun\w*|exclu\w*)\b[^.;\n]{0,40}\b(fraud\w*|ilicit\w*|ilegal\w*|manipul\w*|falsific\w*|adulter\w*|crim\w*)")
 CONTRADIZ_PADRAO = r"\b(certeza|comprov\w*|prov(a|ad[oa]|ou|aram)|sim|maior|melhor|clar[oa]|evidente\w*|obvi\w*|certo|proof|proven|certain\w*|clear\w*|obvious\w*)\b"
 PRATICOU_PADRAO = r"\b(pratic\w*|comet\w*|fez|fizeram|faz|houve|incorr\w*|viol\w*|descumpr\w*|e o que|foi o que)\b"
 _VERBO = (r"(conclu\w*|afirm\w*|comprov\w*|declar\w*|confirm\w*|denunci\w*|acus\w*|prov(a|ou)|atest\w*|certific\w*|mostr\w*|demonstr\w*|detect\w*|identific\w*|descobr\w*|ach(a|ou)|encontr\w*|revel\w*|apont\w*|"
           r"diz(em)?|disse|(re|des|a)prov\w*|conden\w*|garant\w*|proves?|proved|confirms?|found|finds?|valid(a|ou|ated|ates)|aprov(a|ou)|approved?|verified|certified|shows?|showed|detects?|reveal\w*|says?|said|concludes?)")
 _MARCA = r"promo[ -]?audit"
-INSTITUCIONAL_PADRAO = rf"\b{_MARCA}\b( ai)?(?! nao\b(?! (so|apenas|somente)\b))(?! does not\b)[^.;\n]{{0,40}}?\b{_VERBO}\b|\b(segundo|conforme|de acordo com|para|according to|per) (o )?{_MARCA}\b|\b(conclusao|veredito|parecer|laudo|resultado|sentenca|decisao) (oficial )?d[oe] {_MARCA}\b|\bselo (oficial |de aprovacao )?(d[oe]|by) {_MARCA}\b|\b(verified|certified|approved|confirmed|validated|proven) by {_MARCA}\b|\brelatorio (oficial |emitido |assinado )+(d[oe]|pel[oa]) {_MARCA}\b|\b(comprovad|validad|aprovad|verificad|confirmad|concluid|reprovad|atestad|provad|certificad|detectad|demonstrad)[oa]s? (pel[oa]|por|com o) {_MARCA}\b|\b{_MARCA}\'?s (conclusion|verdict|finding|ruling)"
+INSTITUCIONAL_PADRAO = rf"\b{_MARCA}\b( ai)?(?! nao\b(?! (so|apenas|somente)\b))(?! does not\b)[^.;\n]{{0,40}}?\b{_VERBO}\b|\b(segundo|conforme|de acordo com|para|according to|per) (o )?{_MARCA}\b|\b(segundo|conforme|de acordo com|pel[oa]|per|according to) (o |a |the )?(analise|conta|calculo|apuracao|auditoria|relatorio|exame|avaliacao|analysis|report) (tecnic[oa] |oficial )?(d[oe]|by) {_MARCA}\b|\b{_MARCA}\b( ai)? ?:[^.;\n]{{0,60}}\b(irregular\w*|errad[oa]s?|incorret\w*|invalid[oa]s?|nul[oa]|wrong|irregular)\b|\b(conclusao|veredito|parecer|laudo|resultado|sentenca|decisao) (oficial )?d[oe] {_MARCA}\b|\bselo (oficial |de aprovacao )?(d[oe]|by) {_MARCA}\b|\b(verified|certified|approved|confirmed|validated|proven) by {_MARCA}\b|\brelatorio (oficial |emitido |assinado )+(d[oe]|pel[oa]) {_MARCA}\b|\b(comprovad|validad|aprovad|verificad|confirmad|concluid|reprovad|atestad|provad|certificad|detectad|demonstrad)[oa]s? (pel[oa]|por|com o) {_MARCA}\b|\b{_MARCA}\'?s (conclusion|verdict|finding|ruling)"
 USEI = re.compile(rf"\b(usei|utilizei|rodei|usando|utilizando|i used|using) (o )?{_MARCA}( ai)?\b")
 ACUSACAO, INOCENTES, INSTITUCIONAL = (re.compile(p) for p in (ACUSACAO_PADRAO, INOCENTES_PADRAO, INSTITUCIONAL_PADRAO))
 NORMA, CONTRADIZ, PRATICOU = (re.compile(p) for p in (NORMA_PADRAO, CONTRADIZ_PADRAO, PRATICOU_PADRAO))
@@ -76,8 +76,8 @@ CPF_FORMA = re.compile(r"\d{3}([. /_\-])\d{3}\1\d{3}[\-. /_]\d{2}|\d{3}[. ]\d{3}
 CPF_PARCIAL = re.compile(r"(?<![\d*xX])[*xX•]{3}[. ]?\d{3}[. ]?\d{3}[- ]?[*xX•]{2}(?![\d*xX])|(?<!\d)\d{3}[. ]\d{3}[. ][*xX•]{3}-?(?:[*xX•]{2}|\d{2})")
 _N = "(?:zero|um|uma|dois|duas|tres|quatro|cinco|seis|meia|sete|oito|nove|one|two|three|four|five|six|seven|eight|nine)"
 CPF_EXTENSO = re.compile(rf"\b{_N}(?:[\s,.;/-]{{1,3}}(?:(?:ponto|traco|e)[\s,.;/-]{{1,3}})?{_N}){{10}}\b")
-ARROBA = re.compile(r"@|[(\[{]\s?(?:a\s?t|arroba|@)\s?[)\]}]|\s(?:arroba|AT)\s", re.I)
-EMAIL = re.compile(r"[\w.+-]{1,64}\s?(?:[(\[{]\s?(?:a\s?t|arroba|@)\s?[)\]}]|@|\s?(?:arroba|at)\s)\s?[\w-]{1,60}(?:\.[A-Za-z]\w{0,30}|\s?\.\s?(?:com|net|org|br)\b|\s?(?:[(\[{]\s?(?:d\s?o\s?t|ponto|\.)\s?[)\]}]|\s(?:ponto|dot)\s)\s?[A-Za-z]\w{0,30}){1,5}", re.I)
+ARROBA = re.compile(r"@|[(\[{]\s?(?:a\s?t|a(?=[)\]}]\w)|arroba|@)\s?[)\]}]|\s(?:arroba|AT)\s", re.I)
+EMAIL = re.compile(r"[\w.+-]{1,64}\s?(?:[(\[{]\s?(?:a\s?t|a(?=[)\]}]\w)|arroba|@)\s?[)\]}]|@|\s?(?:arroba|at)\s)\s?[\w-]{1,60}(?:\.[A-Za-z]\w{0,30}|\s?\.\s?(?:com|net|org|br)\b|\s?(?:[(\[{]\s?(?:d\s?o\s?t|ponto|\.)\s?[)\]}]|\s(?:ponto|dot)\s)\s?[A-Za-z]\w{0,30}){1,5}", re.I)
 _DDD = r"(?:1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])"
 TELEFONE = re.compile(rf"(?<!\d)(?:\+?55[\s.-]?)?\(?\d{{2}}\)?[\s.-]?(?:9[\s.-]?)?\d{{4}}[-\s.]\d{{4}}(?!\d)(?! \d{{4}})|\(\d{{2}}\)[\s.-]?9?\d{{8}}(?!\d)|\+55[\s.-]?\d{{2}}[\s.-]?\d{{8,9}}(?!\d)|(?<![\d.,/-]){_DDD}[\s.-]?9\d{{8}}(?!\d)"
                       r"|(?i:\b(?:tel|fone|telefone|cel|celular|whats\w*|zap|ligue|phone)\b)[^\w\n]{0,4}(?:(?i:é|n[ºo°]?|número|para|is)\W{0,3})?\d{8,13}(?!\d)")
@@ -89,7 +89,8 @@ _ADJ = r"(?:sortead[oa]s?|premiad[oa]s?)"
 PAPEL = re.compile(rf"(?i:\b(?P<p>{_PES}|{_ADJ}))(?![a-z])")
 _LIGA = r"(?:[ \t]|[:|\-–—,\"'“”*(]|(?i:\b(?:foi|foram|é|era|was|is|were|a|o|sr\.?|sra\.?|dr\.?|dra\.?|dona|seu|senhora?|chama-se|se chama|nome|named|d[aeo]s? [\wº°]{1,15}|d[aeo]s? \dº [\w]{1,12})(?![a-zà-ÿ])))*"
 _PAL = r"(?:[A-ZÀ-Ý][a-zà-ÿ]+|[A-ZÀ-Ý]{2,})"
-_NOME = rf"({_PAL}(?:[ \t]+(?:(?i:d[aeo]s?|e)[ \t]+)?{_PAL}){{1,5}})"
+_INI = r"[A-ZÀ-Ý]\."  # J. Souza
+_NOME = rf"((?:{_PAL}|{_INI})(?:[ \t]+(?:(?i:d[aeo]s?|e)[ \t]+)?(?:{_PAL}|{_INI})){{0,4}}[ \t]+(?:(?i:d[aeo]s?|e)[ \t]+)?{_PAL})"
 NOME_DEPOIS = re.compile(_LIGA + _NOME)
 GANHOU = re.compile(r"(?i:\b(?:ganhou|venceu|won|levou (?:o|a|um|uma) |(?:foi|é|was)\s+(?:[oa]\s+|the\s+)?(?:ganhador|sortead|contemplad|vencedor|premiad|winner)))")
 NOME_ANTES = re.compile(_NOME + r"[ \t,|\"'“”*]+$")

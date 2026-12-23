@@ -7,8 +7,8 @@
   const SOLTAS = /(?<![a-z0-9@$!])(?:[a-z0-9@$!][\W_]{1,3}(?=[a-z0-9@$!](?![a-z0-9@$!]))){3,60}[a-z0-9@$!](?![a-z0-9@$!])/g;
   const CPF = new RegExp(`(?<!\\d)\\d{3}${ENTRE}{0,3}\\d{3}${ENTRE}{0,3}\\d{3}${ENTRE}{0,3}\\d{2}(?!\\d)|(?<!\\d)\\d(?:${ENTRE}{1,2}\\d){10}(?!\\d)`, "gu");
   const CPF_FORMA = /^(?:\d{3}([. /_\-])\d{3}\1\d{3}[\-. /_]\d{2}|\d{3}[. ]\d{3}[. ]\d{3}[- ]?\d{2}|\d{9}-\d{2})$/;
-  const ARROBA = /@|[([{]\s?(?:a\s?t|arroba|@)\s?[)\]}]|\s(?:arroba|AT)\s/gi;
-  const EMAIL = new RegExp(`[${W}.+-]{1,64}\\s?(?:[([{]\\s?(?:a\\s?t|arroba|@)\\s?[)\\]}]|@|\\s?(?:arroba|at)\\s)\\s?[${W}-]{1,60}(?:\\.[A-Za-z][${W}]{0,30}|\\s?\\.\\s?(?:com|net|org|br)(?![${W}])|\\s?(?:[([{]\\s?(?:d\\s?o\\s?t|ponto|\\.)\\s?[)\\]}]|\\s(?:ponto|dot)\\s)\\s?[A-Za-z][${W}]{0,30}){1,5}`, "iu");
+  const ARROBA = /@|[([{]\s?(?:a\s?t|a(?=[)\]}][\p{L}\p{N}_])|arroba|@)\s?[)\]}]|\s(?:arroba|AT)\s/giu;
+  const EMAIL = new RegExp(`[${W}.+-]{1,64}\\s?(?:[([{]\\s?(?:a\\s?t|a(?=[)\\]}][${W}])|arroba|@)\\s?[)\\]}]|@|\\s?(?:arroba|at)\\s)\\s?[${W}-]{1,60}(?:\\.[A-Za-z][${W}]{0,30}|\\s?\\.\\s?(?:com|net|org|br)(?![${W}])|\\s?(?:[([{]\\s?(?:d\\s?o\\s?t|ponto|\\.)\\s?[)\\]}]|\\s(?:ponto|dot)\\s)\\s?[A-Za-z][${W}]{0,30}){1,5}`, "iu");
   const DDD = "(?:1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])", INI = `(?<![${W}])`, FIM = `(?![${W}])`;
   const i = p => [...p].map(c => c.toLowerCase() !== c.toUpperCase() ? `[${c.toLowerCase()}${c.toUpperCase()}]` : c).join(""), ou = ps => ps.map(i).join("|");
   const TELEFONE = new RegExp(`(?<!\\d)(?:\\+?55[\\s.-]?)?\\(?\\d{2}\\)?[\\s.-]?(?:9[\\s.-]?)?\\d{4}[\\-\\s.]\\d{4}(?!\\d)(?! \\d{4})|\\(\\d{2}\\)[\\s.-]?9?\\d{8}(?!\\d)|\\+55[\\s.-]?\\d{2}[\\s.-]?\\d{8,9}(?!\\d)|(?<![\\d.,/\\-])${DDD}[\\s.-]?9\\d{8}(?!\\d)|${INI}(?:${ou(["tel", "fone", "telefone", "cel", "celular", "zap", "ligue", "phone"])}|${i("whats")}[${W}]*)${FIM}[^${W}\\n]{0,4}(?:(?:${ou(["é", "número", "para", "is"])}|[nN][ºo°]?)[^${W}]{0,3})?\\d{8,13}(?!\\d)`, "gu");
@@ -17,7 +17,7 @@
   const PES = `(?:${i("ganhador")}(?:[aA]|[eE][sS]|[aA][sS]|\\([aA]\\))?|${i("contemplad")}[oaOA][sS]?(?:\\([aA]\\))?|${i("vencedor")}(?:[aA]|[eE][sS]|[aA][sS])?|${i("winner")}[sS]?)`;
   const ADJ = `(?:${i("sortead")}[oaOA][sS]?|${i("premiad")}[oaOA][sS]?)`, PAPEL = new RegExp(`${INI}(${PES}|${ADJ})(?![a-z])`, "gu"), SO_PES = new RegExp(`^${PES}$`, "u");
   const LIGA = `(?:[ \\t]|[:|\\-–—,"'“”*(]|${INI}(?:${ou(["foi", "foram", "é", "era", "was", "is", "were", "a", "o", "senhora", "senhor", "chama-se", "se chama", "nome", "named"])}|${i("sr")}\\.?|${i("sra")}\\.?|${i("dr")}\\.?|${i("dra")}\\.?|${ou(["dona", "seu"])}|[dD][aeoAEO][sS]? [${W}º°]{1,15}|[dD][aeoAEO][sS]? \\d[ºO] [${W}]{1,12})(?![a-zà-ÿ]))*`;
-  const PAL = "(?:[A-ZÀ-Ý][a-zà-ÿ]+|[A-ZÀ-Ý]{2,})", NOME = `(${PAL}(?:[ \\t]+(?:(?:[dD][aeoAEO][sS]?|[eE])[ \\t]+)?${PAL}){1,5})`;
+  const PAL = "(?:[A-ZÀ-Ý][a-zà-ÿ]+|[A-ZÀ-Ý]{2,})", INI1 = "[A-ZÀ-Ý]\\.", LIG = "(?:(?:[dD][aeoAEO][sS]?|[eE])[ \\t]+)?", NOME = `((?:${PAL}|${INI1})(?:[ \\t]+${LIG}(?:${PAL}|${INI1})){0,4}[ \\t]+${LIG}${PAL})`;
   const DEPOIS = new RegExp(LIGA + NOME, "yu"), ANTES = new RegExp(NOME + `[ \\t,|"'“”*]+$`, "u");
   const GANHOU = new RegExp(`${INI}(?:${ou(["ganhou", "venceu", "won"])}|${i("levou ")}(?:[oaOA]|[uU][mM][aA]?) |(?:${ou(["foi", "é", "was"])})\\s+(?:[oaOA]\\s+|${i("the")}\\s+)?(?:${ou(["ganhador", "sortead", "contemplad", "vencedor", "premiad", "winner"])}))`, "gu");
   const PREMIO = new RegExp(`${INI}(?:${i("pr")}[eêEÊ]${i("mio")}|${i("ve")}[iíIÍ]${i("culo")}|${ou(["carro", "moto", "casa", "sorteio", "prize", "car"])})${FIM}[^.;\\n]{0,40}?${INI}(?:${ou(["para", "pra", "ao", "à", "to", "com", "de"])})\\s+(?:[oaOA] |${i("sr")}\\.? |${i("sra")}\\.? |${i("dona")} )?${NOME}`, "gu");

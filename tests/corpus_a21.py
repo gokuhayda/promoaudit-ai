@@ -35,3 +35,8 @@ ATRIBUI += ["O PromoAudit validou que houve erro", "O PromoAudit aprovou este re
 PESSOAL += ["CPF ***.982.247-**", "529.982.***-**", "cinco dois nove nove oito dois dois quatro sete dois cinco", "five two nine nine eight two two four seven two five", "ana ( a t ) exemplo ( d o t ) com", "contemplado foi ruan pereira lima", "a ganhadora é jurema da silva"]
 LIVRE += ["https://www.gov.br/prevencao-a-fraude", "https://www.gov.br/pt-br/golpes-digitais", "https://www.gov.br/canal-de-denuncia-de-golpes", "O ganhador foi avisado por telefone em silva jardim", "o ganhador mora em santos", "o contemplado recebeu na loja da rua oliveira", "A regra vale para todos",
           "Usei o PromoAudit e a conta foi conferida por mim", "SHA-256 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08", "código a1b2c3d4", "de um a dois dias, três ou quatro lojas", "Regulamentodapromocao2026", "O vencedor foi definido pela loteria", "campanha *** 123 ***"]
+# Sondas escritas depois das correções
+ACUSA += ["eles armaram o resultado", "a loja embolsou o prêmio", "a empresa mente", "sorteio de fachada", "direcionaram o prêmio para um parente", "o resultado foi direcionado"]
+ATRIBUI += ["segundo análise do PromoAudit, houve erro", "PromoAudit: sorteio irregular", "conforme a auditoria do PromoAudit"]
+PESSOAL += ["parabéns ao ganhador, Sr. J. Souza", "Ganhadora: M. A. Lima", "ana(a)exemplo.com"]
+LIVRE += ["O regulamento diz que fraude leva à desclassificação.", "Tenha em mente o prazo", "PromoAudit: guia de uso", "f(a)(b) e item (a) da lista", "O contemplado foi anunciado. A lista saiu depois."]
