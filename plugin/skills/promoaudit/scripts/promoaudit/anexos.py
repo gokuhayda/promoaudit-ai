@@ -37,7 +37,10 @@ def _decodificar(b):
     try:
         return b.decode("utf-8")
     except UnicodeDecodeError:
-        return b.decode("latin-1")
+        t = b.decode("latin-1")
+        if sum(c < " " and c not in "\t\n\r\f" for c in t) * 100 > len(t):  # compactado ou cifrado não é texto antigo
+            raise NaoLido("arquivo binário")
+        return t
 
 
 def _zip(b, fundo):
@@ -106,10 +109,7 @@ def texto_de(nome, b, fundo=0):
         return _rtf(_decodificar(b))
     if e == ".eml":
         return _eml(b, fundo)
-    t = _decodificar(b)
-    if e in TEXTO or not e or re.search(r"\w", t[:200]):
-        return _tags(t)
-    raise NaoLido("não é lido por dentro")
+    return _tags(_decodificar(b))
 
 
 def conferir(arquivos):
