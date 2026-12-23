@@ -27,7 +27,7 @@ class Conhecimento(unittest.TestCase):
                 self.assertTrue(hasattr(getattr(importlib.import_module(mod), cls), m), t)
             for parte in x["codigo"].split("; "):
                 arq, _, nomes = parte.partition(": ")
-                fonte = (RAIZ / "plugin/promoaudit" / arq).read_text(encoding="utf-8")
+                fonte = (RAIZ / "plugin/skills/promoaudit/scripts/promoaudit" / arq).read_text(encoding="utf-8")
                 for n in filter(None, nomes.split(", ")):
                     self.assertRegex(fonte, rf"(?m)^(def {re.escape(n)}\(|{re.escape(n)} = )", f"{x['id']}: {n}")
 

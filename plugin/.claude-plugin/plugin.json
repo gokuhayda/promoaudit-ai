@@ -1,6 +1,7 @@
 {
   "name": "promoaudit",
-  "version": "1.0.0-rc.3",
+  "displayName": "PromoAudit AI",
+  "version": "1.0.0-rc.4",
   "description": "Audite sorteios, cupons, descontos e preços no Brasil com a sua IA: pesquisa adaptativa, cálculo exato e canais oficiais.",
   "author": {
     "name": "Éric G. R. Sena",
@@ -22,14 +23,8 @@
       "command": "uv",
       "args": [
         "run",
-        "--no-project",
-        "--python",
-        ">=3.11",
-        "--with",
-        "mcp>=2.4,<3",
-        "--with",
-        "pypdf>=7.3,<8",
-        "python",
+        "--frozen",
+        "--script",
         "${CLAUDE_PLUGIN_ROOT}/servidor.py"
       ]
     }

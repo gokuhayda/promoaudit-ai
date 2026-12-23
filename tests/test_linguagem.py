@@ -98,7 +98,7 @@ class Barreira(unittest.TestCase):
     def test_saida_nova_precisa_ser_declarada(self):
         """Função que devolve texto pronto para terceiros e não está em SAIDAS reprova aqui."""
         chaves, achados = {"rascunho", "mensagem", "cartao", "relatorio", "previa"}, set()
-        for p in (RAIZ / "plugin/promoaudit").glob("*.py"):
+        for p in (RAIZ / "plugin/skills/promoaudit/scripts/promoaudit").glob("*.py"):
             for f in [n for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
                 ks = {k.value for d in ast.walk(f) if isinstance(d, ast.Dict) for k in d.keys if isinstance(k, ast.Constant)}
                 ks |= {n.slice.value for n in ast.walk(f) if isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Store) and isinstance(n.slice, ast.Constant)}

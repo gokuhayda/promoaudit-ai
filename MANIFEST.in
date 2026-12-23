@@ -1,9 +1,9 @@
-graft plugin/promoaudit
 graft plugin/skills
 graft plugin/rules
 graft plugin/.claude-plugin
 graft plugin/.codex-plugin
-include plugin/*.json plugin/*.md plugin/servidor.py plugin/LICENSE
+include plugin/*.json plugin/*.md plugin/servidor.py plugin/servidor.py.lock plugin/LICENSE
+include gemini-extension.json
 graft tests
 graft harness
 graft scripts

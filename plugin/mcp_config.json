@@ -4,14 +4,8 @@
       "command": "uv",
       "args": [
         "run",
-        "--no-project",
-        "--python",
-        ">=3.11",
-        "--with",
-        "mcp>=2.4,<3",
-        "--with",
-        "pypdf>=7.3,<8",
-        "python",
+        "--frozen",
+        "--script",
         "${PLUGIN_ROOT}/servidor.py"
       ]
     }

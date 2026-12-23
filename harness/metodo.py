@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin")]
+sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin/skills/promoaudit/scripts")]
 
 from harness import quest as hq  # noqa: E402
 from promoaudit import metodo  # noqa: E402

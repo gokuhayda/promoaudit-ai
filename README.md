@@ -2,6 +2,8 @@
 
 ![PromoAudit AI. Descubra. Cruze. Verifique. Sorteios, cupons, descontos e preços.](marca/banner.png)
 
+*Question everything. Verify independently.*
+
 **Um plugin que dá à sua IA o método e a calculadora para investigar promoções no Brasil.**
 
 A IA que você já usa pesquisa, lê e conversa. O PromoAudit acrescenta roteiros de investigação, contas exatas, controle de evidências e os canais oficiais. Não há servidor, conta nem rastreamento.
@@ -35,10 +37,8 @@ A IA que você já usa pesquisa, lê e conversa. O PromoAudit acrescenta roteiro
 
 **Gemini CLI**
 
-Baixe `promoaudit-plugin-*.zip` na página de versões, descompacte e rode:
-
 ```bash
-gemini extensions install ./promoaudit
+gemini extensions install https://github.com/gokuhayda/promoaudit-ai
 ```
 
 **Codex**
@@ -48,7 +48,7 @@ codex plugin marketplace add gokuhayda/promoaudit-ai
 codex plugin add promoaudit@promoaudit-ai
 ```
 
-Os três usam o [uv](https://docs.astral.sh/uv/) para abrir o servidor local. Ele baixa o Python 3.11 se faltar. Sem o uv, as skills continuam valendo e o motor roda pelo terminal.
+Os três usam o [uv](https://docs.astral.sh/uv/) para abrir o servidor local, com dependências em versão exata. Ele baixa o Python 3.11 se faltar. Sem o uv, ou no Claude do navegador e do celular, a skill roda o mesmo motor só com Python.
 
 **Claude Desktop, ChatGPT, Antigravity, Cursor e modelos locais:** veja [docs/INSTALAR.md](docs/INSTALAR.md), que diz o que foi testado em cada um.
 
@@ -75,7 +75,7 @@ Uma diferença entre números não prova irregularidade. Uma coincidência tamb�
 - Possível irregularidade deve ser levada às autoridades competentes.
 - Nenhuma denúncia ou acusação é publicada automaticamente.
 
-Leia a [política de divulgação responsável](docs/politicas/RESPONSIBLE_DISCLOSURE_POLICY.md).
+Leia a [política de divulgação responsável](docs/politicas/RESPONSIBLE_DISCLOSURE_POLICY.md) e a [de privacidade](docs/politicas/PRIVACY_POLICY.md).
 
 ## Aprenda jogando
 

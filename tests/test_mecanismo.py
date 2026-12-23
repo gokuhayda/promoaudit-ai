@@ -204,7 +204,7 @@ class Nomes(unittest.TestCase):
         self.assertFalse(set(APELIDOS) & set(COMANDOS))
         for n in ("cenarios", "contrafactual", "condicoes-necessarias", "engenharia-reversa", "equidade", "concentracao", "sensibilidade", "contradicoes", "contraevidencias", "documentos-necessarios", "refutar", "dossie", "falabr", "prontidao-protocolo",
                   "scenarios", "counterfactual", "necessary-conditions", "reverse-engineering", "fairness", "concentration", "sensitivity", "contradictions", "counter-evidence", "needed-documents", "refute", "dossier", "filing-readiness"):
-            p = subprocess.run([sys.executable, "-m", "promoaudit", n, "--help"], cwd=RAIZ / "plugin", capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+            p = subprocess.run([sys.executable, "-m", "promoaudit", n, "--help"], cwd=RAIZ / "plugin/skills/promoaudit/scripts", capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
             self.assertEqual(p.returncode, 0, n)
 
 

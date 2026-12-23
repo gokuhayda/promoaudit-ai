@@ -16,7 +16,7 @@ from math import comb
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin")]
+sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin/skills/promoaudit/scripts")]
 from promoaudit import busca, estatistica as est, logica_comercial as lc, mecanismo as mec, ofertas, precos, regras  # noqa: E402
 from tests import oraculo  # noqa: E402
 

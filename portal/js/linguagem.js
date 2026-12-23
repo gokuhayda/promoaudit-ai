@@ -1,5 +1,5 @@
 /* Espelho da barreira de linguagem. Os padrões vêm de dados/linguagem.json, gerado do Python na montagem.
-   A igualdade de decisão com plugin/promoaudit/linguagem.py é testada em tests/test_linguagem.py. */
+   A igualdade de decisão com plugin/skills/promoaudit/scripts/promoaudit/linguagem.py é testada em tests/test_linguagem.py. */
 (function (raiz) {
   "use strict";
   const MAXIMO = 200000, W = "\\p{L}\\p{N}_";

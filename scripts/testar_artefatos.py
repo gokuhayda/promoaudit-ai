@@ -49,15 +49,15 @@ def main():
                         quebrados.append((n, a))
         r["links_quebrados_no_zip"] = quebrados
         zipfile.ZipFile(um("promoaudit-skill-*.zip")).extractall(t / "s")
-        motor = t / "s/promoaudit/motor"
-        r["skill"] = {"roda": py(sys.executable, "-I", "-c", f"import sys;sys.path.insert(0,{str(motor)!r});from promoaudit.cli import main;main(['desafio'])", cwd=t).returncode == 0,
-                      "referencias": len(list((t / "s/promoaudit/referencias").glob("*.md")))}
+        motor = t / "s/promoaudit/scripts"
+        r["skill"] = {"roda": py(sys.executable, "-I", str(motor / "rodar.py"), "desafio", cwd=t).returncode == 0,
+                      "referencias": len(list((t / "s/promoaudit/references").glob("*.md")))}
         zipfile.ZipFile(next((R.parent / "candidatos").glob("*.mcpb"))).extractall(t / "m")
 
         async def mcpb():
             from mcp import Client, StdioServerParameters
             from mcp.client.stdio import stdio_client
-            async with Client(stdio_client(StdioServerParameters(command="uv", args=["run", "--directory", str(t / "m"), "servidor.py"], env={**os.environ, "PROMOAUDIT_PASTA": str(t)}))) as c:
+            async with Client(stdio_client(StdioServerParameters(command="uv", args=["run", "--frozen", "--script", str(t / "m/servidor.py")], env={**os.environ, "PROMOAUDIT_PASTA": str(t)}))) as c:
                 n = len((await c.list_tools()).tools)
                 x = await c.call_tool("price_intelligence", {"acao": "desconto-real", "dados": {"habitual": "100", "anunciado": "250", "promocional": "120"}})
                 return n, "-20" in json.dumps(x.model_dump(mode="json"))

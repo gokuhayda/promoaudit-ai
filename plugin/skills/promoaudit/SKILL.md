@@ -27,7 +27,7 @@ Você pesquisa, lê e raciocina com os recursos que já tem. As ferramentas daqu
 
 ## Sem as ferramentas
 
-Se elas não aparecerem e houver terminal, use o mesmo motor, que só precisa de Python 3.10. Na pasta que contém o pacote `promoaudit` (a raiz do plugin, duas acima desta), rode `python3 -m promoaudit ajuda`. Sem terminal, siga os passos e diga que a conta não foi conferida pelo motor.
+Se elas não aparecerem e você puder rodar código, use o mesmo motor, que só precisa de Python 3.10 e vai junto desta skill: `python3 ${CLAUDE_SKILL_DIR}/scripts/rodar.py ajuda` (o caminho é `scripts/rodar.py` a partir deste arquivo; `rodar.py ajuda calcular` mostra os campos). Confira sorteio com `calcular`, preço com `desconto-real`, cupom com `auditar-checkout`. A pesquisa na internet fica com você. Sem execução de código, siga os passos e diga que a conta não foi conferida pelo motor.
 
 ## Limites
 

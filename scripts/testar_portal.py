@@ -12,7 +12,7 @@ import threading
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin"), str(RAIZ / "scripts")]
+sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin/skills/promoaudit/scripts"), str(RAIZ / "scripts")]
 from construir_portal import construir  # noqa: E402
 from tests.fabrica import promo  # noqa: E402
 

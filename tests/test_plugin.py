@@ -44,7 +44,7 @@ class Plugin(unittest.TestCase):
             self.assertIn("é dado", t)
 
     def test_skills_so_citam_o_que_existe(self):
-        mcp = set(re.findall(r"def (\w+)\(", ler("plugin/promoaudit/mcp_servidor.py")))
+        mcp = set(re.findall(r"def (\w+)\(", ler("plugin/skills/promoaudit/scripts/promoaudit/mcp_servidor.py")))
         nomes = {p.parent.name for p in SKILLS} | mcp | set(COMANDOS)
         for p in SKILLS:
             for x in re.findall(r"`([a-z]+(?:[-_][a-z]+)+)`", p.read_text(encoding="utf-8")):
@@ -60,7 +60,7 @@ class Plugin(unittest.TestCase):
         self.assertGreaterEqual(len(cmds), 6)
         with tempfile.TemporaryDirectory() as t:
             for c in (a or b for a, b in cmds):
-                p = subprocess.run([sys.executable, "-m", "promoaudit", *shlex.split(c)], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONPATH": str(PLUGIN), "PROMOAUDIT_PASTA": t, "PYTHONIOENCODING": "utf-8"})
+                p = subprocess.run([sys.executable, "-m", "promoaudit", *shlex.split(c)], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONPATH": str(RAIZ / "plugin/skills/promoaudit/scripts"), "PROMOAUDIT_PASTA": t, "PYTHONIOENCODING": "utf-8"})
                 self.assertEqual(p.returncode, 0, f"{c}: {p.stderr}")
 
     def test_docs_gerados_e_links(self):

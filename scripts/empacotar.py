@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(RAIZ / "plugin"), str(RAIZ / "scripts")]
+sys.path[:0] = [str(RAIZ / "plugin/skills/promoaudit/scripts"), str(RAIZ / "scripts")]
 from construir_portal import construir  # noqa: E402
 from promoaudit import __version__ as V  # noqa: E402
 
@@ -20,8 +20,8 @@ DATA = (2026, 1, 1, 0, 0, 0)
 FORA = {"__pycache__", ".DS_Store"}
 P = RAIZ / "plugin"
 # Lista fechada: arquivo fora dela derruba o empacotamento.
-PLUGIN = [".claude-plugin", ".codex-plugin", "plugin.json", "mcp.json", "mcp_config.json", "rules", "gemini-extension.json", "GEMINI.md", "skills", "promoaudit", "servidor.py", "LICENSE"]
-EXTRAS = ["docs/politicas", "README.md", "README.en.md", "SECURITY.md"]
+PLUGIN = [".claude-plugin", ".codex-plugin", "plugin.json", "mcp.json", "mcp_config.json", "rules", "gemini-extension.json", "GEMINI.md", "skills", "servidor.py", "servidor.py.lock", "README.md", "LICENSE"]
+EXTRAS = ["docs/politicas", "README.en.md", "SECURITY.md"]
 
 
 def arquivos(p):
@@ -71,46 +71,47 @@ def conferir_plugin():
         raise SystemExit(f"arquivos não previstos em plugin/: {sobra}")
 
 
+def travadas():
+    """[(nome, versão)] do arquivo de versões exatas do servidor."""
+    import re
+    return re.findall(r'(?m)^name = "([^"]+)"\nversion = "([^"]+)"', (P / "servidor.py.lock").read_text(encoding="utf-8"))
+
+
 def skill_unica():
     """Uma skill só, com as demais como referência e o motor junto. Para agentes que aceitam skill e não plugin."""
+    s = {f"promoaudit/{k}": v for k, v in coletar(["scripts"], base=P / "skills/promoaudit").items() if not k.endswith("mcp_servidor.py")}
     t = (P / "skills/promoaudit/SKILL.md").read_text(encoding="utf-8")
-    s = {}
     for p in sorted((P / "skills").glob("*/SKILL.md")):
         n = p.parent.name
         if n != "promoaudit":
-            t = t.replace(f"`{n}`", f"`referencias/{n}.md`")
-            s[f"promoaudit/referencias/{n}.md"] = p.read_text(encoding="utf-8").split("\n---\n", 1)[1].lstrip().encode()
-    t = t.replace("Na pasta que contém o pacote `promoaudit` (a raiz do plugin, duas acima desta), rode", "Na pasta `motor` desta skill, rode")
-    s["promoaudit/SKILL.md"] = t.encode()
-    s["promoaudit/LICENSE"] = (RAIZ / "LICENSE").read_bytes()
-    for k, v in coletar(["promoaudit"]).items():
-        if not k.endswith("mcp_servidor.py"):
-            s["promoaudit/motor/" + k] = v
-    pol = coletar(["docs/politicas"], base=RAIZ)
-    s.update({"promoaudit/motor/" + k: v for k, v in pol.items()})
+            t = t.replace(f"`{n}`", f"`references/{n}.md`")
+            s[f"promoaudit/references/{n}.md"] = p.read_text(encoding="utf-8").split("\n---\n", 1)[1].lstrip().encode()
+    s["promoaudit/SKILL.md"], s["promoaudit/LICENSE"] = t.encode(), (RAIZ / "LICENSE").read_bytes()
+    s.update({"promoaudit/references/politicas/" + Path(k).name: v for k, v in coletar(["docs/politicas"], base=RAIZ).items()})
     return s
+
+
+def so_skills():
+    """Plugin sem servidor, com uma skill que leva o motor: é o que o portal da OpenAI aceita sem servidor remoto."""
+    m = json.loads((P / "plugin.json").read_text(encoding="utf-8"))
+    return {"plugin.json": (json.dumps(m, ensure_ascii=False, indent=2) + "\n").encode(), "LICENSE": (RAIZ / "LICENSE").read_bytes(), "README.md": (P / "README.md").read_bytes(), "assets/icon.png": (P / ".claude-plugin/icon.png").read_bytes()} | {f"skills/{k}": v for k, v in skill_unica().items()}
 
 
 def mcpb():
     p = json.loads((P / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     m = {"manifest_version": "0.4", "name": "promoaudit", "display_name": "PromoAudit AI", "version": p["version"], "description": p["description"], "author": p["author"],
          "homepage": p["homepage"], "license": "MIT", "icon": "icon.png", "keywords": p["keywords"],
-         "server": {"type": "uv", "entry_point": "servidor.py", "mcp_config": {"command": "uv", "args": ["run", "--directory", "${__dirname}", "servidor.py"], "env": {"PROMOAUDIT_PASTA": "${user_config.pasta}"}}},
+         "server": {"type": "uv", "entry_point": "servidor.py", "mcp_config": {"command": "uv", "args": ["run", "--frozen", "--script", "${__dirname}/servidor.py"], "env": {"PROMOAUDIT_PASTA": "${user_config.pasta}"}}},
          "user_config": {"pasta": {"type": "directory", "title": "Pasta de trabalho", "description": "Onde ficam regulamentos, relatórios e a base local. O servidor só lê e grava aqui.", "required": True, "default": "${HOME}/Documents"}},
          "compatibility": {"platforms": ["darwin", "win32", "linux"], "runtimes": {"python": ">=3.11"}}}
-    toml = f'[project]\nname = "promoaudit-mcpb"\nversion = "{V}"\nrequires-python = ">=3.11"\ndependencies = ["mcp>=2.4,<3", "pypdf>=7.3,<8", "tzdata; platform_system == \'Windows\'"]\n\n[tool.uv]\npackage = false\n'
-    return coletar(["promoaudit"]) | {"manifest.json": json.dumps(m, ensure_ascii=False, indent=2).encode(), "pyproject.toml": toml.encode(), "servidor.py": (P / "servidor.py").read_bytes(),
-                                      "icon.png": (RAIZ / "marca/logo-512.png").read_bytes(), "LICENSE": (RAIZ / "LICENSE").read_bytes()}
+    return coletar(["skills/promoaudit/scripts", "servidor.py", "servidor.py.lock"]) | {"manifest.json": json.dumps(m, ensure_ascii=False, indent=2).encode(), "icon.png": (RAIZ / "marca/logo-512.png").read_bytes(), "LICENSE": (RAIZ / "LICENSE").read_bytes()}
 
 
 def sbom(saida):
-    comp = [{"type": "library", "name": n, "version": v, "licenses": [{"license": {"id": lic}}], "scope": "optional", "purl": f"pkg:pypi/{n}"} for n, v, lic in
-            (("mcp", ">=2.4,<3", "MIT"), ("pypdf", ">=7.3,<8", "BSD-3-Clause"), ("opentimestamps-client", ">=0.8,<1", "LGPL-3.0-or-later"), ("tzdata", "*", "Apache-2.0"))]
-    for c in comp:
-        c["versionRange"] = c.pop("version")
-    d = {"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1, "metadata": {"component": {"type": "application", "name": "promoaudit-ai", "version": V, "licenses": [{"license": {"id": "MIT"}}]}},
-         "components": [{k: v for k, v in c.items() if k != "versionRange"} | {"properties": [{"name": "promoaudit:faixa", "value": c["versionRange"]}]} for c in comp]}
-    (saida / "sbom.cdx.json").write_text(json.dumps(d, indent=2) + "\n")
+    lic = json.loads((RAIZ / "scripts/licencas.json").read_text(encoding="utf-8"))
+    comp = [{"type": "library", "name": n, "version": v, "scope": "optional", "purl": f"pkg:pypi/{n}@{v}", **({"licenses": [{"expression": lic[n]}]} if n in lic else {"properties": [{"name": "promoaudit:licenca", "value": "não conferida: só entra em outro sistema"}]})} for n, v in travadas()]
+    d = {"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1, "metadata": {"component": {"type": "application", "name": "promoaudit-ai", "version": V, "licenses": [{"license": {"id": "MIT"}}]}}, "components": comp}
+    (saida / "sbom.cdx.json").write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
@@ -128,8 +129,12 @@ def main():
         zipar(saida / f"promoaudit-portal-{V}.zip", {a.relative_to(site).as_posix(): a.read_bytes() for a in arquivos(site)})
     zipar(saida / f"promoaudit-plugin-{V}.zip", ligar(coletar(PLUGIN, "promoaudit/") | coletar(EXTRAS, "promoaudit/", RAIZ)))
     zipar(saida / f"promoaudit-skill-{V}.zip", skill_unica())
+    gem = coletar(PLUGIN) | coletar(["docs/politicas"], base=RAIZ)
+    for so in ("darwin", "linux", "win32"):  # o Gemini CLI procura o arquivo do sistema, com o manifesto na raiz
+        zipar(saida / f"{so}.promoaudit.zip", ligar(gem, ""))
+    zipar(candidatos / f"promoaudit-openai-skills-{V}.zip", ligar(so_skills(), ""))
     zipar(candidatos / f"promoaudit-{V}.mcpb", mcpb())  # fora da versão até ser testado no Claude Desktop
-    (candidatos / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(candidatos.glob("*.mcpb"))))
+    (candidatos / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(candidatos.iterdir()) if p.name != "SHA256SUMS"))
     sbom(saida)
     linhas = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in sorted(saida.iterdir())]
     (saida / "SHA256SUMS").write_text("\n".join(linhas) + "\n")

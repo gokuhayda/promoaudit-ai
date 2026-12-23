@@ -1,6 +1,6 @@
 # SPEC: raciocínio inverso, cenários e equidade
 
-Código em `plugin/promoaudit/mecanismo.py`. Comandos: `condicoes-necessarias`, `cenarios`, `documentos-necessarios`, `equidade`, `sensibilidade`. No agente: `reproduce_draw` com `analise`.
+Código em `plugin/skills/promoaudit/scripts/promoaudit/mecanismo.py`. Comandos: `condicoes-necessarias`, `cenarios`, `documentos-necessarios`, `equidade`, `sensibilidade`. No agente: `reproduce_draw` com `analise`.
 
 ## Condições necessárias
 

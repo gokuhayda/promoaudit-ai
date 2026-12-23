@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "plugin"))
+sys.path.insert(0, str(RAIZ / "plugin/skills/promoaudit/scripts"))
 from promoaudit.comandos import COMANDOS  # noqa: E402
 
 GRUPOS = {"radar": "Cadastro de promoções", "auditoria": "Auditoria e investigação", "evidencia": "Evidências", "juridico": "Direitos e canais", "ofertas": "Cupons e ofertas", "precos": "Preços",

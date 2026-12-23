@@ -71,7 +71,7 @@ def _teto():
 
 
 def avaliar(pasta, mod, fonte):
-    alvo = pasta / f"plugin/promoaudit/{mod}.py"
+    alvo = pasta / f"plugin/skills/promoaudit/scripts/promoaudit/{mod}.py"
     original = alvo.read_bytes()
     alvo.write_text(fonte, encoding="utf-8")
     amb = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
@@ -94,7 +94,7 @@ def main():
     p.add_argument("--json")
     p.add_argument("--modulos", nargs="*", choices=list(MODULOS), default=list(MODULOS))
     a = p.parse_args()
-    arv = {m: ast.parse((RAIZ / f"plugin/promoaudit/{m}.py").read_text(encoding="utf-8")) for m in a.modulos}
+    arv = {m: ast.parse((RAIZ / f"plugin/skills/promoaudit/scripts/promoaudit/{m}.py").read_text(encoding="utf-8")) for m in a.modulos}
     todos = [(m, x) for m in a.modulos for x in pontos(arv[m])]
     sorte = random.Random(a.semente).sample(todos, min(a.amostra, len(todos)))
     n = os.cpu_count() or 1

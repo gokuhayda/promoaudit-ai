@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin")]
+sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin/skills/promoaudit/scripts")]
 
 from promoaudit import metodo, quest  # noqa: E402
 
@@ -68,7 +68,7 @@ def cego(alvo, termos):
 def main(a):
     if a[:1] == ["gerar"] and len(a) == 2:
         fonte = json.loads(Path(a[1]).read_text(encoding="utf-8"))
-        destino = RAIZ / "plugin" / "promoaudit" / "dados" / "trilha.json"
+        destino = RAIZ / "plugin/skills/promoaudit/scripts" / "promoaudit" / "dados" / "trilha.json"
         destino.write_text(json.dumps(quest.gerar(fonte), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         erros = quest.validar(quest.carregar())
     elif a == ["validar"]:

@@ -58,7 +58,7 @@ class F03F04Plugin(unittest.TestCase):
 
     def test_os_tres_manifestos_chamam_o_mesmo_servidor(self):
         a = [json.loads((PLUGIN / f).read_text(encoding="utf-8"))["mcpServers"]["promoaudit"]["args"][:-1] for f in ("mcp.json", "mcp_config.json", "gemini-extension.json")]
-        self.assertTrue(a[0] == a[1] == a[2])
+        self.assertTrue(a[0] == a[1] == a[2] == ["run", "--frozen", "--script"])
 
 
 class F07Classe(unittest.TestCase):
@@ -243,9 +243,9 @@ class F14F16EOutros(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             r = executar("real-discount", {"usual": "100", "advertised": "250", "promo_price": "120"}, Contexto(pasta=Path(t)))
             self.assertEqual(r["desconto_real"], -20.0)
-            p = subprocess.run([sys.executable, "-m", "promoaudit", "real-discount", "--usual", "100", "--advertised", "250", "--promo-price", "120", "--json"], cwd=PLUGIN, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PROMOAUDIT_PASTA": t})
+            p = subprocess.run([sys.executable, "-m", "promoaudit", "real-discount", "--usual", "100", "--advertised", "250", "--promo-price", "120", "--json"], cwd=PLUGIN / "skills/promoaudit/scripts", capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PROMOAUDIT_PASTA": t})
             self.assertEqual(json.loads(p.stdout)["desconto_real"], -20.0)
-            p = subprocess.run([sys.executable, "-m", "promoaudit", "/girar"], cwd=PLUGIN, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PROMOAUDIT_PASTA": t})
+            p = subprocess.run([sys.executable, "-m", "promoaudit", "/girar"], cwd=PLUGIN / "skills/promoaudit/scripts", capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PROMOAUDIT_PASTA": t})
             self.assertEqual(p.returncode, 0)
 
     def test_planilha_nao_executa_formula(self):

@@ -9,7 +9,7 @@ import random
 import sys
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parent.parent / x) for x in ("", "plugin")]
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent / x) for x in ("", "plugin/skills/promoaudit/scripts")]
 
 from promoaudit.busca import contemplado  # noqa: E402
 from promoaudit.cli import classificar  # noqa: E402

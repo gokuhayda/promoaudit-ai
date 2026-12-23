@@ -1,6 +1,6 @@
 """Instala o plugin nos clientes presentes e chama uma ferramenta por eles.
 
-Claude Code e Codex instalam de um clone do repositório, como quem instala do GitHub; o Gemini CLI, do zip da versão.
+Claude Code e Codex instalam de um clone do repositório, como quem instala do GitHub; o Gemini CLI, do zip que ele baixa da versão.
 
 Usa uma pasta HOME descartável: não toca na configuração de quem roda. Não usa modelo nem credencial, então
 não mede se a IA escolhe a skill certa. Cliente ausente sai como NOT_RUN.
@@ -84,6 +84,7 @@ def gemini(p, env, t):
 
 
 def main():
+    g = next((RAIZ / "dist/release").glob("linux.promoaudit.zip"))
     z = Path(sys.argv[1]) if len(sys.argv) > 1 else next((RAIZ / "dist/release").glob("promoaudit-plugin-*.zip"))
     r = {}
     for f in (claude, codex, gemini):
@@ -92,6 +93,7 @@ def main():
             continue
         with tempfile.TemporaryDirectory(dir=Path.home(), ignore_cleanup_errors=True) as t:
             zipfile.ZipFile(z).extractall(t)
+            zipfile.ZipFile(g).extractall(Path(t) / "gemini")
             env = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC", "CLAUDE", "OPENAI", "GEMINI", "GOOGLE"))}
             env.update(HOME=str(Path(t) / "casa"), UV_CACHE_DIR=os.environ.get("UV_CACHE_DIR", str(Path.home() / ".cache/uv")))
             Path(env["HOME"]).mkdir()
@@ -99,7 +101,7 @@ def main():
                 v = rodar([f.__name__, "--version"], env, t).strip().splitlines()[-1]
                 repo = Path(t) / "repo"
                 subprocess.run(["git", "clone", "-q", str(RAIZ), str(repo)], check=True)
-                r[f.__name__] = {"versao": v} | f(Path(t) / "promoaudit" if f is gemini else repo, env, t)
+                r[f.__name__] = {"versao": v} | f(Path(t) / "gemini" if f is gemini else repo, env, t)
                 sobra = [str(p.relative_to(env["HOME"])) for p in Path(env["HOME"]).rglob("*") if p.name in ("lab", "tests", "harness") and "promoaudit" in str(p) and p.is_dir()]
                 r[f.__name__]["pastas_de_desenvolvimento_instaladas"] = sobra
             except Exception as e:

@@ -25,7 +25,7 @@ tudo = ["promoaudit-ai[pdf,mcp]"]
 promoaudit = "promoaudit.cli:main"
 
 [tool.setuptools]
-package-dir = { "" = "plugin" }
+package-dir = { "" = "plugin/skills/promoaudit/scripts" }
 packages = ["promoaudit", "promoaudit.dados", "promoaudit.dados.minutas"]
 
 [tool.setuptools.dynamic]

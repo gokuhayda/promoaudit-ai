@@ -7,8 +7,7 @@ O plugin fica na pasta `plugin/`. O resto do repositório (testes, site, laborat
 | Claude Code 2.1.357 | Plugin: 10 skills e 14 ferramentas | Instalado, servidor conectado e ferramentas listadas pelo próprio Claude Code |
 | Codex CLI 0.179.0 | Plugin: 10 skills e 14 ferramentas | Instalado e ferramenta chamada pelo próprio Codex |
 | Gemini CLI 0.74.1 | Extensão: 10 skills e 14 ferramentas | Instalada e servidor conectado |
-| Claude Desktop | Pacote `.mcpb` | **Não distribuído.** Falta testar no aplicativo |
-| Claude no navegador e celular | Skill em `.zip` com o motor | Motor testado a partir do zip. Não testado no aplicativo |
+| Claude no navegador e no celular | Plugin, pelo zip ou por marketplace: carrega as skills, não o servidor | O motor vai dentro da skill `promoaudit` e foi testado isolado, só com essa pasta. Não testado no aplicativo |
 | ChatGPT | Skill em `.zip` ou instruções | Não testado |
 | Antigravity | Plugin: 10 skills, 14 ferramentas e uma regra | **Não homologado.** Segue a documentação oficial de dezembro de 2026; ninguém confirmou no aplicativo |
 | Cursor, VS Code | Servidor MCP | Não testado no aplicativo; o servidor passa com o cliente oficial do protocolo |
@@ -33,25 +32,28 @@ codex plugin add promoaudit@promoaudit-ai
 
 ## Gemini CLI
 
-Baixe `promoaudit-plugin-*.zip`, descompacte e rode:
-
 ```bash
-gemini extensions install ./promoaudit
+gemini extensions install https://github.com/gokuhayda/promoaudit-ai
 ```
 
-## Claude Desktop
+Ele baixa da página de versões o arquivo do seu sistema (`darwin`, `linux` ou `win32.promoaudit.zip`). Sem versão publicada, use o zip descompactado: `gemini extensions install ./pasta`.
 
-O pacote `.mcpb` existe, passa no validador oficial e responde quando aberto pelo uv, mas nunca foi testado no aplicativo. Por isso não entra na versão. Quem quiser testar gera com `python scripts/empacotar.py`; ele sai em `dist/candidatos`. Exige que o Claude Desktop encontre o uv; o aplicativo não traz Python.
+## Claude no navegador, no computador e no celular
 
-## Claude no navegador e no celular
+O bate-papo do Claude carrega as skills de um plugin e ignora o servidor local ([tabela oficial](https://claude.com/docs/plugins/platform-support)). Por isso o motor vai dentro da skill `promoaudit`, que o copia para a área de execução de código.
 
-Baixe `promoaudit-skill-*.zip` e envie nas configurações de skills. Precisa de execução de código ligada. O motor vai junto e roda sem internet; a pesquisa fica com o Claude.
+1. No navegador, em Customize > Plugins > Add > Upload plugin, envie `promoaudit-plugin-*.zip`. Precisa de execução de código ligada.
+2. O plugin passa a valer na sua conta, também no celular.
+
+Se a sua conta só aceitar skill avulsa, envie `promoaudit-skill-*.zip`. O motor roda sem internet; a pesquisa fica com o Claude. O comando que consulta o cadastro oficial precisa de rede e pode falhar ali: peça ao Claude que abra a página.
+
+O pacote `.mcpb` do Claude Desktop não é distribuído: o diretório da Anthropic deixou de aceitá-lo e ele nunca foi testado no aplicativo. `python scripts/empacotar.py` ainda o gera em `dist/candidatos`.
 
 ## ChatGPT
 
-O ChatGPT não abre servidor MCP local. Duas saídas:
+O ChatGPT só aceita servidor local de parceiros aprovados pela OpenAI. Duas saídas:
 
-- **Se a sua conta aceita skills**, envie `promoaudit-skill-*.zip`.
+- **Se a sua conta aceita skills ou plugins próprios**, envie `promoaudit-skill-*.zip`.
 - **Em um projeto ou GPT próprio**, cole o texto de [`prompts/INSTRUCOES_CHAT.md`](../prompts/INSTRUCOES_CHAT.md) nas instruções e anexe o mesmo zip, para a análise de dados rodar o motor.
 
 ## Antigravity
@@ -75,7 +77,7 @@ O plugin usa `plugin.json`, `mcp_config.json`, `rules/AGENTS.md` e `skills/`. Os
   "mcpServers": {
     "promoaudit": {
       "command": "uv",
-      "args": ["run", "--no-project", "--python", ">=3.11", "--with", "mcp>=2.4,<3", "--with", "pypdf>=7.3,<8", "python", "CAMINHO/DO/promoaudit-ai/plugin/servidor.py"],
+      "args": ["run", "--frozen", "--script", "CAMINHO/DO/promoaudit-ai/plugin/servidor.py"],
       "env": {"PROMOAUDIT_PASTA": "CAMINHO/DE/UMA/PASTA/SUA"}
     }
   }

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "plugin"))
+sys.path.insert(0, str(RAIZ / "plugin/skills/promoaudit/scripts"))
 
 from promoaudit import desafios, divulgacao, juridico, linguagem  # noqa: E402
 
@@ -17,7 +17,7 @@ def construir(destino):
     shutil.copytree(RAIZ / "portal", destino)
     (destino / "dados").mkdir(exist_ok=True)
     (destino / "img").mkdir(exist_ok=True)
-    minutas = {p.stem: p.read_text(encoding="utf-8") for p in sorted((RAIZ / "plugin/promoaudit/dados/minutas").glob("*.md"))}
+    minutas = {p.stem: p.read_text(encoding="utf-8") for p in sorted((RAIZ / "plugin/skills/promoaudit/scripts/promoaudit/dados/minutas").glob("*.md"))}
     avisos = {"pt": divulgacao.AVISO_PT, "en": divulgacao.AVISO_EN, "rodape_pt": divulgacao.RODAPE_PT, "rodape_en": divulgacao.RODAPE_EN}
     for nome, d in (("juridico", juridico.dados()), ("minutas", minutas), ("avisos", avisos), ("desafios", desafios.carregar()), ("linguagem", linguagem.padroes_js())):
         (destino / "dados" / f"{nome}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

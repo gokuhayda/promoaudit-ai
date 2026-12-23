@@ -4,7 +4,7 @@
 
 **Para trabalhar no código:**
 
-- Um comando novo entra só em `plugin/promoaudit/comandos.py`; a linha de comando sai dali. Ferramenta MCP nova só se as existentes não servirem, porque cada uma gasta contexto de quem instala.
+- Um comando novo entra só em `plugin/skills/promoaudit/scripts/promoaudit/comandos.py`; a linha de comando sai dali. Ferramenta MCP nova só se as existentes não servirem, porque cada uma gasta contexto de quem instala.
 - `plugin/` é o que vai para a máquina das pessoas. Teste, script e rascunho ficam fora dela.
 - O núcleo não ganha dependência. Toda correção vem com teste.
 - Rode `python -m unittest discover -s tests -t .` e `python scripts/gate_publicacao.py --modo ci`.

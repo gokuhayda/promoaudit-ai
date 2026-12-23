@@ -198,7 +198,7 @@ class Transcricao(unittest.TestCase):
         self.assertTrue(r["instrucoes_suspeitas"])
 
     def test_sem_servico_externo(self):
-        for p in (PLUGIN / "promoaudit").glob("*.py"):
+        for p in (PLUGIN / "skills/promoaudit/scripts/promoaudit").glob("*.py"):
             self.assertNotIn("tactiq", p.read_text(encoding="utf-8").lower())
 
 

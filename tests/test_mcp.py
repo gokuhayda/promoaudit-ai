@@ -22,7 +22,7 @@ class Mcp(unittest.TestCase):
         async def ir():
             with tempfile.TemporaryDirectory() as t:
                 (Path(t) / "trabalho").mkdir()
-                p = StdioServerParameters(command=sys.executable, args=["-m", "promoaudit", "mcp"], env={**os.environ, "PROMOAUDIT_PASTA": t}, cwd=str(Path(__file__).resolve().parent.parent / "plugin"))
+                p = StdioServerParameters(command=sys.executable, args=["-m", "promoaudit", "mcp"], env={**os.environ, "PROMOAUDIT_PASTA": t}, cwd=str(Path(__file__).resolve().parent.parent / "plugin/skills/promoaudit/scripts"))
                 async with Client(stdio_client(p)) as c:
                     await f(c, Path(t))
         asyncio.run(ir())
