@@ -117,7 +117,7 @@
     if (!J) return;
     const s = $("#f-canal").elements.achado, v = s.value; s.replaceChildren(...Object.keys(J.encaminhamento).map(k => new Option(t(...(ACH[k] || [k, k])), k))); if (v) s.value = v;
     $("#aviso-legal").textContent = t(J.aviso, "General information produced by software. It is not legal advice. Details below are in Portuguese."); canal();
-    por("#normas", ...J.normas.map(n => { const d = el("details"); d.append(el("summary", n.nome)); const u = el("ul"); n.pontos.forEach(p => u.append(el("li", p))); const p = el("p"); p.append(el("a", t("Texto oficial", "Official text"), { href: n.url, rel: "noopener noreferrer" }), ` · ${n.situacao}, ${J.conferido_em.split("-").reverse().join("/")}`); d.append(u, p); return d; }));
+    por("#normas", ...J.normas.filter(n => !n.vigencia_fim).map(n => { const d = el("details"); d.append(el("summary", n.nome)); const u = el("ul"); n.pontos.forEach(p => u.append(el("li", p))); const p = el("p"); p.append(el("a", t("Texto oficial", "Official text"), { href: n.url, rel: "noopener noreferrer" }), ` · ${n.situacao}, ${J.conferido_em.split("-").reverse().join("/")}`); d.append(u, p); return d; }));
   }
   function canal() {
     const e = J.encaminhamento[$("#f-canal").elements.achado.value], o = el("ol");
@@ -158,13 +158,16 @@
   function placar() { $("#placar").textContent = t(`Resolvidos neste navegador: ${feitos.size} de ${D ? D.length : 10}. Pontos: ${feitos.size * 100}.`, `Solved in this browser: ${feitos.size} of ${D ? D.length : 10}. Points: ${feitos.size * 100}.`); }
   function desafios() {
     if (!D) return; placar();
+    const antes = new Map($$("#lista-desafios details").map(x => [x.dataset.id, { aberto: x.open, valores: [...x.querySelectorAll("select,input")].map(c => c.value) }]));
     por("#lista-desafios", ...D.map(d => {
       const x = el("details"), s = el("summary"), f = el("form"), out = el("div", null, { class: "saida", role: "status" }); s.append(`${d.id}. `, el("span", d.titulo, { lang: "pt-BR" }), feitos.has(d.id) ? t(" (resolvido)", " (solved)") : "");
       const l = el("label", t("Sua conclusão", "Your conclusion")), sel = el("select"); Object.entries(CONC).forEach(([k, v]) => sel.append(new Option(t(...v), k))); l.append(sel); f.append(l); let inp = null;
       if (d.pede_numero) { const l2 = el("label", t("Número", "Number")); inp = el("input", null, { autocomplete: "off", required: "" }); l2.append(inp); f.append(l2); }
       const b = el("button", t("Conferir", "Check"), { class: "botao" }); f.append(b);
       f.onsubmit = async ev => { ev.preventDefault(); b.disabled = true; try { const r = await abrir(d.bloco, sel.value + (inp ? inp.value : "")); if (r) { const nova = !feitos.has(d.id); feitos.add(d.id); guardar.por("desafios", JSON.stringify([...feitos])); placar(); out.replaceChildren(caixa("ok", el("p", t("Certo! 100 pontos.", "Right! 100 points."), { class: "grande" }), el("p", r, { lang: "pt-BR" }))); if (nova) festa(); } else out.replaceChildren(caixa("alerta", el("p", t("Ainda não. Releia o regulamento e tente derrubar a sua conclusão.", "Not yet. Read the rules again and try to prove yourself wrong.")))); } finally { b.disabled = false; } };
-      x.append(s, el("pre", d.texto, { lang: "pt-BR" }), f, out); return x;
+      x.append(s, el("pre", d.texto, { lang: "pt-BR" }), f, out); x.dataset.id = d.id;
+      const a = antes.get(String(d.id)); if (a) { x.open = a.aberto; f.querySelectorAll("select,input").forEach((c, i) => { if (a.valores[i] != null) c.value = a.valores[i]; }); }
+      return x;
     }));
   }
   $("#apagar").onclick = () => { feitos.clear(); guardar.por("desafios", "[]"); desafios(); $("#apagar").textContent = t("Progresso apagado", "Progress deleted"); };
@@ -177,7 +180,9 @@
   }
   $("#arq").onchange = arquivo; $("#f-arquivo").oninput = arquivo; $("#f-arquivo").onsubmit = e => e.preventDefault();
 
-  redesenhar.push(() => { if ($("#s-sorteio").firstChild) sorteio(); if ($("#s-desconto").firstChild) desconto(); radar(); direitos(); desafios(); arquivo(); if (AV) { por("#avisos", ...(en ? AV.en : AV.pt).map(x => el("li", x))); } });
+  redesenhar.push(() => { if ($("#s-sorteio").firstChild) sorteio(); if ($("#s-desconto").firstChild) desconto(); radar();
+    const tipo = $("#f-minuta").elements.tipo.value, tinha = $("#s-minuta").firstChild; direitos(); if (tinha) { $("#f-minuta").elements.tipo.value = tipo; $("#f-minuta").requestSubmit(); }
+    desafios(); arquivo(); if (AV) { por("#avisos", ...(en ? AV.en : AV.pt).map(x => el("li", x))); } });
   idioma(guardar.ler("idioma") === "en"); ir(false);
   Promise.all(["juridico", "minutas", "avisos", "desafios", "linguagem"].map(n => fetch(`dados/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }))).then(([a, b, c, d, l]) => { Linguagem.carregar(l); J = a; MIN = b; AV = c; D = d.desafios; redesenhar.forEach(f => f()); })
     .catch(() => { ["#s-canal", "#lista-desafios"].forEach(s => por(s, caixa("erro", el("p", t("Não consegui carregar esta parte. Recarregue a página.", "This part did not load. Please reload the page."))))); });

@@ -79,7 +79,7 @@ def main():
                         g.fill('#f-minuta [name="fatos"]', "foi fraude")
                         g.click("#f-minuta button")
                         confere(g.locator("#s-minuta .alerta").count() == 1, "alerta de acusação")
-                        for campo, x in [(k, y) for k in ("promocao", "certificado", "empresa", "fatos") for y in ("a loja ludibriou", "CPF 529" + ".982.247-25", "O PromoAudit provou", "o ganhador foi joão da silva", "fr\u0251ude")]:
+                        for campo, x in [(k, y) for k in ("promocao", "certificado", "empresa", "fatos") for y in ("a loja ludibriou", "CPF 529" + ".982.247-25", "O PromoAudit provou", "o ganhador foi joão da silva", "fr\u0251ude", "Veja https://www.gov.br/loja-cometeu-fraude", "apropriação indébita", "CPF ***.982.247-**")]:
                             for k in ("promocao", "certificado", "empresa", "fatos"):
                                 g.fill(f'#f-minuta [name="{k}"]', x if k == campo else "")
                             g.click("#f-minuta button")
@@ -100,6 +100,10 @@ def main():
                         d.locator("button").click()
                         d.locator(".ok").wait_for()
                         confere("1" in g.inner_text("#placar"), "placar")
+                        g.click("#idioma")
+                        confere(g.locator("#lista-desafios details[open]").count() == 1 and d.locator("select").input_value() == "ambiguo", "desafio continua aberto na troca de idioma")
+                        confere(g.evaluate("document.querySelector('#s-minuta button').textContent") == "Copy" and g.evaluate("document.querySelector('#s-minuta pre').textContent.includes('O número difere')"), "rascunho acompanha o idioma")
+                        g.click("#idioma")
                     if aba == "arquivo":
                         g.set_input_files("#arq", {"name": "a", "mimeType": "text/plain", "buffer": b"abc"})
                         g.wait_for_selector("#s-arquivo pre")
