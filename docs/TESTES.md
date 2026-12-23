@@ -4,18 +4,20 @@ Versão 1.0.0-rc.4, em 23/12/2026, Linux. Para refazer, use os comandos de cada 
 
 | O quê | Resultado | Como refazer |
 |---|---|---|
-| Testes automáticos | 385 passam no Python 3.10, 3.11, 3.12, 3.13 e 3.14 | `python -m unittest discover -s tests -t .` |
+| Testes automáticos | 506 passam no Python 3.10, 3.11, 3.12, 3.13 e 3.14 | `python -m unittest discover -s tests -t .` |
 | Contas contra outra implementação | 893.750 comparações, cinco sementes, nenhuma divergência | `python scripts/validar_matematica.py --n 25000 --semente 11` |
-| Defeitos plantados (mutação) | 2.260 de 3.302 percebidos (68%); melhor no sorteio, pior no texto de relatórios | `python scripts/mutacao.py` |
+| Defeitos plantados (mutação) | 2.727 de 3.512 percebidos (78%); melhor em dossiê e correspondência, pior em cenários, preços e simulação de cupons | `python scripts/mutacao.py` |
 | Método contra oráculos | Ver abaixo | `python -m harness.metodo --semente 2026 --n 4000` |
 | Site contra o Python | 7.300 contas iguais; mesma lista de linguagem, com divergência conhecida em entidades HTML raras | `tests/test_portal.py` |
 | Controles inventados | 500 corretos sem alarme; 500 com erro, todos apontados; 450 sem lista, todos sem conclusão | `python -m harness.controles` |
 | Investigação adaptativa | Ver abaixo | `python -m harness.investigacao` |
-| Site em navegador real | 1.774 verificações, 9 páginas, 2 idiomas, sem violação automática de acessibilidade | `python scripts/testar_portal.py --axe ...` |
+| Site em navegador real | 1.826 verificações, 9 páginas, 2 idiomas, sem violação automática de acessibilidade | `python scripts/testar_portal.py --axe ...` |
 | Instalação limpa | Pacote e código-fonte instalam sem outra biblioteca; a bateria roda a partir do pacote-fonte | `python scripts/testar_artefatos.py` |
 | Clientes reais | Claude Code, Codex e Gemini CLI instalam, listam 10 skills, conectam e desinstalam | `python scripts/testar_clientes.py` |
 | Correspondência | Rascunho, aprovação em cliente MCP real, envio SMTP a um servidor deste computador, leitura de volta e registro | `tests/test_correspondencia.py` |
-| Benchmark de 120 casos | **Não executado** | [protocolo](../specs/BENCHMARK.md) |
+| Benchmark V1, 120 casos, por auditoria externa | 118 acertos sem o plugin, 120 com ele; p = 0,50. **Meta não atingida** | [protocolo](../specs/BENCHMARK.md) |
+| Benchmark V2, 240 casos, três condições | Gabarito conferido pelo motor em 660 sorteios. **Não executado** | [protocolo](../specs/BENCHMARK_V2.md) |
+| Exigências dos diretórios | README, licença, versões com hash, tamanho e tipo dos arquivos, skill que calcula sozinha | `tests/test_distribuicao.py` |
 
 **O que o número dos controles quer dizer.** Zero alarme falso em 500 casos inventados dá um limite superior de 0,8% (Wilson, 95%) *para casos como aqueles*. Eles seguem o formato que o motor conhece. Não dizem nada sobre erro de leitura de um regulamento real.
 
@@ -61,7 +63,7 @@ A mesma sessão separada tentou derrubar o projeto, em cópia, sem alterar nada.
 
 Foram 22 achados na primeira rodada, 3 críticos e 6 altos. A segunda rodada confirmou a maior parte das correções e achou outras brechas, também corrigidas. Cada defeito virou teste, em `tests/test_auditoria.py`, `tests/test_divulgacao.py` e `tests/test_gate.py`. A rc.2 foi auditada no Antigravity, com 16 achados, todos tratados na rc.3.
 
-Na rc.3, outro agente separado atacou a primeira versão da barreira de linguagem e do motor novo: 5 altos e 7 médios, corrigidos e postos em teste. A versão final, o método, o acompanhamento e a correspondência ainda não foram vistos por outro auditor.
+Na rc.3, outro agente separado atacou a primeira versão da barreira de linguagem e do motor novo: 5 altos e 7 médios, corrigidos e postos em teste. A rc.3 final foi reauditada no Antigravity: 18 achados, 2 críticos e 8 altos, todos reproduzidos e tratados na rc.4. Uma sonda própria, feita depois, achou mais dez textos que passavam. **A rc.4 ainda não foi vista por auditor de fora.**
 
 Os filtros de linguagem continuam sendo listas de padrões. Uma acusação escrita de um jeito novo pode passar, e é por isso que o texto final exige a leitura da prévia.
 
@@ -72,12 +74,12 @@ Quem auditou é do mesmo fornecedor de modelo que ajudou a escrever o código. N
 | Item | Por quê |
 |---|---|
 | Serviço de resultados da CAIXA | Recusou o acesso do ambiente de teste |
-| Consulta ao SCPC pelo programa | O formato foi conferido em respostas reais, abertas em navegador em 22 e 23/12/2026; a rede do ambiente bloqueia o endereço no terminal |
-| Claude Desktop | O `.mcpb` passa no validador e responde fora do aplicativo; não foi aberto nele e não entra na versão |
+| Consulta ao SCPC pelo programa, na rc.4 | A auditoria externa consultou ao vivo com a rc.3 e achou o erro do certificado com pontuação, corrigido; falta repetir com a rc.4 |
+| Claude no navegador, no computador e no celular | A skill calcula sozinha numa pasta isolada; ninguém a abriu no aplicativo |
 | Carimbo de tempo na rede pública | Rede bloqueada; o ciclo foi testado com calendário local |
 | Escolha da skill por um modelo dentro de cada aplicativo | Exige conta em cada serviço |
 | Windows e macOS | A integração contínua está configurada, mas só roda quando o repositório existir |
-| Internet Archive | Endereço bloqueado no ambiente; a leitura do índice foi testada com resposta de exemplo |
+| Internet Archive | Respondeu à auditoria externa; aqui a leitura foi testada com resposta de exemplo |
 | Envio por Gmail, Outlook ou outro serviço | Exige autorização do dono da conta |
 | Antigravity | O comando `agy` não está disponível; os arquivos seguem a documentação |
 | Promoções reais do piloto | Não coletadas |
