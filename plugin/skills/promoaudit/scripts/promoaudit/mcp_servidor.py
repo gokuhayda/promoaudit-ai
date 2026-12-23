@@ -147,7 +147,7 @@ def criar(ctx=None):
     @grava("Conduzir investigação")
     def investigate_gap(confirmou: Annotated[ElicitationResult, Resolve(aprovacao)], pergunta: str | None = None, audit_handle: str | None = None, acao: str | None = None, resultado: str | None = None, fonte: str | None = None, nota: str | None = None, cego: bool = False, manifestacao: dict[str, Any] | None = None) -> str:
         """Abre com `pergunta` e devolve `handle`; `cego` faz calcular antes de olhar o divulgado. Depois, `audit_handle`, ação feita, resultado e fonte.
-        `manifestacao` {acao, ...}: caso com empresa ou órgão, guardado só aqui (abrir, registrar, ver, ler-resposta, complementar) e mensagem formal (conferir-canal, anexos, redigir, reiterar, aprovar, registrar-envio, comprovante). Sem aprovação da pessoa, não envie."""
+        `manifestacao` {acao, ...}: caso com empresa ou órgão, guardado só aqui (abrir, registrar, ver, ler-resposta, complementar) e mensagem formal (conferir-canal, anexos, redigir, reiterar, aprovar, exportar, registrar-envio, comprovante). Sem aprovação da pessoa, não envie."""
         if manifestacao is not None:
             nome = "correspondencia" if manifestacao.get("acao") in COMANDOS["correspondencia"].params["acao"]["opcoes"] else "caso-administrativo"
             quem = "janela do aplicativo" if confirmou.action == "accept" and getattr(confirmou.data, "li_e_concordo", None) is True else None

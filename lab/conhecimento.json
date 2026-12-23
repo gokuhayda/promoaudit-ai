@@ -294,6 +294,36 @@
     "tests.test_correspondencia.Fluxo.test_duplicada_massa_e_acusacao"
    ],
    "limite": "Envio testado só em servidor local. O PromoAudit não controla a integração de e-mail do agente: a trava depende de o agente seguir a skill e do pedido de permissão do próprio aplicativo."
+  },
+  {
+   "id": "algarismo-ilegivel-pode-nao-importar",
+   "tipo": "metodo_matematico_validado",
+   "o_que": "Um algarismo ilegível só é falta de dado se valores diferentes levam a números diferentes. Testar os dez valores decide.",
+   "codigo": "regras.py: ilegiveis",
+   "testes": [
+    "tests.test_rc4_motor.Ilegivel.test_confere_com_forca_bruta"
+   ],
+   "limite": "Até quatro algarismos. Compara o número de referência; a busca posterior ainda depende da lista."
+  },
+  {
+   "id": "aprovacao-cobre-tudo-o-que-sai",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Aprovar um texto e não os anexos e as cópias deixa trocar o que a pessoa não viu.",
+   "codigo": "correspondencia.py: _digest, aprovar, registrar_envio",
+   "testes": [
+    "tests.test_correspondencia.Fluxo.test_cada_campo_trocado_depois_do_sim_e_dito"
+   ],
+   "limite": "Depende de o agente ler a mensagem enviada. Não protege de quem controla o computador."
+  },
+  {
+   "id": "norma-na-data-do-fato",
+   "tipo": "regra_temporal",
+   "o_que": "O fato é regido pela norma que valia na data dele, mesmo que tenha sido revogada depois.",
+   "codigo": "juridico.py: normas",
+   "testes": [
+    "tests.test_rc4_motor.Normas.test_sac_na_data_do_fato"
+   ],
+   "limite": "O filtro é por norma inteira, não por artigo. A redação da época precisa ser conferida."
   }
  ]
 }

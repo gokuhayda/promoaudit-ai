@@ -21,7 +21,7 @@ description: "Explica direitos em promoções e ofertas no Brasil, aponta o cana
    - Ache o endereço no regulamento, no site oficial ou no cadastro público, abra a página e passe endereço, `fonte` e texto em `conferir-canal`. Não deduza endereço nem use lista.
    - `anexos` separa o essencial. `redigir` monta esclarecimento, notificação, pedido de informação ou complemento; `reiterar` repete só o que ficou sem resposta.
    - Mostre a prévia inteira: destinatário, assunto, texto e anexos. `aprovar` abre a confirmação para a pessoa. Sem ela, não envie nem crie outra saída.
-   - Aprovado, envie uma vez, com esses campos exatos, pela integração de e-mail que a pessoa já autorizou (Gmail, Outlook). Sem integração, entregue o texto para ela enviar. Nunca peça senha.
+   - Aprovado, envie uma vez, com esses campos exatos, pela integração de e-mail que a pessoa já autorizou (Gmail, Outlook). Sem integração, use `exportar`, que cria um rascunho `.eml`, ou entregue o texto. Nunca peça senha. Depois leia a mensagem nos enviados e registre `lido` com para, cc, cco, assunto, corpo e anexos: o que não for lido fica marcado como não conferido.
    - Leia a mensagem nos enviados e chame `registrar-envio` com `id_mensagem` e `lido`. Na dúvida se saiu, confira os enviados antes de repetir. `comprovante` reúne as tentativas, e `dossie` aceita o `caso`.
 
 Guarde o documento original intocado. Cópia que passou por IA, anotação ou conversão entra como derivada, com o hash do original.

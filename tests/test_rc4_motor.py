@@ -6,7 +6,7 @@ from datetime import date
 from itertools import product
 from unittest import mock
 
-from promoaudit import juridico, mecanismo, radar, rede, regras
+from promoaudit import acompanhamento, juridico, mecanismo, radar, rede, regras
 from promoaudit.comandos import Contexto, executar
 
 REGRA = {"componentes": [{"nome": "serie", "digitos": [{"premio": 1, "posicao": 1}, {"premio": 2, "posicao": 1}], "faixa": [0, 24], "ajuste": "subtrair_ate_caber"},
@@ -146,6 +146,41 @@ class Prazos(unittest.TestCase):
         self.assertIn("9.784", " ".join(s["proximo_passo"]))
 
 
+class Leitura(unittest.TestCase):
+    T = "Informamos que a ata foi enviada ao setor. O total de números elegíveis foi de 900 mil. Solicitamos o envio de documentos em 20 dias. Ok."
+
+    def test_pistas_apontam_a_frase(self):
+        r = acompanhamento.pistas(self.T, [{"id": 1, "texto": "Cópia da ata"}, {"id": 2, "texto": "Total de números elegíveis"}, {"id": 3, "texto": "Valor da multa aplicada"}])
+        self.assertEqual({k: [x["frase"] for x in v] for k, v in r["pistas"].items()}, {"exigencia": [3], "prazo": [3]})
+        self.assertEqual(r["onde_ler_cada_pedido"]["2"], [{"frase": 2, "trecho": "O total de números elegíveis foi de 900 mil."}])
+        self.assertEqual(r["sem_trecho_parecido"], ["1", "3"])
+        muitas = acompanhamento.pistas("Prazo de 10 dias corridos. " * 12, [{"id": 1, "texto": "prazo corrido"}])
+        self.assertEqual((len(muitas["pistas"]["prazo"]), len(muitas["onde_ler_cada_pedido"]["1"])), (8, 3))
+
+    def test_complemento(self):
+        c = {"protocolo": "9", "assunto": "Ata", "canal": "falabr", "pedidos": [{"id": "1", "texto": "ata"}, {"id": "2", "texto": "total"}], "id": "adm_0", "respostas": {}, "eventos": [{"tipo": "protocolo", "data": "2030-01-02", "n": 1}]}
+        r = acompanhamento.complementar(c, None, hoje="2030-01-05")
+        self.assertEqual((r["pronto"], "[o que há de novo" in r["rascunho"], "Promoção:" in r["rascunho"], "sem resposta" in r["rascunho"], "Documentos juntados" in r["rascunho"]), (False, True, False, False, False))
+        c["respostas"], c["promocao"] = {"1": {"id": "1", "situacao": "parcial", "trecho": "x", "evento": 1}}, "Festa"
+        r = acompanhamento.complementar(c, "Achei a ata.", ["a.pdf"], hoje="2030-01-05")
+        self.assertIs(r["pronto"], True)
+        for x in ("Promoção: Festa.", "- a.pdf", "1. ata (respondido em parte)", "2. total"):
+            self.assertIn(x, r["rascunho"])
+        self.assertIs(acompanhamento.complementar(c, "a loja fraudou", hoje="2030-01-05")["pronto"], False)
+
+    def test_prazo_vencido_e_encerramento(self):
+        c = {"protocolo": "9", "assunto": "Ata", "canal": "falabr", "pedidos": [{"id": "1", "texto": "ata"}], "id": "adm_0", "respostas": {}, "eventos": [{"tipo": "protocolo", "data": "2030-01-01", "n": 1}]}
+        for hoje, venceu in (("2030-01-31", False), ("2030-02-01", True)):
+            s = acompanhamento.situacao(c, hoje)
+            self.assertEqual((s["prazos"][0]["vencido"], "passou" in " ".join(s["proximo_passo"])), (venceu, venceu), hoje)
+        c["eventos"].append({"tipo": "encerramento", "data": "2030-01-20", "n": 2})
+        s = acompanhamento.situacao(c, "2030-02-05")
+        self.assertEqual((s["situacao"], s["prazos"]), ("encerrado", []))
+        self.assertIn("encerrada com pedidos em aberto", " ".join(s["proximo_passo"]))
+        self.assertIn("9.784", " ".join(s["proximo_passo"]))
+        self.assertNotIn("9.784", " ".join(acompanhamento.situacao({**c, "canal": "promotora"}, "2030-02-05")["proximo_passo"]))
+
+
 class Normas(unittest.TestCase):
     def ids(self, *a, **k):
         return [n["id"] for n in juridico.normas(*a, **k)["normas"]]
@@ -154,6 +189,13 @@ class Normas(unittest.TestCase):
         for d, x in (("2022-10-02", []), ("2022-10-03", ["DEC-11034"]), ("2026-11-01", ["DEC-11034"]), ("2026-11-02", ["DEC-13135"])):
             self.assertEqual(self.ids("sac", d), x, d)
         self.assertEqual(self.ids("sac"), ["DEC-13135"])
+
+    def test_prazo_da_lai_e_do_falabr(self):
+        self.assertEqual([juridico.prazos(c, "2030-01-01")["com_prorrogacao_ate"] for c in ("lai", "falabr")], ["2030-01-31", "2030-03-02"])
+
+    def test_minuta_recusa_campo_estranho(self):
+        with self.assertRaisesRegex(ValueError, r"\['cpf'\]"):
+            juridico.minuta("lai", cpf="1")
 
     def test_normas_centrais_foram_lidas(self):
         n = {x["id"]: x for x in juridico.dados()["normas"]}

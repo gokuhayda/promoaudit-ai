@@ -16,18 +16,21 @@ Um caso, do primeiro e-mail à última resposta. Fica em `~/.promoaudit/manifest
 
 ## Travas
 
-- A aprovação vem da pessoa, no terminal ou na janela do aplicativo, e vale para um conteúdo. Mudou uma letra, muda o código.
+- A aprovação vem da pessoa, no terminal ou na janela do aplicativo. O código cobre tipo, destinatário, cópias, cópia oculta vazia, assunto, corpo, nome, tamanho e hash de cada anexo e um número sorteado. Mudou qualquer parte, inclusive no arquivo guardado em disco, o código não serve mais.
+- Cada aprovação é pedida de novo a cada chamada e vale até o fim do dia seguinte. Os anexos são relidos do disco antes de liberar.
 - Um destinatário, até dois em cópia, sem cópia oculta. Texto quase igual para um quarto destinatário em 30 dias é recusado.
-- A mesma mensagem não é aprovada duas vezes para o mesmo endereço. Antes do prazo pedido, só com motivo.
+- A mesma mensagem não é aprovada duas vezes para o mesmo endereço, e texto quase igual (mais de 85%) só com motivo. Antes do prazo pedido, só com motivo.
 - Acusação, dado pessoal, campo por preencher, anexo com CPF, material interno e caso sob embargo impedem o rascunho.
-- Se o texto lido nos enviados difere do aprovado, o registro diz em quê.
+- O que se lê nos enviados é comparado campo a campo, com cópia, cópia oculta e anexos. O registro diz o que difere e o que não foi lido. Sem leitura, vale como declaração, não como conferência.
+- Anexos são lidos por dentro (texto, HTML, RTF, Word, planilha, e-mail, compactado), em memória e com teto. CPF, documento, cartão ou caso sob embargo recusam; imagem e arquivo ilegível pedem conferência à mão.
 
 ## Prazos
 
-Fala.BR: 30 dias, prorrogáveis; exigência em 20 dias, com a contagem do órgão suspensa (Decreto 9.492/2018, art. 18). LAI: recurso em 10 dias da ciência. Empresa: o prazo é o que a pessoa pediu, e o texto diz que não é legal. Vale sempre a data do portal ou da notificação.
+Fala.BR: 30 dias, prorrogáveis; exigência em 20 dias, com a contagem do órgão suspensa (Decreto 9.492/2018, art. 18). Exigências simultâneas suspendem uma vez só, e resposta parcial não encerra o prazo do que falta. LAI: recurso em 10 dias da ciência. Empresa: o prazo é o que a pessoa pediu, e o texto diz que não é legal. Vale sempre a data do portal ou da notificação.
 
 ## Limites
 
+- O código protege contra troca e engano, não contra quem controla o computador: ele pode reescrever o arquivo e pedir outra aprovação, mas a pessoa verá a prévia nova.
 - O programa não impede um agente de usar o e-mail por fora. Essa trava é a skill, somada à permissão do próprio aplicativo.
 - Gmail, Outlook e outros **não estão homologados**: o envio foi testado com SMTP em servidor local.
 - Endereço conferido é coerente com a página oficial. Não prova que a caixa existe nem que alguém leu.

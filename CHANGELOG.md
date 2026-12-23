@@ -1,5 +1,33 @@
 # Mudanças
 
+## 1.0.0-rc.4
+
+Responde à reauditoria externa da rc.3 e às regras atuais dos diretórios do Claude, da OpenAI e do Gemini.
+
+**Segurança e divulgação responsável**
+
+- A aprovação de uma mensagem cobre cópias, cópia oculta e anexos, é conferida também no arquivo em disco, é pedida a cada uso e vence no dia seguinte. Antes, trocar a cópia ou o anexo depois do sim passava como conferido.
+- O embargo entrou na barreira única: vale para dossiê, relatório, minuta, contribuição e registro de achado.
+- Anexos são lidos por dentro em dossiê, prontidão e correspondência, em vinte formatos.
+- Endereço `.gov.br` não esconde mais acusação no caminho, `algogov.br` não passa por órgão, e um e-mail liberado não libera outro.
+- A barreira reconhece mais formas de acusar, de atribuir conclusão ao PromoAudit e de disfarçar CPF, nome e e-mail. O site usa as mesmas regras.
+
+**Investigação**
+
+- Certificado com ponto e barra é achado na consulta oficial. Antes, voltava vazio e parecia promoção sem autorização.
+- A regra do regulamento para desclassificado aparece como declarada, ao lado da outra.
+- `?` no algarismo ilegível: o motor diz se ele muda ou não o resultado.
+- Normas por data do fato, com início e fim de vigência. Exigências simultâneas do órgão não somam em dobro.
+
+**Distribuição**
+
+- O motor agora vai dentro da skill `promoaudit`. No bate-papo do Claude, só a pasta da skill é copiada, e na rc.3 o cálculo não chegava lá.
+- Dependências do servidor com versão exata e hash. README e política de privacidade no plugin. Pacotes próprios para o Gemini CLI.
+
+**Medição**
+
+- O benchmark de 120 casos foi executado por auditoria externa: 118 acertos sem o plugin e 120 com ele. **A meta não foi atingida.** A V1 não mudou; a V2, mais difícil e com três condições, está registrada e não executada.
+
 ## 1.0.0-rc.3
 
 Responde à auditoria externa feita no Antigravity e a uma varredura própria.
