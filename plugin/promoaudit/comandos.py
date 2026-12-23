@@ -1290,11 +1290,11 @@ def caso_administrativo(ctx, acao, caso, assunto, canal, promocao, pedidos, even
 
 
 @comando("correspondencia", "correspondence", "juridico", "Mensagem formal a empresa ou órgão: confere o endereço, redige, pede sua aprovação e registra a prova. Quem envia é o seu e-mail, não o PromoAudit",
-         acao=P(ajuda="o que fazer", opcoes=["conferir-canal", "anexos", "redigir", "reiterar", "aprovar", "registrar-envio", "comprovante"], obrigatorio=True, posicional=True), caso=P(ajuda="identificador do caso"),
+         acao=P(ajuda="o que fazer", opcoes=["conferir-canal", "anexos", "redigir", "reiterar", "aprovar", "exportar", "registrar-envio", "comprovante"], obrigatorio=True, posicional=True), caso=P(ajuda="identificador do caso"),
          para=P(ajuda="e-mail do destinatário"), cc=P("lista", "até 2 em cópia"), site=P(ajuda="site oficial, https"), fonte=P(ajuda="página onde o endereço aparece"), texto_da_fonte=P(ajuda="texto dessa página"), canal_conferido=P(ajuda="estado devolvido por conferir-canal"),
          tipo=P(ajuda="tipo de mensagem", opcoes=correspondencia.TIPOS, padrao="esclarecimento"), assunto=P(ajuda="assunto"), corpo=P(ajuda="texto próprio, no lugar do modelo"), fatos=P(ajuda="o que aconteceu"), nome=P(ajuda="quem assina"), empresa=P(ajuda="empresa"), certificado=P(ajuda="autorização da promoção"),
-         prazo_dias=P("inteiro", "prazo que você pede"), motivo=P(ajuda="por que escrever antes do prazo pedido"), anexos=P("lista", "arquivos"), codigo=P(ajuda="código da prévia"), servico=P(ajuda="serviço de e-mail usado"), id_mensagem=P(ajuda="id da mensagem no serviço"), enviado_em=P("data", "data do envio"),
-         lido=P("objeto", "{para, assunto, corpo} como está nos enviados"), arquivo=P("arquivo", "comprovante"), liberados=LIB)
+         prazo_dias=P("inteiro", "prazo que você pede"), motivo=P(ajuda="por que escrever antes do prazo pedido, ou de novo"), anexos=P("lista", "arquivos"), codigo=P(ajuda="código da prévia"), servico=P(ajuda="serviço de e-mail usado"), id_mensagem=P(ajuda="id da mensagem no serviço"), enviado_em=P("data", "data do envio"),
+         lido=P("objeto", "{para, cc, cco, assunto, corpo, anexos} como está nos enviados"), arquivo=P("arquivo", "comprovante"), liberados=LIB)
 def correspondencia_cmd(ctx, acao, caso, para, cc, site, fonte, texto_da_fonte, canal_conferido, tipo, assunto, corpo, fatos, nome, empresa, certificado, prazo_dias, motivo, anexos, codigo, servico, id_mensagem, enviado_em, lido, arquivo, liberados):
     C, hoje = correspondencia, ctx.hoje.isoformat()
     ax = [ctx.arquivo(a) for a in anexos or ()]
@@ -1316,6 +1316,8 @@ def correspondencia_cmd(ctx, acao, caso, para, cc, site, fonte, texto_da_fonte, 
         raise ErroUso("informe o código da prévia")
     if acao == "aprovar":
         return C.aprovar(ctx.pasta, caso, codigo, ctx.confirmar, hoje)
+    if acao == "exportar":
+        return C.exportar(ctx.pasta, caso, codigo, hoje)
     return C.registrar_envio(ctx.pasta, caso, codigo, servico, id_mensagem, enviado_em or hoje, lido, ctx.arquivo(arquivo) if arquivo else None)
 
 
@@ -1360,9 +1362,8 @@ def benchmark(ctx, semente, casos, respostas):
 def contribuir(ctx, resposta):
     v = verificar(ctx, resposta, None)
     t = ctx.arquivo(resposta).read_text(encoding="utf-8")
-    from .linguagem import dados_pessoais
-    pii = dados_pessoais(t)
-    return {"pronto": v["coerente"] and not pii, "erros": v["erros"], "dados_pessoais": pii,
+    b = linguagem.bloqueios(json.loads(t)) or linguagem.bloqueios({"texto": t})
+    return {"pronto": v["coerente"] and not b, "erros": v["erros"], "bloqueios": b,
             "passos": ["sele a resposta com 'selar'", "publique só o selo na fase cega", "abra o pull request na abertura", "o mantenedor revisa; nada entra sozinho"]}
 
 

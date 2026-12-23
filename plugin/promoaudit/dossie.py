@@ -12,6 +12,7 @@ from importlib import resources
 from pathlib import Path
 
 from . import __version__, evidencias, linguagem, mecanismo, metodo, regras, relatorio, tempo
+from .anexos import INTERNOS as NOTA_INTERNA, conferir as conferir_anexos, recusas
 from .divulgacao import RODAPE_EN, RODAPE_PT
 
 PORTAIS = {"falabr": {"nome": "Fala.BR", "arquivos": 10, "mb_total": 30, "caracteres": 7000, "visto_em": "2026-12-23"}}
@@ -251,6 +252,11 @@ def gravar(d, destino, anexos=(), portal="falabr"):
     nomes = [Path(a).name for a in anexos]
     if set(nomes) & (set(arq) | set(INTERNOS)) or len(set(nomes)) != len(nomes):
         raise ErroDossie("há anexo com o mesmo nome de um arquivo do dossiê")
+    vistos, _ = conferir_anexos(anexos)
+    ruins = recusas(vistos)
+    if ruins:  # nada é gravado: o que entra na pasta tende a ser enviado
+        raise ErroDossie("; ".join(ruins))
+    avisos = [*avisos, *(f"{x['arquivo']}: {'; '.join(x['conferir'])}" for x in vistos if x.get("conferir"))]
     destino.mkdir(parents=True)
     for n, t in arq.items():
         (destino / n).write_text(t, encoding="utf-8", newline="\n")
@@ -282,7 +288,12 @@ def prontidao(texto, anexos, portal="falabr", liberados=()):
     ver(len(arqs) <= L["arquivos"], f"quantidade de anexos ({len(arqs)} de {L['arquivos']})", "o formulário ignora os que passam do limite, sem dizer quais; escolha os essenciais")
     tam = sum(a.stat().st_size for a in arqs) / 2 ** 20
     ver(tam <= L["mb_total"], f"tamanho dos anexos ({tam:.1f} de {L['mb_total']} MB)", "reduza ou divida")
-    intern = [n for n in nomes if re.search(r"(?i)ordem_de_envio|manifesto\.json|rascunho|interno", n)]
+    vistos, _ = conferir_anexos(arqs)
+    ruins = [x for x in recusas(vistos) if not re.search(r": (?:igual a [^;]*|material interno)$", x)]  # repetido e nota interna têm item próprio
+    ver(not ruins, "conteúdo dos anexos (CPF, documento, cartão, caso sob embargo)", "; ".join(ruins))
+    olhar = [f"{x['arquivo']}: {'; '.join(x['conferir'])}" for x in vistos if x.get("conferir")]
+    ver(not olhar, "anexos que você precisa olhar", "; ".join(olhar), "conferir")
+    intern = [n for n in nomes if re.search(NOTA_INTERNA, n)]
     ver(not intern, "nota interna entre os anexos", f"retire: {', '.join(intern)}")
     tx = [n for n in nomes if re.search(r"(?i)texto.*\.(txt|md)$", n)]
     ver(not tx, "texto da manifestação repetido como anexo", f"retire, porque já está no campo: {', '.join(tx)}")

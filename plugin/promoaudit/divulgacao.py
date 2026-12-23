@@ -186,17 +186,7 @@ def classificar(classe, evidencias=(), reproducoes=0, refutacao_concluida=False,
     return r
 
 
-def embargado(texto, caminho=None):
-    """Confere termos embargados de um arquivo privado, um por linha. Sem arquivo, avisa que não conferiu."""
-    caminho = caminho or os.environ.get("PROMOAUDIT_EMBARGO")
-    if not caminho:
-        return None
-    alvo = re.sub(r"[^a-z0-9]", "", sem_acento(texto))
-    termos = [re.sub(r"[^a-z0-9]", "", sem_acento(l.split("#")[0])) for l in Path(caminho).read_text(encoding="utf-8").splitlines()]
-    termos = [t for t in termos if t]
-    if not termos:
-        raise ErroDivulgacao("lista de embargo vazia")
-    return any(t in alvo for t in termos)
+embargado = linguagem.embargado  # nome antigo, ainda usado por quem importa daqui
 
 
 MARCA_PREVIA = "[PRÉVIA NÃO REVISADA. Não divulgue antes de a pessoa responsável ler e confirmar. / UNREVIEWED PREVIEW.]\n\n"
@@ -244,7 +234,7 @@ def compartilhar(d, revisado=False, codigo=None, abrir=None):
     if ordem and c["evidencias"]["itens"] and not c["evidencias"]["todas_validas"]:
         b.append("há evidência com problema; veja 'classificacao.evidencias'")
     emb = embargado(json.dumps(d, ensure_ascii=False))
-    if emb:
+    if emb and not any("embargo" in x for x in b):
         b.append("o conteúdo trata de caso sob embargo")
     r = {"classificacao": c, "embargo_conferido": emb is not None, "publicado": False, "bloqueios": b, "liberados_pela_pessoa": d.get("liberados") or [], "filtro": "Os filtros pegam padrões conhecidos. Não garantem que o texto é justo: leia."}
     if b:

@@ -89,7 +89,7 @@ class Fluxo(unittest.TestCase):
             s.shutdown()
         self.assertEqual(len(s.recebidas), 1)
         m = email.message_from_string(s.recebidas[0], policy=email.policy.default)
-        lido = {"para": m["To"], "assunto": m["Subject"], "corpo": m.get_content()}
+        lido = {"para": m["To"], "cc": m["Cc"], "cco": m["Bcc"], "assunto": m["Subject"], "corpo": m.get_content(), "anexos": [p.get_filename() for p in m.iter_attachments()]}
         e = self.r("registrar-envio", codigo=r["codigo"], servico="SMTP local", id_mensagem="abc123", lido=lido)
         self.assertEqual(e["envio"]["estado"], "conferido")
         self.assertTrue(self.r("registrar-envio", codigo=r["codigo"], id_mensagem="abc123")["ja_estava"])
@@ -133,6 +133,97 @@ class Fluxo(unittest.TestCase):
         env = self.r("aprovar", codigo=r["codigo"])["envio"]
         e = self.r("registrar-envio", codigo=r["codigo"], id_mensagem="1", lido={"para": f"Loja <{SAC}>, outro@x.com", "assunto": env["assunto"], "corpo": env["corpo"] + " Vocês erraram."})
         self.assertEqual(e["envio"]["difere_em"], ["destinatário", "corpo"])
+        self.assertEqual(e["envio"]["nao_lido"], ["cópia", "cópia oculta", "anexos"])
+
+    def aprovada(self, **v):
+        r = self.redigir(**v)
+        self.assertTrue(r["pronto"], r)
+        return r, self.r("aprovar", codigo=r["codigo"])["envio"]
+
+    def arq(self, nome, dado):
+        a = self.t / nome
+        a.write_bytes(dado if isinstance(dado, bytes) else dado.encode())
+        return str(a)
+
+    def test_cada_campo_trocado_depois_do_sim_e_dito(self):
+        """rc.3: só para, assunto e corpo eram comparados."""
+        reg = self.arq("regulamento.txt", "regra")
+        trocas = {"para": "x@evil.com", "cc": ["x@evil.com"], "cco": "x@evil.com", "assunto": "outro", "corpo": "outro", "anexos": ["outro.pdf"]}
+        nomes = {"para": "destinatário", "cc": "cópia", "cco": "cópia oculta", "assunto": "assunto", "corpo": "corpo", "anexos": "anexos"}
+        for i, (k, v) in enumerate([("nada", None), *trocas.items(), ("bcc", "x@evil.com"), ("sha", None)]):
+            self.c.pasta = self.t / f"p{i}"
+            self.id = executar("caso-administrativo", {"acao": "abrir", "assunto": "A", "canal": "promotora", "pedidos": P}, self.c)["id"]
+            r, env = self.aprovada(para=f"sac@campo{i}.com.br", cc=["juridico@campo.com.br"], anexos=[reg], fatos=f"{i} " * 60)
+            lido = {**{c: env[c] for c in trocas}, "anexos": [{c: x[c] for c in ("arquivo", "sha256")} for x in env["anexos"]]}
+            if k == "sha":
+                lido["anexos"][0]["sha256"] = "0" * 64
+            elif k == "bcc":
+                lido.pop("cco")
+                lido["bcc"] = v
+            elif k != "nada":
+                lido[k] = v
+            e = self.r("registrar-envio", codigo=r["codigo"], id_mensagem="1", lido=lido)["envio"]
+            self.assertEqual((e["estado"], e.get("difere_em")), ("conferido", None) if k == "nada" else ("diferente do aprovado", [{**nomes, "bcc": "cópia oculta", "sha": "anexos"}[k]]), k)
+
+    def test_o_que_nao_foi_lido_e_dito(self):
+        r, env = self.aprovada()
+        e = self.r("registrar-envio", codigo=r["codigo"], id_mensagem="1", lido={k: env[k] for k in ("para", "assunto", "corpo")})
+        self.assertEqual((e["envio"]["estado"], e["envio"]["nao_lido"]), ("conferido em parte", ["cópia", "cópia oculta", "anexos"]))
+        self.assertIn("não foi lido", e["atencao"])
+
+    def test_arquivo_do_caso_mexido(self):
+        r, _ = self.aprovada()
+        a = next((self.t / "manifestacoes").glob("adm_*.json"))
+        bom = a.read_text(encoding="utf-8")
+        for k, v in (("para", "x@evil.com"), ("cc", ["x@evil.com"]), ("assunto", "y"), ("corpo", "y"), ("nonce", "0"), ("tipo", "lai"), ("anexos", [{"arquivo": "a", "sha256": "0", "bytes": 1, "caminho": "a"}])):
+            c = json.loads(bom)
+            c["mensagens"][-1][k] = v
+            a.write_text(json.dumps(c), encoding="utf-8")
+            for acao in ("aprovar", "exportar", "registrar-envio"):
+                with self.assertRaises(C.ErroCorrespondencia, msg=(k, acao)):
+                    self.r(acao, codigo=r["codigo"], id_mensagem="1")
+
+    def test_aprovacao_vale_uma_vez_e_por_um_dia(self):
+        r, _ = self.aprovada()
+        self.c.confirmar, pessoa = None, self.c.confirmar
+        self.assertNotIn("envio", self.r("aprovar", codigo=r["codigo"]))
+        self.c.confirmar = pessoa
+        a = self.r("aprovar", codigo=r["codigo"])
+        self.assertIn("já tinha sido aprovada", a["atencao"])
+        self.assertEqual(a["valida_ate"], "2030-03-11")
+        self.c.hoje = date(2030, 3, 11)
+        self.assertTrue(self.r("exportar", codigo=r["codigo"])["arquivo"])
+        self.c.hoje = date(2030, 3, 12)
+        with self.assertRaises(C.ErroCorrespondencia):
+            self.r("exportar", codigo=r["codigo"])
+        with self.assertRaises(C.ErroCorrespondencia):
+            self.r("registrar-envio", codigo=r["codigo"], id_mensagem="1", enviado_em="2030-03-09")
+        self.assertEqual(self.r("registrar-envio", codigo=r["codigo"], id_mensagem="1")["envio"]["difere_em"], ["prazo da aprovação"])
+
+    def test_anexo_trocado_entre_a_previa_e_o_sim(self):
+        reg = self.arq("regulamento.txt", "regra")
+        r = self.redigir(anexos=[reg])
+
+        def troca(p, c):
+            self.arq("regulamento.txt", "outra coisa")
+            return "teste"
+        self.c.confirmar = troca
+        with self.assertRaises(C.ErroCorrespondencia):
+            self.r("aprovar", codigo=r["codigo"])
+
+    def test_exportar_eml(self):
+        r, env = self.aprovada(cc=["juridico@lojainventada.com.br"], anexos=[self.arq("regulamento.txt", "regra")])
+        x = self.r("exportar", codigo=r["codigo"])
+        m = email.message_from_bytes(Path(x["arquivo"]).read_bytes(), policy=email.policy.default)
+        self.assertEqual((m["To"], m["Cc"], m["Bcc"], m["Subject"], m["X-Unsent"], x["enviado"]), (SAC, "juridico@lojainventada.com.br", None, env["assunto"], "1", False))
+        self.assertEqual([p.get_content().strip() for p in m.iter_attachments()], ["regra"])
+        self.assertEqual(m.get_body().get_content().replace("\r\n", "\n"), env["corpo"])
+
+    def test_segunda_via_quase_igual(self):
+        r, env = self.aprovada()
+        q = lambda **v: self.r("redigir", para=SAC, corpo=env["corpo"] + "\nObrigado.", **v)
+        self.assertIn("quase igual", str(q()["bloqueios"]))
+        self.assertTrue(q(motivo="faltou o anexo")["pronto"])
 
     def test_duplicada_massa_e_acusacao(self):
         r = self.redigir()
@@ -227,6 +318,17 @@ class Canal(unittest.TestCase):
         for m in ("sac@lojainventda.com.br", "sac@1ojainventada.com.br", "sac@xn--lojainventad-nbb.com.br"):
             self.assertEqual(self.e(m), "suspeito", m)
         self.assertEqual(self.e(SAC, fonte=self.S, texto_da_fonte="outro@lojainventada.com.br"), "suspeito")
+
+    def test_orgao_falso_dominio_curto_e_endereco_dentro_de_outro(self):
+        f = lambda m, site, fonte=None, t=None: C.conferir_canal(m, site, fonte, t)
+        self.assertFalse(f("sac@terceiro.com", "https://empresa.com.br", "https://phishinggov.br/x", "sac@terceiro.com")["pode_usar"])
+        self.assertTrue(f("sac@terceiro.com", "https://empresa.com.br", "https://www.gov.br/x", "sac@terceiro.com")["pode_usar"])
+        self.assertEqual(f("sac@1tau.com.br", "https://itau.com.br")["estado"], "suspeito")
+        self.assertIn("parecido", str(f("sac@itai.com.br", "https://itau.com.br", "https://itau.com.br/c", "sac@itai.com.br")["alertas"]))
+        for t in ("falso_sac@empresa.com.br", "x.sac@empresa.com.br", "sac@empresa.com.br.evil.com", "sac@empresa.com.brx"):
+            self.assertEqual(f("sac@empresa.com.br", "https://empresa.com.br", "https://empresa.com.br/c", t)["estado"], "suspeito", t)
+        for t in ("(sac@empresa.com.br)", "sac @ empresa.com.br", "escreva para sac@empresa.com.br.", "SAC@EMPRESA.COM.BR"):
+            self.assertEqual(f("sac@empresa.com.br", "https://empresa.com.br", "https://empresa.com.br/c", t)["estado"], "conferido", t)
 
     def test_endereco_de_pessoa_e_invalidos(self):
         self.assertTrue(any("pessoa" in a for a in C.conferir_canal("joana.lima@lojainventada.com.br", self.S)["alertas"]))

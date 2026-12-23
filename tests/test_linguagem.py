@@ -55,7 +55,8 @@ class Barreira(unittest.TestCase):
                 self.assertTrue(linguagem.bloqueios({"campo": f(x)}), f(x)[-80:])
         for x in ACUSA:
             if "&" not in x:  # entidade HTML em maiúsculas não é decodificada por ninguém
-                self.assertTrue(linguagem.bloqueios({"campo": x.upper()}), x)
+                if x != "ZnJhdWRlIGRhIGxvamE=":  # base64 em maiúsculas é outro conteúdo
+                    self.assertTrue(linguagem.bloqueios({"campo": x.upper()}), x)
 
     def test_todo_comando_que_gera_texto_passa_pela_barreira(self):
         base = {"promocao": "P", "certificado": "C", "empresa": "Loja", "fatos": "Vi o anúncio.", "nome": "Ana", "descricao": "d", "impacto": "i", "origem": "uso_normal", "cenario": "c", "autorizacao": "a", "participante": "Ana", "acao": "redigir"}

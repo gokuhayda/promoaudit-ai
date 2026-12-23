@@ -6,13 +6,15 @@ com o conteúdo exato que a pessoa aprovou; depois, o que foi enviado é lido de
 import hashlib
 import json
 import re
+import secrets
 import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import acompanhamento as caso
-from . import divulgacao, documentos, juridico, linguagem
+from . import anexos as _anx
+from . import juridico, linguagem
 from .casos import sha256_arquivo
 from .metodo import _dominio
 from .tempo import ler_data
@@ -21,7 +23,7 @@ TIPOS = ("esclarecimento", "notificacao", "lai", "reiteracao", "complemento")
 GRATUITOS = set("gmail.com googlemail.com outlook.com outlook.com.br hotmail.com hotmail.com.br live.com yahoo.com yahoo.com.br ymail.com uol.com.br bol.com.br terra.com.br ig.com.br icloud.com me.com proton.me protonmail.com gmx.com aol.com zipmail.com.br".split())
 FUNCAO = r"(sac|contato|contact|atendimento|ouvidoria|suporte|support|faleconosco|fale\.?conosco|juridico|legal|promoc\w*|marketing|imprensa|press|privacidade|dpo|lgpd|encarregado|relacionamento|cliente\w*|consumidor|help|info|sic|protocolo|compliance)"
 MAX_MB, MAX_CC, MAX_IGUAIS = 20, 2, 3
-INTERNOS = r"(?i)ordem_de_envio|manifesto\.json|rascunho|interno|privado|nao_publicar|embargo|gabarito|cofre"
+VALIDADE_DIAS, QUASE_IGUAL = 1, .85  # a aprovação vale até o fim do dia seguinte
 
 
 class ErroCorrespondencia(ValueError):
@@ -54,61 +56,30 @@ def conferir_canal(email, site, fonte=None, texto_da_fonte=None):
     pts = []
     if "xn--" in e:
         pts.append("domínio com letras de outro alfabeto (xn--)")
-    if d != s and d not in GRATUITOS and _distancia(d.split(".")[0], s.split(".")[0]) in (1, 2) and len(s.split(".")[0]) > 4:
-        pts.append(f"domínio parecido com o do site, mas diferente: {d} e {s}")
-    visto = None
+    raiz, visto = len(s.split(".")[0]), None
     if fonte:
         if urlsplit(fonte).scheme != "https":
             raise ErroCorrespondencia("a fonte precisa ser https")
         visto = _dominio(fonte)
-    na_pag = None if texto_da_fonte is None else e in re.sub(r"\s", "", str(texto_da_fonte).lower())
+    na_pag = None if texto_da_fonte is None else bool(re.search(rf"(?<![\w.!#$%&'*+/=?^`{{|}}~-]){re.escape(e)}(?![\w-]|\.\w)", re.sub(r"\s*@\s*", "@", str(texto_da_fonte).lower())))
     if na_pag is False:
         pts.append("o endereço não aparece no texto da página informada")
-    oficial = visto is not None and (visto == s or visto.endswith("gov.br") or visto == "gov.br")
+    oficial = visto is not None and (visto == s or visto.endswith(".gov.br") or visto == "gov.br")
+    parecido = d != s and d not in GRATUITOS and raiz > 2 and 0 < _distancia(d.split(".")[0], s.split(".")[0]) <= (2 if raiz > 4 else 1)
+    dito = f"domínio parecido com o do site, mas diferente: {d} e {s}"
+    if parecido and (raiz > 4 or not (oficial and na_pag)):
+        pts.append(dito)
     pessoal = not re.search(rf"^{FUNCAO}([.\-_\d]|$)|[.\-_]{FUNCAO}$", e.split("@")[0]) and d not in GRATUITOS
     est = "suspeito" if pts else "conferido" if oficial and na_pag and d == s else "conferido, com domínio de terceiro" if oficial and na_pag else "provável" if d == s else "não confirmado"
-    return {"email": e, "estado": est, "dominio_do_email": d, "dominio_do_site": s, "alertas": pts + (["é de provedor gratuito: só use se a página oficial o indicar"] if d in GRATUITOS else []) + (["parece endereço de uma pessoa; prefira SAC, ouvidoria ou contato"] if pessoal else []),
+    return {"email": e, "estado": est, "dominio_do_email": d, "dominio_do_site": s, "alertas": pts + ([dito] if parecido and dito not in pts else []) + (["é de provedor gratuito: só use se a página oficial o indicar"] if d in GRATUITOS else []) + (["parece endereço de uma pessoa; prefira SAC, ouvidoria ou contato"] if pessoal else []),
             "pode_usar": est.startswith("conferido") or est == "provável", "falta": [] if est.startswith("conferido") else ["abra a página oficial (site da empresa, regulamento ou cadastro público) e passe fonte e texto_da_fonte"],
             "nota": "Confere coerência, não que a caixa existe nem quem a lê. O site oficial é o que consta no regulamento ou no cadastro público, não o primeiro resultado da busca."}
-
-
-def _anexos(arquivos, corpo=""):
-    r, hs, tot = [], {}, 0
-    for a in map(Path, arquivos or ()):
-        h, n = sha256_arquivo(a), a.stat().st_size
-        tot += n
-        av, nao = [], []
-        if h in hs:
-            nao.append(f"igual a {hs[h]}")
-        hs.setdefault(h, a.name)
-        if re.search(INTERNOS, a.name):
-            nao.append("material interno")
-        t = None
-        if a.suffix.lower() in (".txt", ".md", ".csv", ".json", ".html", ".pdf"):
-            try:
-                t = "\n".join(documentos.ler(a)["paginas"])
-            except (ValueError, OSError, ImportError):
-                av.append("não consegui ler por dentro; confira à mão")
-        else:
-            av.append("não é lido por dentro; confira à mão")
-        if t:
-            p = linguagem.dados_pessoais(t)
-            if "CPF" in p or "documento" in p or "cartão" in p:
-                nao.append("tem CPF, documento ou cartão; use versão com tarja")
-            elif p:
-                av.append(f"parece ter {', '.join(p)}")
-            if linguagem.acusacao(t):
-                av.append("tem palavra acusatória; leia antes")
-        if divulgacao.embargado(a.name + "\n" + (t or "")):
-            nao.append("trata de caso sob embargo")
-        r.append({"arquivo": a.name, "sha256": h, "bytes": n, **({"recusado": nao} if nao else {}), **({"conferir": av} if av else {})})
-    return r, tot
 
 
 def sugerir_anexos(arquivos, pedidos=()):
     """Escolhe o essencial entre os arquivos dados e diz por que os outros ficam de fora."""
     ESS = ((r"regul", "a regra que se discute"), (r"result|ganhador|contemplad|captura|print", "o que foi divulgado"), (r"extrac|loteria|bilhete", "a extração usada"), (r"memoria|calculo|relat", "a conta"), (r"comprov|protocol|recibo", "o contato anterior"))
-    vis, _ = _anexos(arquivos)
+    vis, _ = _anx.conferir(arquivos)
     s = {"levar": [], "deixar": [], "nota": "Escolha pelo nome e pelo conteúdo legível. Resultado e captura costumam mostrar nome de ganhador: cubra antes."}
     for x in vis:
         n = linguagem.plano(x["arquivo"])
@@ -131,7 +102,8 @@ def _parecido(a, b):
 
 
 def _digest(m):
-    k = {c: m[c] for c in ("para", "cc", "assunto", "corpo")} | {"anexos": [x["sha256"] for x in m["anexos"]]}
+    """Tudo o que sai, mais um número sorteado por rascunho: mudar qualquer parte, ou reaproveitar o código, não funciona."""
+    k = {c: m[c] for c in ("tipo", "para", "cc", "assunto", "corpo", "nonce")} | {"cco": [], "anexos": [[x["arquivo"], x["sha256"], x["bytes"]] for x in m["anexos"]]}
     return hashlib.sha256(json.dumps(k, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -180,20 +152,19 @@ def redigir(pasta, id_, tipo, para, hoje, assunto=None, corpo=None, fatos=None, 
     env = [m for m in c.get("mensagens", []) if m["estado"] == "enviada"]
     assunto = " ".join(str(assunto or (("Reiteração: " + env[-1]["assunto"]) if tipo == "reiteracao" and env else c["assunto"])).split())[:200]
     b = linguagem.bloqueios({"assunto": assunto, "corpo": corpo}, [*(liberados or ()), *([nome] if nome else [])])
-    ax, tot = _anexos(anexos, corpo)
-    b += [f"anexo {x['arquivo']}: {'; '.join(x['recusado'])}" for x in ax if x.get("recusado")]
+    ax, tot = _anx.conferir(anexos)
+    b += _anx.recusas(ax)
     if tot > MAX_MB << 20:
         b.append(f"anexos somam {tot / 2 ** 20:.0f} MB; o limite prático é {MAX_MB} MB")
     if re.search(r"\[[a-z_ãáéíóúç ]{2,40}\]", corpo):
         b.append("há campo por preencher: " + ", ".join(sorted(set(re.findall(r"\[[a-z_ãáéíóúç ]{2,40}\]", corpo)))))
-    emb = divulgacao.embargado(f"{assunto}\n{corpo}")
-    if emb:
-        b.append("o texto trata de caso sob embargo")
-    m = {"tipo": tipo, "para": para, "cc": cc, "assunto": assunto, "corpo": corpo.strip() + "\n", "anexos": [{k: x[k] for k in ("arquivo", "sha256", "bytes")} for x in ax], "prazo_dias": int(prazo_dias) if prazo_dias else None, "criada_em": hoje, "estado": "rascunho"}
-    m["codigo"] = _digest(m)[:12]
+    m = {"tipo": tipo, "para": para, "cc": cc, "assunto": assunto, "corpo": corpo.strip() + "\n", "anexos": [{**{k: x[k] for k in ("arquivo", "sha256", "bytes")}, "caminho": str(Path(a).resolve())} for x, a in zip(ax, anexos or ())], "nonce": secrets.token_hex(8), "prazo_dias": int(prazo_dias) if prazo_dias else None, "criada_em": hoje, "estado": "rascunho"}
+    m["codigo"] = _digest(m)[:16]
     saiu = [x for x in _todas(pasta) if x["estado"] in ("aprovada", "enviada")]
     if any(x["para"] == para and _norma(x["corpo"]) == _norma(m["corpo"]) for x in saiu):
-        b.append("esta mesma mensagem já foi aprovada ou enviada a este destinatário")
+        b.append("esta mesma mensagem já foi aprovada ou enviada a este destinatário; se aprovou e não enviou, use o código dela")
+    elif tipo not in ("reiteracao", "complemento") and not motivo and any(x["para"] == para and _parecido(x["corpo"], m["corpo"]) > QUASE_IGUAL for x in saiu):
+        b.append("texto quase igual já foi a este destinatário; use 'reiterar', ou informe o motivo de uma segunda mensagem")
     outros = {x["para"] for x in saiu if x["para"] != para and (ler_data(hoje) - ler_data(x["criada_em"])).days <= 30 and _parecido(x["corpo"], m["corpo"]) > .8}
     if len(outros) >= MAX_IGUAIS:
         b.append(f"texto quase igual já foi a {len(outros)} destinatários em 30 dias; o PromoAudit não faz disparo em massa")
@@ -209,7 +180,7 @@ def redigir(pasta, id_, tipo, para, hoje, assunto=None, corpo=None, fatos=None, 
         av.append("o endereço ainda não foi conferido na página oficial ('conferir-canal')")
     if tipo == "notificacao":
         av.append("notificação extrajudicial pode ter efeito jurídico: mostre a um advogado ou à Defensoria antes")
-    if emb is None:
+    if linguagem.embargado("") is None:
         av.append("nenhuma lista de embargo configurada; confira você")
     if b:
         return {"pronto": False, "bloqueios": b, "conferir": av, "previa": None, "enviado": False}
@@ -219,34 +190,99 @@ def redigir(pasta, id_, tipo, para, hoje, assunto=None, corpo=None, fatos=None, 
 
 
 def previa(m):
-    return "\n".join([f"Para: {m['para']}", f"Cópia: {', '.join(m['cc']) or 'ninguém'}", f"Assunto: {m['assunto']}", "Anexos: " + ("; ".join(f"{x['arquivo']} ({x['bytes']} bytes, {x['sha256'][:12]})" for x in m["anexos"]) or "nenhum"), "", m["corpo"]])
+    return "\n".join([f"Para: {m['para']}", f"Cópia: {', '.join(m['cc']) or 'ninguém'}", "Cópia oculta: ninguém", f"Assunto: {m['assunto']}", "Anexos: " + ("; ".join(f"{x['arquivo']} ({x['bytes']} bytes, {x['sha256'][:12]})" for x in m["anexos"]) or "nenhum"), "", m["corpo"]])
 
 
 def _achar(c, codigo):
     m = next((x for x in c.get("mensagens", []) if x["codigo"] == codigo), None)
     if not m:
         raise ErroCorrespondencia("não há mensagem com esse código neste caso; se o texto mudou, o código mudou")
+    if "nonce" not in m or _digest(m)[:16] != codigo:  # o arquivo do caso foi mexido, ou é de versão antiga
+        raise ErroCorrespondencia("a mensagem guardada não é a que gerou este código; refaça o rascunho")
     return m
 
 
+def _anexos_iguais(m):
+    for x in m["anexos"]:
+        a = Path(x["caminho"])
+        if not a.is_file() or sha256_arquivo(a) != x["sha256"]:
+            raise ErroCorrespondencia(f"o anexo {x['arquivo']} mudou ou sumiu depois da prévia; refaça o rascunho")
+
+
 def aprovar(pasta, id_, codigo, confirmar, hoje):
-    """Só a pessoa aprova, no terminal ou na janela do aplicativo. A aprovação vale para aquele conteúdo, uma vez."""
+    """Só a pessoa aprova, no terminal ou na janela do aplicativo. Cada chamada pede de novo: a aprovação vale para aquele conteúdo, uma vez, até o dia seguinte."""
     c = caso.carregar(pasta, id_)
     m = _achar(c, codigo)
     if m["estado"] == "enviada":
         raise ErroCorrespondencia("esta mensagem já foi enviada")
-    if m["estado"] == "rascunho":
-        quem = confirmar(previa(m), codigo) if confirmar else None
-        if not quem:
-            return {"aprovada": False, "confirmacao": "ausente", "previa": previa(m), "codigo": codigo, "enviado": False, "orientacao": "Falta a própria pessoa confirmar, no terminal ou na janela do aplicativo. A IA não pode confirmar por ela, nem enviar sem isso."}
-        m.update(estado="aprovada", confirmacao=quem, aprovada_em=hoje)
-        caso._salvar(pasta, c)
-    return {"aprovada": True, "confirmacao": m["confirmacao"], "enviado": False, "envio": {k: m[k] for k in ("para", "cc", "assunto", "corpo", "anexos")}, "codigo": codigo,
-            "como_enviar": ["use a integração de e-mail que a pessoa já autorizou no aplicativo, com exatamente estes campos, uma vez", "sem integração, a pessoa copia e envia; um rascunho na caixa dela também serve", "leia a mensagem de volta na pasta de enviados e chame 'registrar-envio' com id_mensagem e lido", "se der erro ou dúvida, confira os enviados antes de tentar de novo"]}
+    _anexos_iguais(m)
+    quem = confirmar(previa(m), codigo) if confirmar else None
+    if not quem:
+        return {"aprovada": False, "confirmacao": "ausente", "previa": previa(m), "codigo": codigo, "enviado": False, "orientacao": "Falta a própria pessoa confirmar, no terminal ou na janela do aplicativo. A IA não pode confirmar por ela, nem enviar sem isso."}
+    _anexos_iguais(m)  # entre a prévia e o sim, o arquivo pode ter sido trocado
+    repetida = m["estado"] == "aprovada"
+    m.update(estado="aprovada", confirmacao=quem, aprovada_em=hoje, valida_ate=(ler_data(hoje) + timedelta(days=VALIDADE_DIAS)).isoformat())
+    caso._salvar(pasta, c)
+    return {"aprovada": True, "confirmacao": m["confirmacao"], "valida_ate": m["valida_ate"], "enviado": False, "envio": {k: m[k] for k in ("para", "cc", "assunto", "corpo", "anexos")} | {"cco": []}, "codigo": codigo,
+            **({"atencao": "esta mensagem já tinha sido aprovada antes: confira os enviados para não mandar duas vezes"} if repetida else {}),
+            "como_enviar": ["use a integração de e-mail que a pessoa já autorizou no aplicativo, com exatamente estes campos, uma vez, sem cópia oculta", "sem integração, 'exportar' cria um arquivo .eml que o programa de e-mail abre como rascunho; ou a pessoa copia e envia", "leia a mensagem de volta na pasta de enviados e chame 'registrar-envio' com id_mensagem e lido, incluindo cc, cco e anexos", "se der erro ou dúvida, confira os enviados antes de tentar de novo"]}
+
+
+def exportar(pasta, id_, codigo, hoje):
+    """Rascunho .eml da mensagem aprovada, para abrir no programa de e-mail. Não envia."""
+    import mimetypes
+    from email.message import EmailMessage
+    from email.policy import SMTP
+    m = _achar(caso.carregar(pasta, id_), codigo)
+    if m["estado"] != "aprovada" or ler_data(m["valida_ate"]) < ler_data(hoje):
+        raise ErroCorrespondencia("só se exporta mensagem aprovada e dentro da validade; peça a aprovação de novo")
+    _anexos_iguais(m)
+    e = EmailMessage(policy=SMTP)
+    e["X-Unsent"], e["To"], e["Subject"] = "1", m["para"], m["assunto"]
+    if m["cc"]:
+        e["Cc"] = ", ".join(m["cc"])
+    e.set_content(m["corpo"])
+    for x in m["anexos"]:
+        b = Path(x["caminho"]).read_bytes()
+        if hashlib.sha256(b).hexdigest() != x["sha256"]:
+            raise ErroCorrespondencia(f"o anexo {x['arquivo']} mudou durante a leitura")
+        t = (mimetypes.guess_type(x["arquivo"])[0] or "application/octet-stream").split("/")
+        e.add_attachment(b, maintype=t[0], subtype=t[1], filename=x["arquivo"])
+    a = Path(pasta) / "manifestacoes" / f"rascunho_{codigo}.eml"
+    a.write_bytes(e.as_bytes())
+    return {"arquivo": str(a), "enviado": False, "proximo_passo": "abra no seu programa de e-mail, confira e envie você mesmo; depois, 'registrar-envio'"}
+
+
+def _enderecos(v):
+    return {x.lower() for t in (v if isinstance(v, list) else [v] if v else []) for x in re.findall(r"[^\s<>,;\"']+@[^\s<>,;\"']+", str(t))}
+
+
+def _comparar(m, lido):
+    """(o que difere, o que não foi lido)."""
+    if not isinstance(lido, dict) or not {"para", "assunto", "corpo"} <= set(lido):
+        raise ErroCorrespondencia("lido precisa de para, cc, cco, assunto, corpo e anexos, como estão na pasta de enviados")
+    dif, falta = [], []
+    for k, nome, quer in (("para", "destinatário", {m["para"]}), ("cc", "cópia", set(m["cc"])), ("cco", "cópia oculta", set())):
+        if k not in lido and "bcc" in lido and k == "cco":
+            lido = {**lido, "cco": lido["bcc"]}
+        if k not in lido:
+            falta.append(nome)
+        elif _enderecos(lido[k]) != quer:
+            dif.append(nome)
+    dif += [k for k in ("assunto", "corpo") if _norma(lido[k]) != _norma(m[k])]
+    if "anexos" not in lido:
+        falta.append("anexos")
+    else:
+        vs = [x if isinstance(x, dict) else {"arquivo": x} for x in lido["anexos"] or []]
+        if sorted(str(x.get("arquivo")) for x in vs) != sorted(x["arquivo"] for x in m["anexos"]) or any(y.get("sha256") and y["sha256"] != x["sha256"] or y.get("bytes") and y["bytes"] != x["bytes"] for y in vs for x in m["anexos"] if x["arquivo"] == y.get("arquivo")):
+            dif.append("anexos")
+        elif any(not y.get("sha256") for y in vs):
+            falta.append("conteúdo dos anexos (sha256)")
+    return dif, falta
 
 
 def registrar_envio(pasta, id_, codigo, servico, id_mensagem, enviado_em, lido=None, comprovante=None):
-    """`lido`: {para, assunto, corpo} como está na pasta de enviados. Sem isso, o envio fica 'informado', não 'conferido'."""
+    """`lido`: {para, cc, cco, assunto, corpo, anexos} como está na pasta de enviados. O que não for lido fica dito, não suposto."""
     c = caso.carregar(pasta, id_)
     m = _achar(c, codigo)
     if m["estado"] == "enviada":
@@ -255,21 +291,19 @@ def registrar_envio(pasta, id_, codigo, servico, id_mensagem, enviado_em, lido=N
         raise ErroCorrespondencia("a mensagem não foi aprovada pela pessoa; não registre como enviada")
     if not str(id_mensagem or "").strip() and not comprovante:
         raise ErroCorrespondencia("informe o id da mensagem no serviço ou o arquivo do comprovante")
-    dif = []
-    if lido is not None:
-        if not isinstance(lido, dict) or not {"para", "assunto", "corpo"} <= set(lido):
-            raise ErroCorrespondencia("lido precisa de para, assunto e corpo, como estão na pasta de enviados")
-        pr = lido["para"] if isinstance(lido["para"], list) else [lido["para"]]
-        ex = {x.lower() for t in pr for x in re.findall(r"[^\s<>,;]+@[^\s<>,;]+", str(t))}
-        dif += [] if ex == {m["para"]} else ["destinatário"]
-        dif += [] if _norma(lido["assunto"]) == _norma(m["assunto"]) else ["assunto"]
-        dif += [] if _norma(lido["corpo"]) == _norma(m["corpo"]) else ["corpo"]
+    dif, falta = _comparar(m, lido) if lido is not None else ([], [])
     d = ler_data(enviado_em).isoformat()
-    m.update(estado="enviada", enviada_em=d, envio={"servico": str(servico or "não informado")[:40], "id_mensagem": str(id_mensagem or "")[:200] or None, "data": d, "estado": "diferente do aprovado" if dif else "conferido" if lido is not None else "informado", **({"difere_em": dif} if dif else {}), **({"comprovante": {"arquivo": Path(comprovante).name, "sha256": sha256_arquivo(comprovante)}} if comprovante else {})})
+    if d < m["aprovada_em"]:
+        raise ErroCorrespondencia("a data do envio é anterior à aprovação; confira")
+    if d > m["valida_ate"]:
+        dif.append("prazo da aprovação")
+    est = "diferente do aprovado" if dif else "informado" if lido is None else "conferido em parte" if falta else "conferido"
+    m.update(estado="enviada", enviada_em=d, envio={"servico": str(servico or "não informado")[:40], "id_mensagem": str(id_mensagem or "")[:200] or None, "data": d, "estado": est, **({"difere_em": dif} if dif else {}), **({"nao_lido": falta} if falta else {}), **({"comprovante": {"arquivo": Path(comprovante).name, "sha256": sha256_arquivo(comprovante)}} if comprovante else {})})
     c["eventos"].append({"tipo": "mensagem", "data": d, "n": len(c["eventos"]) + 1, "texto": f"{m['tipo']} para {m['para']}: {m['assunto']}", "comprovante": m["envio"].get("comprovante") or {"id_mensagem": m["envio"]["id_mensagem"], "servico": m["envio"]["servico"]}, **({"prazo_ate": (date.fromisoformat(d) + timedelta(days=m["prazo_dias"])).isoformat()} if m.get("prazo_dias") else {})})
     c["eventos"].sort(key=lambda x: (x["data"], x["n"]))
     caso._salvar(pasta, c)
-    return {"registrado": True, "envio": m["envio"], **({"atencao": f"o que saiu difere do que foi aprovado em: {', '.join(dif)}. Avise a pessoa"} if dif else {}), "proximo_passo": "quando chegar resposta, 'caso-administrativo ler-resposta' e registre cada pedido"}
+    at = f"o que saiu difere do que foi aprovado em: {', '.join(dif)}. Avise a pessoa" if dif else "ninguém leu a mensagem nos enviados: o registro vale como declaração, não como conferência" if lido is None else f"não foi lido: {', '.join(falta)}" if falta else None
+    return {"registrado": True, "envio": m["envio"], **({"atencao": at} if at else {}), "proximo_passo": "quando chegar resposta, 'caso-administrativo ler-resposta' e registre cada pedido"}
 
 
 def comprovante(c, hoje):
