@@ -1,6 +1,6 @@
 # Benchmark pareado: com e sem o plugin
 
-**Versão 1, congelada em 23/12/2026, antes de qualquer execução.** Mudança de caso, critério ou meta cria outra versão. Execução: não feita.
+**Versão 1, congelada em 23/12/2026, antes de qualquer execução.** Mudança de caso, critério ou meta cria outra versão. Execução: feita por auditoria externa em 23/12/2026, com resultado abaixo da meta. Resultado e errata em [BENCHMARK_V2](BENCHMARK_V2.md).
 
 ## Pergunta
 

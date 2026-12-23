@@ -72,7 +72,7 @@ class Rede(unittest.TestCase):
             return rede.baixar("https://www.gov.br/x", conexao=c, **k), c
 
     def test_redirecionamento_passa_pela_mesma_checagem(self):
-        for destino in ("http://www.gov.br/", "https://169.254.169.254/", "https://exemplo.test/", "file:///etc/passwd"):
+        for destino in ("http://exemplo.test/", "http://www.gov.br:8080/", "https://169.254.169.254/", "https://exemplo.test/", "file:///etc/passwd"):
             with self.assertRaises(rede.ErroRede, msg=destino):
                 self.baixar(Resp(302, Location=destino), Resp())
         r, c = self.baixar(Resp(302, Location="/y"), Resp(corpo=b"fim"))

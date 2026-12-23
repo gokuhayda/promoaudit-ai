@@ -25,13 +25,16 @@ def fora_do_limite(pergunta):
     return None
 
 
-def normas(tema=None, na_data=None):
+def normas(tema=None, na_data=None, hoje=None):
+    """As que valiam na data do fato; sem data, as que valem hoje. Norma revogada só aparece na data em que valia."""
     d = dados()
-    ref = ler_data(na_data) if na_data else None
+    ref = ler_data(na_data or hoje) if na_data or hoje else None
     r = [n for n in d["normas"] if (not tema or tema in n["temas"] or tema.lower() in n["nome"].lower())
-         and (not ref or ler_data(n["vigencia_inicio"]) <= ref)]
+         
+         and (ler_data(n["vigencia_inicio"]) <= ref <= ler_data(n.get("vigencia_fim") or "9999-12-31") if ref else not n.get("vigencia_fim"))]
     return {"normas": r, "temas": sorted({t for n in d["normas"] for t in n["temas"]}), "aviso": d["aviso"],
-            "nota": "O filtro por data usa só o início de vigência. O texto pode ter mudado depois: confira a redação da época." if ref else None}
+            "data_considerada": ref.isoformat() if ref else None,
+            "nota": "O filtro usa início e fim de vigência da norma, não de cada artigo. A redação pode ter mudado: confira a da época." if na_data else None}
 
 
 def canais(achado):

@@ -94,6 +94,9 @@ def baixar(url, dominios=OFICIAIS, limite=25 * MB, prazo=60, saltos=5, conexao=_
             r = c.getresponse()
             if r.status in (301, 302, 303, 307, 308):
                 url = urljoin(url, r.getheader("Location") or "")
+                v = urlsplit(url)
+                if v.scheme == "http" and v.netloc.lower().removesuffix(":80") == host:  # o mesmo órgão manda para http: segue em https, nunca sem TLS
+                    url = v._replace(scheme="https", netloc=host).geturl()
                 continue
             if r.status != 200:
                 e = ErroRede(f"{host} respondeu HTTP {r.status}" + (". A fonte recusou o acesso automático: isso não quer dizer que a informação não exista. Abra no navegador e informe o que viu, com o endereço" if r.status in (401, 403, 429) else ""))

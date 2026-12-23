@@ -383,6 +383,9 @@ def _hipoteses_de_busca(regra):
         r.append((nome, origem, k))
     if b:
         por(b, "regra declarada", "declarada")
+    if regra.get("busca_desclassificado"):  # antes das alternativas: igual a uma delas, ela é que ficaria escondida
+        por(regra["busca_desclassificado"], "regra declarada para desclassificado", "declarada, se a referência existia e foi desclassificada")
+    if b:
         for s in SENTIDOS:
             por({**b, "sentido": s, "circular": False if "_depois_" in s else b.get("circular", False)}, f"busca {SENTIDOS[s]}", "alternativa")
         por({**b, "circular": not b.get("circular", False)}, "busca com a volta" if not b.get("circular") else "busca sem a volta", "alternativa")
@@ -394,8 +397,6 @@ def _hipoteses_de_busca(regra):
         for u in ["numero"] + [c["nome"] for c in regra["componentes"] if len(regra["componentes"]) > 1]:
             for s in ("superior", "inferior", "alternado"):
                 por({"unidade": u, "sentido": s}, f"busca {SENTIDOS[s]}, mudando {'o número inteiro' if u == 'numero' else 'só ' + u}", "hipótese: o regulamento não declara busca")
-    if regra.get("busca_desclassificado"):
-        por(regra["busca_desclassificado"], "regra declarada para desclassificado", "declarada, se a referência existia e foi desclassificada")
     return r
 
 
@@ -421,6 +422,8 @@ def cenarios(regra, bilhetes, publicado, quantidades=(3, 10, 100, 1000)):
                 continue
             q = c["examinados_antes"]
             n = c["_n"]
+            if "desclassificada" in origem:
+                c["necessarias"] = ["o número de referência foi distribuído e depois desclassificado", *c["necessarias"]]
             pr = {str(k): busca.prob_nenhum_antes(n, q, k) for k in quantidades if k <= n}
             linhas.append({**x, "estado": "compatível só se a condição for confirmada", "examinados_antes": q, "necessarias": c["necessarias"], "sem_elegivel": c["sem_elegivel"], "maximo_de_elegiveis_possivel": c["maximo_de_elegiveis_possivel"], "suficiente": True,
                            "chance_de_a_faixa_estar_vazia_se_entregues_ao_acaso": pr, "a_favor": ["é o que o regulamento declara"] if origem == "declarada" else [], "contra": [] if origem == "declarada" else ["não é a regra declarada"], "documentos": documentos(c)[:4]})
@@ -440,7 +443,7 @@ def cenarios(regra, bilhetes, publicado, quantidades=(3, 10, 100, 1000)):
     decl = [x for x in linhas if str(x.get("origem", "")).startswith("declarada") and x.get("examinados_antes") is not None]
     comuns = None
     if decl:
-        comuns = [f"em todas as extrações informadas, a regra declarada exige que ao menos {min(x['examinados_antes'] for x in decl):,} números não fossem elegíveis".replace(",", ".")] if len({x["hipotese"].rsplit(" (", 1)[0] for x in decl}) == 1 else None
+        comuns = [f"em todas as extrações informadas, a regra declarada exige que ao menos {min(x['examinados_antes'] for x in decl):,} números não fossem elegíveis".replace(",", ".").replace("a regra declarada exige", "a regra declarada exige" if len({x["hipotese"].rsplit(" (", 1)[0] for x in decl}) == 1 else "qualquer das regras declaradas exige")]
     pedidos = {}
     for x in linhas:  # cada pedido aparece uma vez; a linha cita só o nome dele
         for d in x.get("documentos", []):

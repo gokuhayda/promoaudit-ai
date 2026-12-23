@@ -56,8 +56,8 @@ class Caso(unittest.TestCase):
         self.id = self.r(acao="abrir", assunto="Ata", canal="lai", pedidos=P)["id"]
         self.proto()
         s = self.ev("resposta", "2030-03-08", respondido=[{"id": "2", "situacao": "negado", "trecho": "documento sigiloso"}])
-        self.assertEqual([(x["o_que"], x["ate"]) for x in s["prazos"]], [("recorrer, se quiser", "2030-03-18")])
-        self.assertEqual(self.ev("recurso", "2030-03-10")["prazos"], [])
+        self.assertEqual([(x["o_que"], x["ate"]) for x in s["prazos"]], [("recorrer, se quiser", "2030-03-18"), ("resposta do órgão ao que falta (1)", "2030-03-21")])
+        self.assertEqual([x["o_que"] for x in self.ev("recurso", "2030-03-10")["prazos"]], ["resposta do órgão ao que falta (1)"])
 
     def test_recusas(self):
         self.proto()

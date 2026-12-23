@@ -465,7 +465,7 @@ def _procedencia(url):
 
 
 @comando("calcular", "calculate", "auditoria", "Calcula o número de referência com a regra declarada", regra=P("objeto", "regra em JSON"), resposta=P("arquivo", "arquivo com a regra", posicional=True),
-         bilhetes=P("lista", "cinco bilhetes, do 1º ao 5º prêmio"), extracao=P("inteiro", "busca a extração na CAIXA"), publicado=P(ajuda="número divulgado, para comparar"),
+         bilhetes=P("lista", "cinco bilhetes, do 1º ao 5º prêmio; ? no algarismo ilegível"), extracao=P("inteiro", "busca a extração na CAIXA"), publicado=P(ajuda="número divulgado, para comparar"),
          elegiveis=P("arquivo", "um número por linha, com ';estado' opcional e sem dados pessoais"), fonte_bilhetes=P(ajuda="endereço de onde você tirou os bilhetes"))
 def calcular(ctx, regra, resposta, bilhetes, extracao, publicado, elegiveis, fonte_bilhetes):
     if resposta:
@@ -478,8 +478,18 @@ def calcular(ctx, regra, resposta, bilhetes, extracao, publicado, elegiveis, fon
         bilhetes, origem = e["bilhetes"], f"FONTE_OFICIAL: CAIXA, extração {extracao}, {e['data']}. {e['aviso']}"
     if not bilhetes:
         raise ErroUso("informe os bilhetes ou o número da extração")
+    nota = None
+    if any("?" in str(b) for b in bilhetes):
+        ps, fora = regras.ilegiveis(regra, bilhetes)
+        if len(ps) != 1 or fora:
+            cls = {classificar(regra, regras.ler_numero(regra, n), publicado) for n in ps}
+            um = cls.pop() if len(cls) == 1 and not fora and publicado else ("INSUFFICIENT_DATA", "o algarismo ilegível muda o resultado: leia o bilhete em outra cópia ou na CAIXA")
+            return {"referencia": None, "referencias_possiveis": sorted(ps)[:20], "quantas_possiveis": len(ps), "leituras_fora_da_faixa": fora, "extracao": origem, "classe": um[0], "motivo": um[1],
+                    **({"publicado": publicado, "alguma_leitura_da_o_divulgado": any(re.sub(r"\D", "", n) == re.sub(r"\D", "", str(publicado)) for n in ps)} if publicado else {}), "aviso": AVISO}
+        bilhetes = next(iter(ps.values()))
+        nota = "o algarismo ilegível não muda o número de referência: todos os valores possíveis dão o mesmo resultado"
     r = regras.apurar(regra, bilhetes)
-    s = {"referencia": r["numero"], "passos": r["passos"], "extracao": origem, "lacunas": regra.get("lacunas", []), "conflitos": regra.get("conflitos", [])}
+    s = {"referencia": r["numero"], **({"ilegivel": nota} if nota else {}), "passos": r["passos"], "extracao": origem, "lacunas": regra.get("lacunas", []), "conflitos": regra.get("conflitos", [])}
     estados = None
     if elegiveis:
         estados = {}
@@ -839,13 +849,13 @@ def juridico_cmd(ctx, tema):
     r = juridico.fora_do_limite(tema)
     if r:
         return r
-    n = juridico.normas(tema)
-    return n if n["normas"] else {**juridico.normas(), "nota": "Não achei esse tema; estes são os disponíveis."}
+    n = juridico.normas(tema, hoje=ctx.hoje)
+    return n if n["normas"] else {**juridico.normas(hoje=ctx.hoje), "nota": "Não achei esse tema; estes são os disponíveis."}
 
 
 @comando("legislacao", "law", "juridico", "Normas do registro, com filtro por data", tema=P(ajuda="tema", posicional=True), na_data=P("data", "data do fato"))
 def legislacao(ctx, tema, na_data):
-    return juridico.normas(tema, na_data)
+    return juridico.normas(tema, na_data, ctx.hoje)
 
 
 @comando("direitos", "rights", "juridico", "Direitos de quem participa, com a norma")

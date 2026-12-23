@@ -92,6 +92,32 @@ def _bilhetes(bilhetes):
     return bilhetes
 
 
+def ilegiveis(regra, bilhetes):
+    """Bilhetes com '?' no algarismo que não se lê. Devolve {referência: exemplo de bilhetes} e quantas leituras não cabem na regra.
+
+    Às vezes o algarismo ilegível não entra na conta, ou todos os valores dão o mesmo número: aí ele não faz falta.
+    """
+    from itertools import product
+    if not isinstance(bilhetes, list) or any(not isinstance(b, str) or not re.fullmatch(r"[0-9?]{5,6}", b) for b in bilhetes):
+        raise ErroRegra("bilhete deve ser texto com 5 ou 6 dígitos; use ? no lugar do algarismo ilegível")
+    ps = [(i, j) for i, b in enumerate(bilhetes) for j, x in enumerate(b) if x == "?"]
+    if not 1 <= len(ps) <= 4:
+        raise ErroRegra("são aceitos de 1 a 4 algarismos ilegíveis")
+    r, fora = {}, 0
+    for v in product("0123456789", repeat=len(ps)):
+        bs = [list(b) for b in bilhetes]
+        for (i, j), x in zip(ps, v):
+            bs[i][j] = x
+        bs = ["".join(b) for b in bs]
+        try:
+            r.setdefault(apurar(regra, bs)["numero"], bs)
+        except ErroRegra as e:
+            if "fora da faixa" not in str(e):
+                raise
+            fora += 1
+    return r, fora
+
+
 def _largura(c):
     return c.get("largura", len(c["digitos"]))
 

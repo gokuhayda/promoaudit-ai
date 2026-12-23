@@ -121,13 +121,19 @@ def situacao(c, hoje):
     pz = [{"o_que": f"atender à exigência do evento {x['evento']}", "de_quem": "seu", "ate": x["ate"], "base": x["base"]} for x in abertas if x["ate"]]
     resp = [x for x in ev if x["tipo"] == "resposta"]
     fim = "encerramento" in tipos
-    if not resp and not fim and not abertas:
+    pendentes = [x for x in acomp["itens"] if x["situacao"] not in ("respondido", "negado")]
+    if (not resp or pendentes) and not fim and not abertas:
         # o pedido de complemento suspende a contagem, que é retomada quando a pessoa atende
-        pausa = sum((date.fromisoformat(feitas[x["n"]]) - date.fromisoformat(x["data"])).days for x in ev if x["tipo"] == "exigencia")
+        pausa, ate = 0, None  # exigências ao mesmo tempo suspendem uma vez só: soma a união dos períodos
+        for a, z in sorted((date.fromisoformat(x["data"]), date.fromisoformat(feitas[x["n"]])) for x in ev if x["tipo"] == "exigencia"):
+            a = max(a, ate) if ate else a
+            if z > a:
+                pausa += (z - a).days
+            ate = max(z, ate) if ate else z
         z = prazos(c["canal"], (date.fromisoformat(p["data"]) + timedelta(days=max(0, pausa))).isoformat())
         if z.get("resposta_ate"):
             pr = [x for x in ev if x["tipo"] == "prorrogacao"]
-            pz.append({"o_que": "resposta do órgão", "de_quem": "do órgão", "ate": (pr[-1].get("prazo_ate") if pr else None) or (z["com_prorrogacao_ate"] if pr else z["resposta_ate"]), "base": f"estimativa a partir do protocolo ({z['norma']})" + (f", com {pausa} dia(s) de suspensão" if pausa > 0 else ""), **({} if pr else {"se_prorrogar": z["com_prorrogacao_ate"]})})
+            pz.append({"o_que": "resposta do órgão" if not resp else f"resposta do órgão ao que falta ({', '.join(str(x['id']) for x in pendentes)})", "de_quem": "do órgão", "ate": (pr[-1].get("prazo_ate") if pr else None) or (z["com_prorrogacao_ate"] if pr else z["resposta_ate"]), "base": f"estimativa a partir do protocolo ({z['norma']})" + (f", com {pausa} dia(s) de suspensão" if pausa > 0 else ""), **({} if pr else {"se_prorrogar": z["com_prorrogacao_ate"]})})
         msg = [x for x in ev if x["tipo"] == "mensagem" and x.get("prazo_ate")]
         if msg:
             pz.append({"o_que": "resposta ao e-mail", "de_quem": "da empresa ou do órgão", "ate": msg[-1]["prazo_ate"], "base": "prazo que você pediu; não é prazo legal"})
@@ -152,6 +158,8 @@ def situacao(c, hoje):
         passo += acomp["proximo_passo"]
     if fim and ab:
         passo.append("encerrada com pedidos em aberto: leia o motivo; fato ou documento novo pode justificar outra manifestação que cite este protocolo")
+    if (fim or any(x["situacao"] == "negado" for x in acomp["itens"])) and c["canal"] == "falabr":
+        passo.append("se houve decisão em processo administrativo federal e você é parte ou é afetado por ela, cabe recurso em 10 dias da ciência (Lei 9.784/1999, arts. 58 e 59), salvo prazo próprio na notificação; na dúvida, pergunte à Defensoria")
     if "encaminhamento" in tipos:
         passo.append("pergunte o número do processo no órgão de destino")
     return {**base, "situacao": s, "prazos": pz, "exigencias_abertas": abertas, "pedidos": acomp["itens"], "comprovantes_que_faltam": falta, "proximo_passo": passo or ["aguarde; registre qualquer aviso com a data e o comprovante"],

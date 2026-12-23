@@ -84,6 +84,8 @@ def normalizar_json(p):
                          "valor_unitario": _dinheiro(x.get("valor_unitario")), "ordem": str(x.get("ordem") or ""),
                          "entrega": x.get("data_entrega")} for x in a.get("premios") or []],
         } for a in p.get("apuracoes") or []],
+        # a documentação da fonte não prevê aderentes na resposta; se um dia vierem, não se perdem
+        **({"aderentes": [{"cnpj": x.get("cnpj"), "nome": x.get("nomeFantasia") or x.get("razaoSocial"), "uf": x.get("uf")} for x in p["aderentes"] if isinstance(x, dict)]} if isinstance(p.get("aderentes"), list) else {}),
     }
 
 
@@ -136,6 +138,14 @@ def deduplicar(promocoes):
     return list(por_num.values()), {c: sorted(n) for c, n in certs.items() if len(n) > 1}
 
 
+def _certificado(t):
+    """A fonte só acha o certificado sem pontuação; o regulamento o mostra como 01.012345/2026."""
+    d = re.sub(r"[\s./-]", "", str(t))
+    if not re.fullmatch(r"[0-9]{4,20}", d):
+        raise ErroRadar("certificado deve ter só números, com ou sem ponto e barra")
+    return d
+
+
 def consulta_url(ano, formato="json", **f):
     if not re.fullmatch(r"\d{4}", str(ano)):
         raise ErroRadar("ano deve ter 4 dígitos")
@@ -155,7 +165,7 @@ def consulta_url(ano, formato="json", **f):
         q["modalidade"] = m
     for k, api in (("promotora", "nomeMandatario"), ("certificado", "numeroCertificado"), ("nome", "nomePromocao")):
         if f.get(k):
-            q[api] = f[k]
+            q[api] = _certificado(f[k]) if k == "certificado" else f[k]
     return SCPC + formato + "?" + urlencode(q)
 
 
@@ -300,7 +310,7 @@ def filtrar(proms, **f):
     if f.get("situacao"):
         r = [p for p in r if chave_texto(p["situacao"]) == chave_texto(f["situacao"])]
     if f.get("certificado"):
-        r = [p for p in r if p["certificado"] == f["certificado"]]
+        r = [p for p in r if p["certificado"] and re.sub(r"\D", "", p["certificado"]) == _certificado(f["certificado"])]
     if f.get("cnpj"):
         r = [p for p in r if p["promotora"]["cnpj"] == cnpj.limpar(f["cnpj"])]
     if f.get("premio_minimo") is not None:

@@ -28,13 +28,21 @@
       "id": "DEC-70951",
       "nome": "Decreto 70.951/1972",
       "url": "https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm",
-      "situacao": "citada pelo órgão; texto a conferir",
+      "situacao": "lida na fonte oficial",
       "vigencia_inicio": "1972-08-10",
       "temas": [
-        "autorizacao"
+        "autorizacao",
+        "loteria_federal",
+        "entrega",
+        "publicidade"
       ],
       "pontos": [
-        "Regulamenta a Lei 5.768/1971."
+        "Arts. 1º e 2º: regulamenta a Lei 5.768/1971; a autorização é dada a empresa em dia com tributos e vale por até 12 meses.",
+        "Art. 5º: o prêmio é entregue em até 30 dias. Art. 6º: não reclamado em 180 dias, o direito caduca e o valor vai ao Tesouro.",
+        "Art. 15, § 5º: o prêmio não pode ser convertido em dinheiro.",
+        "Art. 16: o sorteio segue o resultado da Loteria Federal.",
+        "Art. 19: a divulgação não pode induzir a erro.",
+        "Vários artigos foram alterados ou revogados: confira a redação na data do fato."
       ]
     },
     {
@@ -194,6 +202,22 @@
       ]
     },
     {
+      "id": "DEC-11034",
+      "nome": "Decreto 11.034/2022 (SAC, revogado)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/D11034.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "2022-10-03",
+      "vigencia_fim": "2026-11-01",
+      "temas": [
+        "sac"
+      ],
+      "pontos": [
+        "Valeu até a véspera do Decreto 13.135/2026, que o revogou. Serve para fato anterior.",
+        "Art. 2º: alcançava serviços regulados pelo Executivo federal, não a oferta e a contratação.",
+        "Art. 13: resposta em até 7 dias corridos do registro."
+      ]
+    },
+    {
       "id": "LEI-9099",
       "nome": "Lei dos Juizados Especiais (Lei 9.099/1995)",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
@@ -212,13 +236,17 @@
       "id": "LGPD",
       "nome": "Lei Geral de Proteção de Dados (Lei 13.709/2018)",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
-      "situacao": "texto a conferir",
+      "situacao": "lida na fonte oficial",
       "vigencia_inicio": "2020-09-18",
       "temas": [
         "dados_pessoais"
       ],
       "pontos": [
-        "Trata do uso de dados pessoais, inclusive de ganhadores e participantes."
+        "Art. 5º, XI, e art. 12: dado anonimizado, sem volta possível, deixa de ser dado pessoal.",
+        "Art. 7º: tratar dado pessoal exige base legal, como consentimento, obrigação legal ou legítimo interesse.",
+        "Art. 18: a pessoa pode pedir confirmação, acesso, correção e eliminação dos próprios dados.",
+        "Art. 23: o poder público trata dados para fim público e informa como.",
+        "Art. 65: a maior parte vale desde setembro de 2020; as sanções dos arts. 52 a 54, desde 01/08/2021."
       ]
     },
     {
@@ -237,7 +265,43 @@
         "Art. 18: a ouvidoria federal responde em 30 dias, prorrogáveis por igual período com justificativa.",
         "Art. 18, § 2º (redação do Decreto 10.228/2020): se faltar informação, a ouvidoria pede complemento, a atender em 20 dias do recebimento.",
         "Art. 18, § 3º: não cabem pedidos sucessivos de complemento, salvo por situação surgida com o que foi apresentado.",
-        "Art. 18, § 4º: o pedido de complemento suspende o prazo da ouvidoria, retomado quando a pessoa responde.", "Art. 18, § 5º: sem o complemento no prazo, a manifestação é arquivada sem resposta conclusiva."
+        "Art. 18, § 4º: o pedido de complemento suspende o prazo da ouvidoria, retomado quando a pessoa responde.",
+        "Art. 18, § 5º: sem o complemento no prazo, a manifestação é arquivada sem resposta conclusiva."
+      ]
+    },
+    {
+      "id": "LEI-9784",
+      "nome": "Lei 9.784/1999 (processo administrativo federal)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "1999-02-01",
+      "temas": [
+        "denuncia",
+        "recurso",
+        "prazo"
+      ],
+      "pontos": [
+        "Art. 48: o órgão tem o dever de decidir. Art. 49: encerrada a instrução, em até 30 dias, prorrogáveis com motivo.",
+        "Art. 58: recorre quem é parte ou é afetado pela decisão. Quem só denunciou pode não ter esse direito.",
+        "Art. 59: sem prazo específico em lei, o recurso é em 10 dias da ciência.",
+        "Art. 66: não se conta o dia da ciência; se o último dia não é útil, passa ao seguinte.",
+        "Art. 69: vale de forma subsidiária quando há lei própria."
+      ]
+    },
+    {
+      "id": "CC",
+      "nome": "Código Civil (Lei 10.406/2002)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "2003-01-11",
+      "temas": [
+        "oferta",
+        "responsabilidade"
+      ],
+      "pontos": [
+        "Arts. 186, 187 e 927: quem causa dano por ato ilícito ou abuso de direito deve repará-lo. Exige prova do dano e da ligação com o ato.",
+        "Arts. 427 e 429: proposta e oferta ao público obrigam, salvo as exceções do texto.",
+        "Arts. 854 a 860: promessa pública de recompensa obriga quem promete. Concurso precisa de prazo."
       ]
     }
   ],
