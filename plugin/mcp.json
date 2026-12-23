@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "promoaudit": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-project",
+        "--python",
+        ">=3.11",
+        "--with",
+        "mcp>=2.4,<3",
+        "--with",
+        "pypdf>=7.3,<8",
+        "python",
+        "servidor.py"
+      ],
+      "cwd": "."
+    }
+  }
+}

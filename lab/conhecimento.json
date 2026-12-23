@@ -1,0 +1,299 @@
+{
+ "formato": "promoaudit-conhecimento/1",
+ "tipos": {
+  "conhecimento_confirmado": "verificado e com teste",
+  "hipotese_em_investigacao": "ainda sem teste; não pode estar no plugin como regra",
+  "metodo_matematico_validado": "conferido por oráculo independente",
+  "heuristica_experimental": "ajuda, mas é escolha; diz o limite",
+  "regra_temporal": "vale numa data; exige conferir",
+  "especifico_de_caso": "não entra no repositório"
+ },
+ "itens": [
+  {
+   "id": "condicoes-necessarias",
+   "tipo": "metodo_matematico_validado",
+   "o_que": "Dada a regra de busca, a faixa que teria de estar sem elegível para sair o divulgado é um conjunto exato de intervalos.",
+   "codigo": "mecanismo.py: examinados, condicoes",
+   "testes": [
+    "tests.test_mecanismo.Condicoes.test_exemplo_a_mao",
+    "tests.test_mecanismo.Condicoes.test_reflexo"
+   ],
+   "limite": "Vale para a regra declarada. Não diz por que os números não eram elegíveis."
+  },
+  {
+   "id": "necessaria-nao-e-causa",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Não distribuído, inelegível desde o início e desclassificado depois satisfazem a mesma conta e pedem documentos diferentes.",
+   "codigo": "mecanismo.py: condicoes, documentos",
+   "testes": [
+    "tests.test_mecanismo.Condicoes.test_desclassificacao_usa_a_regra_propria"
+   ],
+   "limite": ""
+  },
+  {
+   "id": "regioes-de-atracao",
+   "tipo": "metodo_matematico_validado",
+   "o_que": "Em sequência com pouca ocupação, quem está na borda do vazio herda quase toda a chance.",
+   "codigo": "mecanismo.py: atracao, equidade",
+   "testes": [
+    "tests.test_mecanismo.Equidade.test_sequencia_com_pouca_ocupacao",
+    "tests.test_mecanismo.Equidade.test_esparsa_extremos_e_aleatoria"
+   ],
+   "limite": "A distribuição real só a promotora conhece."
+  },
+  {
+   "id": "medidas-de-equidade",
+   "tipo": "metodo_matematico_validado",
+   "o_que": "Gini, entropia, variação total e participantes efetivos descrevem a chance que o mecanismo dá.",
+   "codigo": "mecanismo.py: metricas",
+   "testes": [
+    "tests.test_mecanismo.Equidade.test_faixa_cheia_e_igualdade"
+   ],
+   "limite": "Não são probabilidade de fraude nem critério legal."
+  },
+  {
+   "id": "divisor-que-serve",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Achar um divisor que explica a diferença é comum ao acaso e não serve de evidência.",
+   "codigo": "mecanismo.py: cenarios",
+   "testes": [
+    "tests.test_mecanismo.Cenarios.test_divisor_que_serve_nao_e_evidencia"
+   ],
+   "limite": ""
+  },
+  {
+   "id": "cenarios-coexistem",
+   "tipo": "heuristica_experimental",
+   "o_que": "Mudar uma peça da regra por vez cobre as leituras mais comuns.",
+   "codigo": "mecanismo.py: _hipoteses_de_busca",
+   "testes": [
+    "tests.test_mecanismo.Cenarios.test_matriz",
+    "tests.test_mecanismo.Cenarios.test_promocao_regular"
+   ],
+   "limite": "A lista de leituras é escolha do projeto; outra pode existir."
+  },
+  {
+   "id": "documento-mais-barato",
+   "tipo": "heuristica_experimental",
+   "o_que": "Pedir primeiro o dado agregado que derruba a hipótese.",
+   "codigo": "mecanismo.py: documentos",
+   "testes": [
+    "tests.test_mecanismo.Cenarios.test_matriz"
+   ],
+   "limite": "Os custos são unidades declaradas, não medidas."
+  },
+  {
+   "id": "contradicao-interna",
+   "tipo": "heuristica_experimental",
+   "o_que": "Datas de extração, regras de busca, remissões, endereços e prazos se contradizem em pontos diferentes do regulamento.",
+   "codigo": "documentos.py: contradicoes",
+   "testes": [
+    "tests.test_mecanismo.Regulamento.test_contradicoes_plantadas",
+    "tests.test_mecanismo.Regulamento.test_casos_que_o_detector_nunca_viu"
+   ],
+   "limite": "Padrões de texto. Só a data de extração foi medida em textos que o detector não conhecia."
+  },
+  {
+   "id": "homologacao-e-calculo",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Promoção homologada pode ter diferença de cálculo a esclarecer; uma coisa não prova nem anula a outra.",
+   "codigo": "comandos.py: contraevidencias",
+   "testes": [
+    "tests.test_mecanismo.Cadastro.test_homologada_conta_a_favor"
+   ],
+   "limite": ""
+  },
+  {
+   "id": "copia-processada",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Cópia que passou por IA ou anotação muda hash e metadados e não substitui o original.",
+   "codigo": "evidencias.py: _procedencia; metadados.py",
+   "testes": [
+    "tests.test_dossie.Procedencia.test_copia_anotada_nao_toma_o_lugar_do_original",
+    "tests.test_rc3.F15Documentos.test_copia_feita_por_ia_e_apontada"
+   ],
+   "limite": ""
+  },
+  {
+   "id": "anexo-citado-e-ausente",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Formulário com limite ignora o excedente, e o texto passa a citar anexo que não foi.",
+   "codigo": "dossie.py: prontidao",
+   "testes": [
+    "tests.test_dossie.Prontidao.test_mencao_sem_anexo_limite_e_repetido"
+   ],
+   "limite": ""
+  },
+  {
+   "id": "limites-do-falabr",
+   "tipo": "regra_temporal",
+   "o_que": "10 arquivos, 30 MB e 7.000 caracteres, vistos no formulário.",
+   "codigo": "dossie.py: PORTAIS",
+   "testes": [
+    "tests.test_dossie.Prontidao.test_lacuna_tamanho_e_acusacao"
+   ],
+   "limite": "Visto em 23/12/2026. Confira no formulário."
+  },
+  {
+   "id": "busca-por-aderente",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "A fonte oficial acha promoções pelo nome de quem não é a mandatária, sem dizer o papel dessa empresa.",
+   "codigo": "comandos.py: _associadas",
+   "testes": [
+    "tests.test_rc3.F10Fontes.test_promocao_achada_pelo_nome_com_outra_mandataria_nao_some"
+   ],
+   "limite": "Visto em 23/12/2026."
+  },
+  {
+   "id": "evidencia-minima",
+   "tipo": "metodo_matematico_validado",
+   "o_que": "Um agregado (maior, menor, total ou quantidade numa faixa) pode decidir uma hipótese de busca sem a lista de números.",
+   "codigo": "metodo.py: limites, evidencia_minima",
+   "testes": [
+    "tests.test_metodo.Limites.test_contra_todos_os_conjuntos_possiveis",
+    "tests.test_metodo.EvidenciaMinima.test_mundos_sorteados_contra_a_lista"
+   ],
+   "limite": "Decide se a regra, aplicada, pararia no divulgado. Não diz se foi aplicada. Custos são ordem de preferência, não preço."
+  },
+  {
+   "id": "dado-incompleto",
+   "tipo": "metodo_matematico_validado",
+   "o_que": "Com dados parciais, o mínimo e o máximo de elegíveis numa faixa são exatos; quando a hipótese cai nos dois extremos, ela cai.",
+   "codigo": "metodo.py: limites",
+   "testes": [
+    "tests.test_metodo.EvidenciaMinima.test_total_sozinho_pode_refutar",
+    "tests.test_metodo.EvidenciaMinima.test_dado_impossivel_e_dito"
+   ],
+   "limite": "Supõe que o dado informado é verdadeiro e que o divulgado era elegível."
+  },
+  {
+   "id": "melhor-defesa",
+   "tipo": "heuristica_experimental",
+   "o_que": "Antes de afirmar divergência, monta-se a melhor explicação regular ainda de pé, começando por engano de quem audita.",
+   "codigo": "metodo.py: defesa",
+   "testes": [
+    "tests.test_metodo.Defesa.test_acha_o_engano_de_quem_transcreve",
+    "tests.test_metodo.Defesa.test_nao_inventa_explicacao"
+   ],
+   "limite": "Só procura deslizes simples: um algarismo, ordem de prêmios, posição contada de outro jeito. Dois enganos juntos passam."
+  },
+  {
+   "id": "leituras-da-regra",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Ambiguidade de texto só importa se as leituras defensáveis dão resultados diferentes.",
+   "codigo": "metodo.py: leituras",
+   "testes": [
+    "tests.test_metodo.Leituras.test_diz_se_importa",
+    "tests.test_metodo.Leituras.test_leituras_iguais"
+   ],
+   "limite": "Quem escreve as leituras é o agente ou a pessoa."
+  },
+  {
+   "id": "fontes-com-a-mesma-origem",
+   "tipo": "heuristica_experimental",
+   "o_que": "Várias páginas que copiam o mesmo texto valem uma fonte. Erro repetido também denuncia origem comum.",
+   "codigo": "metodo.py: independencia",
+   "testes": [
+    "tests.test_metodo.Fontes.test_medida",
+    "tests.test_metodo.Fontes.test_erro_copiado"
+   ],
+   "limite": "Texto reescrito com um terço das palavras trocadas passa por independente. O total de grupos é um teto."
+  },
+  {
+   "id": "selecao-antes-da-taxa",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Proporção calculada sobre casos escolhidos por suspeita mede a escolha, não a empresa. Repetição não mostra causa.",
+   "codigo": "metodo.py: longitudinal",
+   "testes": [
+    "tests.test_metodo.Tempo.test_escolha_por_suspeita_nao_da_taxa",
+    "tests.test_metodo.Tempo.test_mudanca_e_recorrencia"
+   ],
+   "limite": ""
+  },
+  {
+   "id": "forca-da-frase",
+   "tipo": "heuristica_experimental",
+   "o_que": "A força da frase não pode passar do que o nível das evidências sustenta, e chance sem hipótese engana.",
+   "codigo": "metodo.py: calibrar",
+   "testes": [
+    "tests.test_metodo.Calibrar.test_frases"
+   ],
+   "limite": "Lista de palavras em português e poucas em inglês. Ironia e insinuação passam."
+  },
+  {
+   "id": "resposta-ponto-a-ponto",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Resposta de órgão se lê pedido a pedido, com o trecho. Homologação fala do ato, não da conta.",
+   "codigo": "metodo.py: acompanhar",
+   "testes": [
+    "tests.test_metodo.Resposta.test_silencio_fica_em_aberto",
+    "tests.test_metodo.Resposta.test_exige_trecho"
+   ],
+   "limite": "Quem diz se o trecho responde é a pessoa ou o agente."
+  },
+  {
+   "id": "novidade",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Inédito, reprodução independente e refutação são contribuições diferentes de mesmo valor. Quem já conhecia o resultado não reproduz às cegas.",
+   "codigo": "metodo.py: novidade",
+   "testes": [
+    "tests.test_metodo.Novidade.test_tipos",
+    "tests.test_metodo.Novidade.test_regular_vale_igual_e_acusacao_nao_entra"
+   ],
+   "limite": "Compara com o registro disponível. A cegueira é declarada por quem participa."
+  },
+  {
+   "id": "selar-antes-de-ver",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Calcular e guardar o número antes de olhar o divulgado evita ajustar a leitura da regra ao resultado.",
+   "codigo": "investigar.py: candidatas, concluir",
+   "testes": [
+    "tests.test_metodo.Cega.test_so_mostra_o_divulgado_depois_do_selo"
+   ],
+   "limite": "O registro mostra a ordem dos passos, não o que a pessoa ou a IA já sabia."
+  },
+  {
+   "id": "pacote-cego",
+   "tipo": "heuristica_experimental",
+   "o_que": "O que vai a quem investiga às cegas é varrido antes, também dentro de zip e com disfarces simples.",
+   "codigo": "metodo.py: vazamentos",
+   "testes": [
+    "tests.test_metodo.Cega.test_pacote"
+   ],
+   "limite": "Não lê texto dentro de imagem ou PDF; dica indireta passa."
+  },
+  {
+   "id": "versoes-antigas",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Página removida ou alterada pode ter cópia datada; muda a versão quando muda o conteúdo.",
+   "codigo": "metodo.py: capturas",
+   "testes": [
+    "tests.test_metodo.Arquivo.test_versoes"
+   ],
+   "limite": "Falta de captura não prova que a página não existia. O serviço não respondeu ao ambiente de teste."
+  },
+  {
+   "id": "caso-administrativo",
+   "tipo": "regra_temporal",
+   "o_que": "Exigência do órgão tem prazo curto e, sem resposta, arquiva a manifestação; o complemento repete só o que ficou em aberto.",
+   "codigo": "acompanhamento.py: situacao, registrar, complementar, pistas",
+   "testes": [
+    "tests.test_acompanhamento.Caso.test_ciclo",
+    "tests.test_acompanhamento.Caso.test_complemento"
+   ],
+   "limite": "Prazos do Decreto 9.492/2018 e da Lei 12.527/2011 conferidos em 23/12/2026; vale a data do portal."
+  },
+  {
+   "id": "correspondencia-com-prova",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Mensagem formal só vale como prova se o que a pessoa aprovou, o que saiu e o que ficou nos enviados são o mesmo texto.",
+   "codigo": "correspondencia.py: conferir_canal, redigir, aprovar, registrar_envio, comprovante",
+   "testes": [
+    "tests.test_correspondencia.Fluxo.test_do_rascunho_ao_dossie",
+    "tests.test_correspondencia.Fluxo.test_ia_nao_aprova",
+    "tests.test_correspondencia.Fluxo.test_duplicada_massa_e_acusacao"
+   ],
+   "limite": "Envio testado só em servidor local. O PromoAudit não controla a integração de e-mail do agente: a trava depende de o agente seguir a skill e do pedido de permissão do próprio aplicativo."
+  }
+ ]
+}

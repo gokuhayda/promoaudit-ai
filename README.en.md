@@ -1,0 +1,86 @@
+# PromoAudit AI
+
+![PromoAudit AI. Discover. Cross-check. Verify. Prize draws, coupons, discounts and prices.](marca/card-en.png)
+
+**A plugin that gives your AI the method and the calculator to investigate promotions in Brazil.**
+
+The AI you already use does the searching, reading and talking. PromoAudit adds investigation playbooks, exact arithmetic, evidence control and the official complaint channels. There is no server, account or tracking.
+
+[Português](README.md) · [Install guide](docs/INSTALAR.md) · [Tutorial](docs/TUTORIAL.md) · [What was tested](docs/TESTES.md) (guides in Portuguese)
+
+## Ask things like
+
+| You say | What happens |
+|---|---|
+| "Did this prize draw follow its rules?" | The AI reads the rule; the engine redoes the maths and compares it with the published number |
+| "Check my lucky numbers" | Compares your numbers without storing any |
+| "What would have to be true for this number to win?" | Works out the exact condition, lists the competing explanations and the document that settles it |
+| "Look into this company's promotions over the last five years" | Queries the official register and shows the history |
+| "Is this Black Friday deal real?" | Compares the offer with dated prices from before |
+| "Find coupons for this pizza chain" | Looks for public coupons and checks their conditions |
+| "Find flaws in this discount" | Simulates the coupon rule without touching the store |
+| "Does this video contradict itself?" | Flags the numbers and dates in the transcript and compares them with the terms and the cart |
+| "What is the least I need to ask the company?" | Points to the cheapest figure that settles it, often a total, with no list of people |
+| "Write to the company and keep track" | Checks the address, shows a preview and goes on only with your approval; then tracks deadline and reply |
+| "Where can I complain?" | Points to the right channel and writes a draft, which you send |
+| "Build the case file and check it before I submit" | Creates the report, evidence table, charts and a script that redoes the maths; flags missing or duplicate attachments |
+
+## Install
+
+**Claude Code**
+
+```text
+/plugin install promoaudit --marketplace gokuhayda/promoaudit-ai
+```
+
+**Gemini CLI:** download `promoaudit-plugin-*.zip` from the releases page, unzip it and run:
+
+```bash
+gemini extensions install ./promoaudit
+```
+
+**Codex**
+
+```bash
+codex plugin marketplace add gokuhayda/promoaudit-ai
+codex plugin add promoaudit@promoaudit-ai
+```
+
+All three use [uv](https://docs.astral.sh/uv/) to start the local server; it fetches Python 3.11 if needed. Without uv the skills still work and the engine runs from the terminal. For other apps, see the [install guide](docs/INSTALAR.md), which says what was tested in each.
+
+**Terminal only**, with Python 3.10 or newer and no dependencies:
+
+```bash
+pip install git+https://github.com/gokuhayda/promoaudit-ai
+promoaudit help
+```
+
+## How it works
+
+The AI can misread, so every decision cites a clause. Code does the maths; it knows no company. Before reporting a difference, the method requires looking for amendments, disqualifications and your own mistakes. One explained problem does not hide another: contradictory dates are reported even when the number is right.
+
+A difference does not prove wrongdoing, and a match does not prove everything went well.
+
+## Before you use a result
+
+- This tool supports investigation and calculation.
+- Its results are not court decisions or official findings of fraud.
+- Publishing a finding is the decision and responsibility of whoever publishes it, without removing any legal duties the maintainers may have.
+- Possible irregularities should be taken to the competent authorities.
+- No complaint or accusation is ever published automatically.
+
+Read the [responsible disclosure policy](docs/politicas/RESPONSIBLE_DISCLOSURE_POLICY.md).
+
+## Learn by playing
+
+`promoaudit desafio` opens ten made-up promotions. Half are fine, and finding that out scores the same.
+
+## Take part
+
+You don't need a fork to use it. To contribute, fork it, try an idea in [`lab/`](lab/LEIA.md) and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
+
+Most documentation is in Portuguese, like the source documents. The website works in both languages.
+
+Created and maintained by Éric G. R. Sena ([GitHub](https://github.com/gokuhayda)). MIT licence for code and original text.
+
+PromoAudit AI can make mistakes. Check the results against official sources.

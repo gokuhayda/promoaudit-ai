@@ -1,0 +1,16 @@
+{
+  "name": "promoaudit-ai",
+  "owner": {
+    "name": "Éric G. R. Sena"
+  },
+  "metadata": {
+    "description": "Audite sorteios, cupons, descontos e preços no Brasil com a sua IA: pesquisa adaptativa, cálculo exato e canais oficiais."
+  },
+  "plugins": [
+    {
+      "name": "promoaudit",
+      "source": "./plugin",
+      "description": "Audite sorteios, cupons, descontos e preços no Brasil com a sua IA: pesquisa adaptativa, cálculo exato e canais oficiais."
+    }
+  ]
+}

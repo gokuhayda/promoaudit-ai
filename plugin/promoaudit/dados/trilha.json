@@ -1,0 +1,50 @@
+{
+  "inicio": "A urna girou e deixou cair um papel:\n\nUXVhbnRvcyBjdXBvbnMgY2FiZW0gZW0gdW0gZ3J1cG8gZGFzIExvamFzIEzDum1lbj8gTyBuw7ptZXJvIGFicmUgYSBldGFwYSAwMC4=",
+  "etapas": [
+    {
+      "id": "00",
+      "titulo": "A Urna",
+      "bloco": {
+        "sal": "3fab3225c36dc9a91b9cf49b8577f21e",
+        "texto": "MRrRUN1f5l7SWEhGB+AEVOlJVvLazE9ieOI9RJaVPi4GOHZGVgOZ7ejelPEVB8ubKvYJLF7DIP63nctO3c6NCOhj7cFPeRWuHGbdJ1P0+qhW/rfSxz2N08nVkWn0BnELEfaCm/yDTVhoUKS2fg6+Rfv1gDs502PmRC+KoUtfsy8KSrjb36k/f3A2Rkw70X61n1U24s1lO6vac3XkoPjDTV0YXJAgE0XOozLW3PVkPfh7OzsNAiuL4lioj1A627dWSLgzhOdVbmDOOD7P1ZXrfVbH7/yRc66n+Jb9o9UURv9LDftLifHhKKKlKs3xFXq5lVuX5bHEBx3PFJsL3y1qblI0inN9xwGG/n/h0gC+GV1S9GkZfz3TBeTxZzTDRQHxOpEgbo5g60y5xQ7bvcJDYCS4bhLOfdWUjk7epTxiYTh2BFEzaoOiYU+dy64PpyRhy5ACkC7/Rb09QhQropVsEfC29/AHaY90pWUPdEw1EggP0ABkdcayYAK9FuRcMAZ3KKgGzXkUytcy/6fQMA+3tVsiLvL5HKwt2sldrxxf3Azt6XwqcaofMptB4JWZQRpd/z0I+64eZnb4N5uDvPuryimlMs8UAEW+8q68dbkdKRdoDdLc0gSP8ARmJvfeHHDJGYpMQrrBM+ZR1I1fh67kE0vjX1WhZXVis7LnpdFX2ddEYqisUVnhZ9uADPCr7ry6x8hj3hPHWXFDNQ==",
+        "confere": "e0f4a79236fc1d272a5fd6f1a82264ac60b38ac3c7d21497630553319221e18a"
+      }
+    },
+    {
+      "id": "01",
+      "titulo": "As Regras",
+      "bloco": {
+        "sal": "c1aae022ba909fc1dbc6d72078888dd6",
+        "texto": "dnLGswVqqgkkA1cHT0gSvquQKlfxJ3SiiFONkVjpi1aFvxwXtOk5QCwdHoogZAgRK26tBZRe5ozNlDh1S/+DFZTiP1FocmMijKL+PeYWF7emf7HMNJOazpyPEEWLwuwc8ZtE2VgFFOWzadaqTI94bG8VrG2vEWrZpA7mT8wRSo/BjRRDmFcZi9PCYIgdz6n0DnjY8sh2mIxIC5ypVo0QkTywAS1d3n6n5hZejj5x1x9JxYtokV8YYX+/GhHOkFpRmA39Jvvhh62rGKzZNeq33Cl/dOsz14pPZ5TwcWNFA3nwl6NfRcBfEb/EVrV/TnYs4Fa/c3JCoWmhpInxrF/TQAD7mb3x55v4r+Ki6Q2l8JuIz1mLbTpzie/uLFNjDlzp6Twy7Ruj9vNxrxf6d05do7gbe3f68fGZUs4dAcn95gWHwWqsyPVS6Vfpt6IFUJBtuikMS3rmz+xNrbP8x50Vwx+Tjv7X98AMiMk=",
+        "confere": "7a49b74bca98006908a5cdd2b0e21ac69c71e14453641ad255fdca82ba22b1e4"
+      }
+    },
+    {
+      "id": "02",
+      "titulo": "Os Números",
+      "bloco": {
+        "sal": "13b40813f6409d09fb27aca388dd67d0",
+        "texto": "PHNYyVvxWeNn4u/Ov/TfiQKwG+JKDYuMjzqkbxMOztU8gwqGQNlu+SuQn3xEooa2fqChw+7vHm9uJYJ+rdB3tIQeRy61yfNn2QVQ2oNTVO+0suQWAOAP8yHBn65A8OPjAEdDq35lOrSqkvZpJcVZ78yq1yfpZZXQmPtTsHQQpL9+pOkT/zrTqYY+V+7cVMlIhUZlUx42XOgVm0HItGZbvVToBVHCRnjV2PvY6ZDsmAL0OUJBi5JtGBYKH6HcC6DAuJOT7k24+lB/Qp110hkoxSrQkbfcN6RfsgTYihFGqxKpHZ0rmV/zuV9yPKGRsi4cunVpuxm3C5KLc1fghK6Y2vDBpb1ZqQuyqLIW3lCl2vQ8BLqzjxFgnEPBWl5wTPscXeEPCRgv/1Q5yrsCPcAtVPq70OkX6wA7ARQOkSIvT8FjQ2su0zKFYh82IHtDj8ZjckX0+ghB6WNjh0ZhyBKy2q0X/hDQbLtd1fNfjc20VOq6z4jrBkjLvL4j2O1HP/NqcATmz/rLTyRekc9NoNG/N6ur6RzyMXf+xHtiQ6wPmKXirC+OF0lxLeBsyOFCJYcu4lllzVW6y7jHPGle3Xmw6nbpKAszm8WpyLEfRXyWG5CTO7Keel1h2DG0xW25gOm7oTKaHY/vTqDCfDPyeDck919LpT1HFszHRSRSPf9+RpWZRRVKrnl01vJWkho1z1/HYq2d+X3f3+EB7YURCvWwpYztTqymMtAZwtttFfzlAWCyQWMW/Nj0dyo76PYjsXz7xkEv",
+        "confere": "0fe58da171277621c21b56257c7ef6ac1364c78ccd89ef6c54baec7c9e7a7ce7"
+      }
+    },
+    {
+      "id": "03",
+      "titulo": "A Dúvida",
+      "bloco": {
+        "sal": "47646503831b7ef20c4c7d1370e0cf9d",
+        "texto": "m9gkIMCS2AF2FyP0ae24Do5m10KuzLsQJMHzIqxz8EW8I1gxLK3J9WDilRYkkEKYIOk6DgyakzNGuayay67qiZ9i8QWuWWp/50NiePcapdhd2VOr1sTJ4UvQBBttBQzqAe5+QeyPfMW1/rjM9+ilgJoeVBuXt6Iy8n78I3nJfp+dbi+eUKQaaGU0ovtlFxY3rJz920SAkHCF6pClPTZYrlQlbLSuXnrdvh4HfBr/RsL3kT+pgFQ48NNepyUQwa6/CQ/3Lesm5ABXq1Uq74U3UL+WCW23GSnVHoRHTfvBISmpdFwH6uVw/4TSfXQLi2BVq3INcWBcK0GaQ0FjHpgn1bPYyNRhlKM/qDRyB6VTingTgh2f3P0XNleHdTGkNV0Z6vXhhP2zhyPlznINxujbcXb3vpUbDDstBUB5B7PjiwkpLdV0Dp/yUYVSe+ceVS61gKU0trWPS1uQ8XLFu4tfcMdHemcAOsTcj+yBjNCdoJO3YQW5bHiDqrxvKtiQAN/YHKe2Gzbsi4wyHYtrLF2s4jM4UoK4Ttg8Ci5HtOZCexUaOB3xaUn/n0py4f3ujazlRN61NT3DMIonTCxhI983TmdJ0SPfH0c/Cr+9nb/8Y0Dcx2a7p4ZEf5eJmhUdwEePgDUGsHnWWpujmjJks1kGg+0AgvvJskWuQR6xRjJkrCO24Du+77UDx54AswyM4G3XlnTomNE58G1V7yXqUZuwpViy27anIVbNV1KDjrXdB3eE+RAE+QWAITPHdUnGdpK0ixsfQ9JpyuXabMgKJ8MifgQDUqHlXYHJvpE4bAdehawj/xH8jlh9tCooh5wwN8jIqxYw1zVN8TIHwP6YfEgmfJbRyHuHO0hVhI0pOptRWWPUA4duVzoAuFnx6KBJ/eN+hL4Ik1kVm0j4zItiBilspoY28jgn1k0HEOgd8fntAyIrMsBwR52hVxoQ6jQX8N+ArU2M2HYfEIjlqXM4Hge5ylo7H+3DVEaThvk7QoOr4TAGeQ==",
+        "confere": "4e34697cd740c4af29ea948df403c9bfacb3a048b8d56ab2c034ec7e7262ff9d"
+      }
+    },
+    {
+      "id": "04",
+      "titulo": "A Refutação",
+      "bloco": {
+        "sal": "229df9ffd06a0ee3e57b1bed434bff26",
+        "texto": "S0W3gLaLjpgzP3oMSZk5x9wyTK2f8hKx6TSIrAJJ4BpJW8HgkOM8A1XpgKIgupngTiL3QS8SK1x15KDkjdbMmy84IyazjHmfLz0Nu5hXocx5KZnPzZPeae3P4Z4Y/3EyNsbs1YBQ9UZEeZRR5fidCWJOykcKJr8hFg5T92tboQ1Kx6NzIT4q7CdYx2mP7iR4QsKAZeGoQ49M94BcDlJwX5/mDs4wGb+exzoyonL5f8UAdvxE8usoJpO9BShZZQXarpNqohpjXZJBfBhvqEysDAeDS/C35Tb6LMe1IoDTXoL1lo+q+q+11BeNOYEv/VkS2oFmwLtVtLNXA+udsDZ9nULNk12yKmAhenPrLZCjWnCs8XzDFexNDehO88UqKOhH5xcw6af8C42gkSRSgCRbe2I5cc2RfR8CGd+UEh0erwd2q/Eu8mVPVx8pOkUOhuBq/2R7nFkPY76UAcvE1uwLwEWQVkcicdnpr8M+/vlvCg0WXh3WPRvGjU6JeyqmYEeHSL5/k11dCu+XeFaMSiyGo+tuo036LilsrLy49hm6xHfqr9y7nU9MkK85wJnxaD8/0lxGYxmM8M84nxZRxNE73ZHphbqPBKZpddE8kIY8rvsdhoeM3Hr/vHXV4cveVpxjpDJzM3r1X5mMdxCOkXALg35wR3e9Z5LHECKMdV4GwMMMxH6zGjI7nftIa7Jbe+yDG8MR5wJCw3Ti+v0hTByyGjr0FvSKWm1vQpzOQD/o2SG5JxXupLGR+ec=",
+        "confere": "c8193064e20b6cf72d9012e0c9a1ee96911937df0fa4968de0467b58e6da6225"
+      }
+    }
+  ]
+}

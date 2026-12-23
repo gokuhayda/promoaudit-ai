@@ -1,0 +1,24 @@
+{
+  "caso": "ficticio-lumen",
+  "participante": "exemplo",
+  "modelo": "cálculo manual",
+  "documentos_sha256": {},
+  "viu_resultado_publicado": false,
+  "extracao": 90001,
+  "regra": {
+    "componentes": [
+      {"nome": "grupo", "digitos": [{"premio": 5, "posicao": 3}, {"premio": 5, "posicao": 2}], "faixa": [1, 50], "ajuste": "subtrair_ate_caber"},
+      {"nome": "cupom", "digitos": [{"premio": 3, "posicao": 1}, {"premio": 2, "posicao": 1}, {"premio": 1, "posicao": 1}], "faixa": [0, 999], "ajuste": "nenhum"}
+    ],
+    "busca": {"unidade": "cupom", "sentido": "superior", "circular": false}
+  },
+  "numero_referencia": "03.846",
+  "justificativas": [
+    {"decisao": "extração 90001", "localizador": "item 4"},
+    {"decisao": "composição do grupo e ajuste", "localizador": "itens 1 e 2"},
+    {"decisao": "composição do cupom", "localizador": "item 3"},
+    {"decisao": "aproximação", "localizador": "item 5"}
+  ],
+  "ambiguidades": ["O item 5 não diz o que fazer se não houver cupom superior no grupo."],
+  "limitacoes": ["Não há lista de cupons distribuídos."]
+}

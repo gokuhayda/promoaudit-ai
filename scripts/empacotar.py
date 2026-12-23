@@ -1,0 +1,140 @@
+"""Gera os artefatos da versão em dist/release, com lista de componentes e hashes. Não publica nada.
+
+  python scripts/empacotar.py        (precisa do pacote `build`)
+"""
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(RAIZ / "plugin"), str(RAIZ / "scripts")]
+from construir_portal import construir  # noqa: E402
+from promoaudit import __version__ as V  # noqa: E402
+
+DATA = (2026, 1, 1, 0, 0, 0)
+FORA = {"__pycache__", ".DS_Store"}
+P = RAIZ / "plugin"
+# Lista fechada: arquivo fora dela derruba o empacotamento.
+PLUGIN = [".claude-plugin", ".codex-plugin", "plugin.json", "mcp.json", "mcp_config.json", "rules", "gemini-extension.json", "GEMINI.md", "skills", "promoaudit", "servidor.py", "LICENSE"]
+EXTRAS = ["docs/politicas", "README.md", "README.en.md", "SECURITY.md"]
+
+
+def arquivos(p):
+    return [p] if p.is_file() else sorted(x for x in p.rglob("*") if x.is_file() and not FORA & set(x.parts) and x.suffix != ".pyc")
+
+
+def zipar(destino, itens):
+    """Zip reprodutível: ordem, data e permissões fixas."""
+    with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for nome, dados in sorted(itens.items()):
+            i = zipfile.ZipInfo(nome, DATA)
+            i.compress_type, i.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
+            z.writestr(i, dados)
+
+
+def ligar(itens, prefixo="promoaudit/"):
+    """Links relativos para arquivos que não vão no zip passam a apontar para o repositório."""
+    import re
+    base = "https://github.com/gokuhayda/promoaudit-ai/blob/main/"
+    for nome in [n for n in itens if n.endswith(".md")]:
+        pasta = Path(nome).parent
+
+        def troca(m):
+            alvo = m[2].split("#")[0]
+            if re.match(r"[a-z]+:|#", m[2]) or not alvo:
+                return m[0]
+            caminho = Path(*[p for p in (pasta / alvo).parts])
+            partes = []
+            for p in caminho.parts:
+                partes = partes[:-1] if p == ".." else partes + [p]
+            alvo_zip = "/".join(partes)
+            if alvo_zip in itens or any(k.startswith(alvo_zip.rstrip("/") + "/") for k in itens):
+                return m[0]
+            return f"{m[1]}{base}{alvo_zip.removeprefix(prefixo)}{m[3]}"
+        itens[nome] = re.sub(r"(\]\(|(?:src|href)=\")([^)\"\s]+)([)\"])", troca, itens[nome].decode()).encode()
+    return itens
+
+
+def coletar(caminhos, prefixo="", base=None):
+    base = base or P
+    return {prefixo + a.relative_to(base).as_posix(): a.read_bytes() for c in caminhos for a in arquivos(base / c)}
+
+
+def conferir_plugin():
+    sobra = sorted(x.name for x in P.iterdir() if x.name not in PLUGIN and x.name not in FORA)
+    if sobra:
+        raise SystemExit(f"arquivos não previstos em plugin/: {sobra}")
+
+
+def skill_unica():
+    """Uma skill só, com as demais como referência e o motor junto. Para agentes que aceitam skill e não plugin."""
+    t = (P / "skills/promoaudit/SKILL.md").read_text(encoding="utf-8")
+    s = {}
+    for p in sorted((P / "skills").glob("*/SKILL.md")):
+        n = p.parent.name
+        if n != "promoaudit":
+            t = t.replace(f"`{n}`", f"`referencias/{n}.md`")
+            s[f"promoaudit/referencias/{n}.md"] = p.read_text(encoding="utf-8").split("\n---\n", 1)[1].lstrip().encode()
+    t = t.replace("Na pasta que contém o pacote `promoaudit` (a raiz do plugin, duas acima desta), rode", "Na pasta `motor` desta skill, rode")
+    s["promoaudit/SKILL.md"] = t.encode()
+    s["promoaudit/LICENSE"] = (RAIZ / "LICENSE").read_bytes()
+    for k, v in coletar(["promoaudit"]).items():
+        if not k.endswith("mcp_servidor.py"):
+            s["promoaudit/motor/" + k] = v
+    pol = coletar(["docs/politicas"], base=RAIZ)
+    s.update({"promoaudit/motor/" + k: v for k, v in pol.items()})
+    return s
+
+
+def mcpb():
+    p = json.loads((P / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    m = {"manifest_version": "0.4", "name": "promoaudit", "display_name": "PromoAudit AI", "version": p["version"], "description": p["description"], "author": p["author"],
+         "homepage": p["homepage"], "license": "MIT", "icon": "icon.png", "keywords": p["keywords"],
+         "server": {"type": "uv", "entry_point": "servidor.py", "mcp_config": {"command": "uv", "args": ["run", "--directory", "${__dirname}", "servidor.py"], "env": {"PROMOAUDIT_PASTA": "${user_config.pasta}"}}},
+         "user_config": {"pasta": {"type": "directory", "title": "Pasta de trabalho", "description": "Onde ficam regulamentos, relatórios e a base local. O servidor só lê e grava aqui.", "required": True, "default": "${HOME}/Documents"}},
+         "compatibility": {"platforms": ["darwin", "win32", "linux"], "runtimes": {"python": ">=3.11"}}}
+    toml = f'[project]\nname = "promoaudit-mcpb"\nversion = "{V}"\nrequires-python = ">=3.11"\ndependencies = ["mcp>=2.4,<3", "pypdf>=7.3,<8", "tzdata; platform_system == \'Windows\'"]\n\n[tool.uv]\npackage = false\n'
+    return coletar(["promoaudit"]) | {"manifest.json": json.dumps(m, ensure_ascii=False, indent=2).encode(), "pyproject.toml": toml.encode(), "servidor.py": (P / "servidor.py").read_bytes(),
+                                      "icon.png": (RAIZ / "marca/logo-512.png").read_bytes(), "LICENSE": (RAIZ / "LICENSE").read_bytes()}
+
+
+def sbom(saida):
+    comp = [{"type": "library", "name": n, "version": v, "licenses": [{"license": {"id": lic}}], "scope": "optional", "purl": f"pkg:pypi/{n}"} for n, v, lic in
+            (("mcp", ">=2.4,<3", "MIT"), ("pypdf", ">=7.3,<8", "BSD-3-Clause"), ("opentimestamps-client", ">=0.8,<1", "LGPL-3.0-or-later"), ("tzdata", "*", "Apache-2.0"))]
+    for c in comp:
+        c["versionRange"] = c.pop("version")
+    d = {"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1, "metadata": {"component": {"type": "application", "name": "promoaudit-ai", "version": V, "licenses": [{"license": {"id": "MIT"}}]}},
+         "components": [{k: v for k, v in c.items() if k != "versionRange"} | {"properties": [{"name": "promoaudit:faixa", "value": c["versionRange"]}]} for c in comp]}
+    (saida / "sbom.cdx.json").write_text(json.dumps(d, indent=2) + "\n")
+
+
+def main():
+    conferir_plugin()
+    saida, candidatos = RAIZ / "dist/release", RAIZ / "dist/candidatos"
+    shutil.rmtree(candidatos, ignore_errors=True)
+    candidatos.mkdir(parents=True)
+    shutil.rmtree(saida, ignore_errors=True)
+    saida.mkdir(parents=True)
+    with tempfile.TemporaryDirectory() as t:
+        copia = Path(t) / "src"
+        shutil.copytree(RAIZ, copia, ignore=shutil.ignore_patterns("dist", ".git", "__pycache__", "*.egg-info", "build", ".venv"))
+        subprocess.run([sys.executable, "-m", "build", "-q", "-o", str(saida), str(copia)], check=True)
+        site = construir(Path(t) / "site")
+        zipar(saida / f"promoaudit-portal-{V}.zip", {a.relative_to(site).as_posix(): a.read_bytes() for a in arquivos(site)})
+    zipar(saida / f"promoaudit-plugin-{V}.zip", ligar(coletar(PLUGIN, "promoaudit/") | coletar(EXTRAS, "promoaudit/", RAIZ)))
+    zipar(saida / f"promoaudit-skill-{V}.zip", skill_unica())
+    zipar(candidatos / f"promoaudit-{V}.mcpb", mcpb())  # fora da versão até ser testado no Claude Desktop
+    (candidatos / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(candidatos.glob("*.mcpb"))))
+    sbom(saida)
+    linhas = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in sorted(saida.iterdir())]
+    (saida / "SHA256SUMS").write_text("\n".join(linhas) + "\n")
+    print("\n".join(linhas))
+
+
+if __name__ == "__main__":
+    main()

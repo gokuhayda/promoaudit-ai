@@ -1,0 +1,10 @@
+# Critérios protegidos: mudança só com o mantenedor (GOVERNANCE.md)
+/docs/ACEITACAO.md @gokuhayda
+/docs/politicas/ @gokuhayda
+/specs/PILOTO.md @gokuhayda
+/plugin/promoaudit/dados/desafios.json @gokuhayda
+/plugin/promoaudit/divulgacao.py @gokuhayda
+/tests/oraculo.py @gokuhayda
+/tests/test_divulgacao.py @gokuhayda
+/scripts/gate_publicacao.py @gokuhayda
+/.github/ @gokuhayda

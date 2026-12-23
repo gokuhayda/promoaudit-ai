@@ -1,0 +1,24 @@
+graft plugin/promoaudit
+graft plugin/skills
+graft plugin/rules
+graft plugin/.claude-plugin
+graft plugin/.codex-plugin
+include plugin/*.json plugin/*.md plugin/servidor.py plugin/LICENSE
+graft tests
+graft harness
+graft scripts
+graft examples
+graft schemas
+graft specs
+graft quest
+graft docs
+graft portal
+graft marca
+graft case_studies
+graft prompts
+graft lab
+graft submissions
+graft .claude-plugin
+graft .github
+include *.md LICENSE .gitignore
+global-exclude __pycache__ *.pyc .DS_Store

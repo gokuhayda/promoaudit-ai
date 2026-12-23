@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promoaudit-ai"
+description = "Auditoria aberta de promoções, sorteios, cupons e ofertas no Brasil"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Éric G. R. Sena" }]
+keywords = ["transparência", "promoções", "loteria federal", "auditoria", "mcp", "consumer protection"]
+classifiers = ["Development Status :: 4 - Beta", "Natural Language :: Portuguese (Brazilian)", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering"]
+dependencies = ["tzdata; platform_system == 'Windows'"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=7.3,<8"]
+mcp = ["mcp>=2.4,<3; python_version >= '3.11'"]
+ots = ["opentimestamps-client>=0.8,<1"]
+tudo = ["promoaudit-ai[pdf,mcp]"]
+
+[project.scripts]
+promoaudit = "promoaudit.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "plugin" }
+packages = ["promoaudit", "promoaudit.dados", "promoaudit.dados.minutas"]
+
+[tool.setuptools.dynamic]
+version = { attr = "promoaudit.__version__" }
+
+[tool.setuptools.package-data]
+"promoaudit.dados" = ["*.json", "*.txt"]
+"promoaudit.dados.minutas" = ["*.md"]

@@ -1,0 +1,92 @@
+"""Refaz a conta do relatório sem usar o PromoAudit. Só precisa do Python 3.8 ou mais novo: python 05_REPRODUCAO.py"""
+import json
+import sys
+
+D = json.loads('''@@DADOS@@''')
+CS, B = D["regra"]["componentes"], D["regra"].get("busca")
+TAM = [c["faixa"][1] - c["faixa"][0] + 1 for c in CS]
+LARG = [c.get("largura", len(c["digitos"])) for c in CS]
+
+
+def referencia(bilhetes):
+    vs = []
+    for c, t in zip(CS, TAM):
+        v = int("".join(bilhetes[d["premio"] - 1][-d["posicao"]] for d in c["digitos"]))
+        while c.get("ajuste", "nenhum") != "nenhum" and v > c["faixa"][1]:
+            v -= t
+        while c.get("ajuste") == "somar_ou_subtrair_ate_caber" and v < c["faixa"][0]:
+            v += t
+        vs.append(v)
+    return vs
+
+
+def escrever(vs):
+    return ".".join(str(v).zfill(n) for v, n in zip(vs, LARG))
+
+
+def ler(texto):
+    d, vs = "".join(c for c in texto if c.isdigit()), []
+    for n in LARG:
+        vs.append(int(d[:n]))
+        d = d[n:]
+    return vs
+
+
+def busca(ref, alvo):
+    """Anda posição por posição, como o regulamento manda, e conta quantas vieram antes do alvo."""
+    if B["unidade"] == "numero":
+        pos, n = lambda vs: sum((v - c["faixa"][0]) * mult(i) for i, (v, c) in enumerate(zip(vs, CS))), mult(-1)
+    else:
+        k = [c["nome"] for c in CS].index(B["unidade"])
+        if any(a != b for i, (a, b) in enumerate(zip(ref, alvo)) if i != k):
+            return None
+        pos, n = lambda vs: vs[k] - CS[k]["faixa"][0], TAM[k]
+    i, a, s, volta = pos(ref), pos(alvo), B["sentido"], B.get("circular", False)
+    if n > 20_000_000:
+        return "universo grande demais para andar casa por casa; veja a dedução no relatório"
+    if i == a:
+        return 0
+    baixo = lambda d: (i - d) % n if volta else i - d
+    cima = lambda d: (i + d) % n if volta else i + d
+    lados = {"inferior": [baixo], "superior": [cima], "alternado": [baixo, cima] if B.get("primeiro", "inferior") == "inferior" else [cima, baixo]}
+    fases = [lados[s]] if s in lados else [[cima], [baixo]] if s.startswith("superior") else [[baixo], [cima]]
+    vistos, q = bytearray(n), 1
+    vistos[i] = 1
+    for f in fases:
+        for d in range(1, n):
+            for g in f:
+                x = g(d)
+                if 0 <= x < n and not vistos[x]:
+                    if x == a:
+                        return q
+                    vistos[x] = 1
+                    q += 1
+    return None
+
+
+def mult(i):
+    r = 1
+    for t in TAM[i + 1:]:
+        r *= t
+    return r
+
+
+def main():
+    alvo, falhas = ler(D["divulgado"]), 0
+    print("Divulgado:", escrever(alvo))
+    for nome, bs in D["extracoes"].items():
+        ref = referencia(bs)
+        ok = escrever(ref) == D["esperado"][nome]
+        print(f"{nome}: referência {escrever(ref)}", "[confere]" if ok else "[NÃO CONFERE]")
+        falhas += not ok
+        if B:
+            q, e = busca(ref, alvo), D["examinados_antes"].get(nome)
+            ok = isinstance(q, str) or q == e or (e is None and q in (None, 0))
+            print(f"  posições examinadas antes do divulgado: {q}", "[confere]" if ok else f"[NÃO CONFERE: o relatório diz {e}]")
+            falhas += not ok
+    print("Tudo confere." if not falhas else f"{falhas} diferença(s).")
+    return 1 if falhas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

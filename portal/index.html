@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-title-en="PromoAudit AI: check draws, coupons, discounts and prices">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PromoAudit AI: confira sorteios, cupons, descontos e preços</title>
+<meta name="description" content="Ferramenta aberta e independente para conferir sorteios, cupons, descontos e preços no Brasil. Tudo roda no seu navegador.">
+<meta property="og:title" content="PromoAudit AI"><meta property="og:description" content="Confira sorteios, cupons, descontos e preços. Código aberto."><meta property="og:image" content="img/card.png">
+<link rel="icon" href="img/favicon.ico" sizes="32x32"><link rel="icon" href="img/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo" data-en="Skip to content">Ir para o conteúdo</a>
+<header>
+<div class="topo"><a class="marca" href="#inicio"><img src="img/logo.svg" width="36" height="36" alt="">PromoAudit AI</a><button type="button" id="idioma" lang="en">English</button><button type="button" id="tema" data-en="Dark theme">Tema escuro</button></div>
+<nav aria-label="Principal"><a href="#inicio" data-en="Home">Início</a><a href="#instalar" data-en="Install">Instalar</a><a href="#sorteio" data-en="Prize draw">Sorteio</a><a href="#desconto" data-en="Discount">Desconto</a><a href="#radar" data-en="Promotions">Promoções</a><a href="#direitos" data-en="Rights">Direitos</a><a href="#desafios" data-en="Challenges">Desafios</a><a href="#arquivo" data-en="File check">Arquivo</a><a href="#sobre" data-en="About">Sobre</a></nav>
+</header>
+<main id="conteudo" tabindex="-1">
+<noscript><p>As calculadoras precisam de JavaScript. A versão para computador e a documentação estão no repositório do projeto.</p></noscript>
+
+<section id="inicio"><h1 data-en="Did the draw follow the rules? Is the discount real?">O sorteio seguiu a regra? O desconto é de verdade?</h1>
+<p data-en="PromoAudit is a free plugin that gives your AI the method and the calculator to find out. It is independent and is not a government service.">O PromoAudit é um plugin gratuito que dá à sua IA o método e a calculadora para descobrir. É independente e não é do governo.</p>
+<p><a class="botao" style="display:inline-block;text-decoration:none" href="#instalar" data-en="Add it to your AI">Colocar na sua IA</a></p>
+<h2 data-en="Or try it here">Ou experimente aqui</h2>
+<ul class="grade">
+<li><a href="#sorteio" data-en="Redo a prize draw">Refazer um sorteio</a><p data-en="Turn Federal Lottery tickets into the reference number, following the promotion's rules.">Transforme os bilhetes da Loteria Federal no número de referência, pela regra da promoção.</p></li>
+<li><a href="#desconto" data-en="See the real discount">Ver o desconto real</a><p data-en="Compare the offer with the usual price, shipping included.">Compare a oferta com o preço habitual, com frete.</p></li>
+<li><a href="#radar" data-en="Look up promotions">Consultar promoções</a><p data-en="Explore the official register of authorised promotions.">Explore o cadastro oficial de promoções autorizadas.</p></li>
+<li><a href="#direitos" data-en="Find the right channel">Achar o canal certo</a><p data-en="Draft a message to the company or to a public body. You decide whether to send it.">Prepare a mensagem para a empresa ou o órgão público. Quem envia é você.</p></li>
+<li><a href="#desafios" data-en="Learn with challenges">Aprender com desafios</a><p data-en="Ten made-up promotions. Finding that all is well scores the same.">Dez promoções inventadas. Achar que está tudo certo vale o mesmo.</p></li>
+<li><a href="#arquivo" data-en="Check a file">Conferir um arquivo</a><p data-en="See whether a document changed since you saved it.">Veja se um documento mudou desde que você o guardou.</p></li></ul></section>
+
+<section id="instalar" hidden><h1 data-en="Add it to your AI">Colocar na sua IA</h1>
+<p data-en="Your AI does the searching and reading. The plugin adds investigation playbooks, exact arithmetic and the official channels.">A sua IA pesquisa e lê. O plugin acrescenta roteiros de investigação, conta exata e os canais oficiais.</p>
+<h2>Claude Code</h2><pre>/plugin install promoaudit --marketplace gokuhayda/promoaudit-ai</pre>
+<h2>Gemini CLI</h2><p data-en="Download and unzip promoaudit-plugin from the releases page, then:">Baixe e descompacte o promoaudit-plugin na página de versões e rode:</p><pre>gemini extensions install ./promoaudit</pre>
+<h2>Codex</h2><pre>codex plugin marketplace add gokuhayda/promoaudit-ai
+codex plugin add promoaudit@promoaudit-ai</pre>
+<p><a href="https://github.com/gokuhayda/promoaudit-ai/blob/main/docs/INSTALAR.md" rel="noopener noreferrer" data-en="ChatGPT, Claude Desktop, Antigravity, Cursor and others, and what was tested in each">ChatGPT, Claude Desktop, Antigravity, Cursor e outros, e o que foi testado em cada um</a></p>
+<h2 data-en="Then just ask">Depois, é só pedir</h2><ul><li data-en="Check my lucky numbers for this promotion.">Confira meus números da sorte nesta promoção.</li><li data-en="Is this Black Friday deal real?">Essa Black Friday é de verdade?</li><li data-en="Find public coupons for this pizza chain.">Encontre cupons públicos dessa pizzaria.</li><li data-en="Investigate this company's promotions over the last five years.">Investigue as promoções dessa empresa nos últimos cinco anos.</li><li data-en="Does this video contradict the terms?">Esse vídeo contradiz o regulamento?</li></ul></section>
+
+<section id="sorteio" hidden><h1 data-en="Redo a prize draw">Refazer um sorteio</h1>
+<p data-en="Read the promotion's terms and copy the rule here. The page does the maths; reading the rule is up to you.">Leia o regulamento e copie a regra para cá. A página faz a conta; a leitura da regra é sua.</p>
+<p><button type="button" class="botao sec" id="exemplo" data-en="Fill in a made-up example">Preencher com exemplo inventado</button></p>
+<form id="f-sorteio">
+<label class="toda"><span data-en="Tickets, 1st to 5th prize">Bilhetes, do 1º ao 5º prêmio</span><small data-en="Separate with commas and keep the zeros">Separe com vírgula e mantenha os zeros</small><input name="bilhetes" inputmode="numeric" autocomplete="off" required></label>
+<label><span data-en="Series: prizes used, in order">Série: prêmios usados, na ordem</span><small data-en="Leave empty if there is no series">Vazio se não houver série</small><input name="sp" placeholder="1,2,3,4"></label>
+<label><span data-en="Series: digit taken">Série: algarismo usado</span><select name="sd"><option value="2" data-en="tens">dezena</option><option value="1" data-en="units (last)">unidade (último)</option><option value="3" data-en="hundreds">centena</option></select></label>
+<label><span data-en="First series">Primeira série</span><input name="s0" inputmode="numeric" value="0"></label>
+<label><span data-en="Last series">Última série</span><input name="s1" inputmode="numeric"></label>
+<label><span data-en="Number: prizes used, in order">Número: prêmios usados, na ordem</span><input name="np" value="1,2,3,4,5" required></label>
+<label><span data-en="Number: digit taken">Número: algarismo usado</span><select name="nd"><option value="1" data-en="units (last)">unidade (último)</option><option value="2" data-en="tens">dezena</option><option value="3" data-en="hundreds">centena</option></select></label>
+<label><span data-en="Published number (optional)">Número divulgado (opcional)</span><input name="pub" autocomplete="off"></label>
+<label><span data-en="Numbers handed out (optional)">Quantos números foram distribuídos (opcional)</span><input name="qtd" inputmode="numeric"></label>
+<div class="toda"><button class="botao" data-en="Calculate">Calcular</button></div></form>
+<div class="saida" id="s-sorteio" role="status"></div></section>
+
+<section id="desconto" hidden><h1 data-en="See the real discount">Ver o desconto real</h1>
+<p data-en="The usual price is the one you saw before the offer. Prefer the middle value of several days.">O preço habitual é o que você viu antes da oferta. Prefira o valor do meio de vários dias.</p>
+<form id="f-desconto">
+<label><span data-en="Usual price (R$)">Preço habitual (R$)</span><input name="h" inputmode="decimal" required></label><label><span data-en="Advertised original price (R$)">Preço original anunciado (R$)</span><input name="a" inputmode="decimal" required></label><label><span data-en="Offer price (R$)">Preço na oferta (R$)</span><input name="p" inputmode="decimal" required></label>
+<label><span data-en="Usual shipping (R$)">Frete habitual (R$)</span><input name="f0" inputmode="decimal" value="0"></label><label><span data-en="Offer shipping (R$)">Frete na oferta (R$)</span><input name="f1" inputmode="decimal" value="0"></label>
+<div class="toda"><button class="botao" data-en="Compare">Comparar</button></div></form><div class="saida" id="s-desconto" role="status"></div></section>
+
+<section id="radar" hidden><h1 data-en="Look up authorised promotions">Consultar promoções autorizadas</h1>
+<p data-en="The data comes from SCPC, the federal register. Download the year you want from the official source and open the file here. Nothing is uploaded.">Os dados vêm do SCPC, o cadastro federal. Baixe o ano que quiser na fonte oficial e abra o arquivo aqui. Nada sai do seu aparelho.</p>
+<form id="f-radar"><label><span data-en="Year">Ano</span><input name="ano" inputmode="numeric" maxlength="4"></label><p><a id="baixar" class="botao" rel="noopener noreferrer" target="_blank" data-en="Download from the official source">Baixar na fonte oficial</a></p>
+<label class="toda"><span data-en="Open the downloaded JSON file">Abrir o arquivo JSON baixado</span><input type="file" id="arq-radar" accept=".json,application/json"></label></form>
+<div id="busca-radar" hidden><h2 data-en="Search the file">Buscar no arquivo</h2><label><span data-en="State (optional)">Estado (opcional)</span><select id="uf-radar"></select></label><label><span data-en="Name or company">Nome ou empresa</span><input id="q-radar" type="search"></label></div><div class="saida" id="s-radar" role="status"></div></section>
+
+<section id="direitos" hidden><h1 data-en="Find the right channel">Achar o canal certo</h1><p id="aviso-legal" class="nota"></p>
+<form id="f-canal"><label><span data-en="What happened?">O que aconteceu?</span><select name="achado"></select></label></form><div class="saida" id="s-canal" role="status"></div>
+<h2 data-en="Write a draft">Escrever um rascunho</h2><form id="f-minuta"><label><span data-en="Type">Tipo</span><select name="tipo"><option value="esclarecimento" data-en="Question to the company">Pergunta à empresa</option><option value="lai" data-en="Public records request">Pedido de acesso à informação</option><option value="denuncia" data-en="Report to the federal ombudsman">Manifestação no Fala.BR</option><option value="procon" data-en="Complaint to Procon">Reclamação ao Procon</option><option value="notificacao" data-en="Request for action">Pedido de providência</option></select></label>
+<label><span data-en="Promotion">Promoção</span><input name="promocao"></label><label><span data-en="Authorisation number">Número da autorização</span><input name="certificado"></label><label><span data-en="Company">Empresa</span><input name="empresa"></label><label class="toda"><span data-en="What you saw, with dates and sources">O que você viu, com datas e fontes</span><textarea name="fatos"></textarea></label>
+<div class="toda"><button class="botao" data-en="Create draft">Criar rascunho</button></div></form><div class="saida" id="s-minuta" role="status"></div>
+<h2 data-en="Rules checked at the source">Normas conferidas</h2><div id="normas"></div></section>
+
+<section id="desafios" hidden><h1 data-en="Challenges with made-up promotions">Desafios com promoções inventadas</h1><p data-en="The challenges are in Portuguese. Every outcome is worth 100 points.">Escolha um, leia com calma e tente derrubar a sua própria resposta. Todo desfecho vale 100 pontos.</p><p id="placar"></p><div id="lista-desafios"></div></section>
+
+<section id="arquivo" hidden><h1 data-en="Check whether a file changed">Conferir se um arquivo mudou</h1><p data-en="The page computes the file's SHA-256 on your device. If one character changes, the code changes. It proves neither origin nor truth.">A página calcula o SHA-256 do arquivo no seu aparelho. Se mudar um caractere, o código muda. Ele não prova origem nem verdade.</p>
+<form id="f-arquivo"><label class="toda"><span data-en="File">Arquivo</span><input type="file" id="arq"></label><label class="toda"><span data-en="Expected code (optional)">Código esperado (opcional)</span><input name="esperado" autocomplete="off"></label></form><div class="saida" id="s-arquivo" role="status"></div></section>
+
+<section id="sobre" hidden><h1 data-en="About the project">Sobre o projeto</h1>
+<p data-en="PromoAudit AI is free, open and independent. AI or a person reads the document; exact code does the maths; the evidence supports the conclusion; anyone can redo it.">O PromoAudit AI é gratuito, aberto e independente. A IA ou uma pessoa lê o documento; um código exato faz a conta; as evidências sustentam a conclusão; qualquer um pode refazer.</p>
+<h2 data-en="Before you publish a finding">Antes de divulgar um achado</h2><ul id="avisos"></ul>
+<h2 data-en="Your data">Seus dados</h2><p data-en="There are no accounts, cookies or tracking. What you type stays in this tab. Only your challenge progress is kept, in this browser.">Não há conta, cookie nem rastreamento. O que você digita fica nesta aba. Só o progresso dos desafios é guardado, neste navegador.</p><p><button type="button" class="botao sec" id="apagar" data-en="Delete my progress">Apagar meu progresso</button></p>
+<h2 data-en="Who made it">Quem faz</h2><p><span data-en="Created and maintained by Éric G. R. Sena, statistician and data scientist, with contributions from the community.">Criado e mantido por Éric G. R. Sena, estatístico e cientista de dados, com contribuições da comunidade.</span> <a href="https://github.com/gokuhayda" rel="noopener noreferrer">GitHub</a></p></section>
+</main>
+<footer><div><p id="rodape" data-en="PromoAudit AI can make mistakes. Check the results against official sources.">O PromoAudit AI pode cometer erros. Verifique os resultados em fontes oficiais.</p></div></footer><div id="festa" aria-hidden="true"></div>
+<script src="js/motor.js"></script><script src="js/linguagem.js"></script><script src="js/app.js"></script>
+</body></html>

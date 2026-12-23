@@ -1,0 +1,8 @@
+[
+  {"nome": "Pré-auditoria de regulamento", "publico": "promotoras e agências", "beneficio": "achar lacunas antes de publicar", "custo": "baixo", "risco": "ser lida como selo de aprovação", "teste": "regulamentos sintéticos com lacunas plantadas", "estado": "disponível em 'preauditoria'"},
+  {"nome": "Oficina de alfabetização estatística", "publico": "escolas e universidades", "beneficio": "ensinar probabilidade com caso concreto", "custo": "baixo", "risco": "simplificar demais", "teste": "acerto antes e depois da oficina", "estado": "disponível em 'desafio'"},
+  {"nome": "Comparação de versões de regulamento", "publico": "pesquisadores e jornalistas", "beneficio": "ver o que mudou e quando", "custo": "médio", "risco": "diferença de formatação parecer mudança de regra", "teste": "pares de versões com mudanças conhecidas", "estado": "proposta"},
+  {"nome": "Outras loterias como base", "publico": "auditoria de sorteios", "beneficio": "cobrir regras que não usam a Loteria Federal", "custo": "médio", "risco": "regra sem previsão legal", "teste": "exemplos sintéticos por loteria", "estado": "proposta"},
+  {"nome": "Sorteios filantrópicos", "publico": "organizações da sociedade civil", "beneficio": "dar transparência a quem arrecada", "custo": "médio", "risco": "norma diferente da comercial", "teste": "matriz de regras próprias revisada por especialista", "estado": "proposta"},
+  {"nome": "Leitura de regulamento escaneado", "publico": "cidadãos", "beneficio": "aceitar imagem", "custo": "alto", "risco": "erro de leitura em algarismo", "teste": "taxa de erro por dígito em amostra anotada", "estado": "proposta"}
+]

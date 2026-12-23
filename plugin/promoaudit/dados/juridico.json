@@ -1,0 +1,477 @@
+{
+  "conferido_em": "2026-12-23",
+  "aviso": "Informação geral, gerada por programa. Não é consulta jurídica, não avalia o seu caso e não substitui advogado ou Defensoria. Confira o texto vigente na fonte oficial.",
+  "normas": [
+    {
+      "id": "LEI-5768",
+      "nome": "Lei 5.768/1971",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l5768.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "1971-12-21",
+      "temas": [
+        "autorizacao",
+        "loteria_federal",
+        "limite_cpf",
+        "sancoes",
+        "denuncia"
+      ],
+      "pontos": [
+        "Art. 1º: distribuir prêmios como propaganda depende de autorização prévia do Ministério da Fazenda.",
+        "Art. 1º, § 3º: é proibido distribuir ou converter prêmio em dinheiro.",
+        "Art. 1º, § 4º: os sorteios seguem os resultados das Loterias Federais, com exceções legais.",
+        "Art. 1º, § 7º: a autorização pode limitar a participação por CPF em cada sorteio.",
+        "Arts. 12 e 13: operar sem autorização ou descumprir o plano sujeita a multa, proibição, cassação e advertência.",
+        "Art. 17-A: denúncia incompleta pode ter prazo, uma única vez, para correção, sob pena de arquivamento."
+      ]
+    },
+    {
+      "id": "DEC-70951",
+      "nome": "Decreto 70.951/1972",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto/antigos/d70951.htm",
+      "situacao": "citada pelo órgão; texto a conferir",
+      "vigencia_inicio": "1972-08-10",
+      "temas": [
+        "autorizacao"
+      ],
+      "pontos": [
+        "Regulamenta a Lei 5.768/1971."
+      ]
+    },
+    {
+      "id": "PORT-7638",
+      "nome": "Portaria SEAE/ME 7.638/2022",
+      "url": "https://www.in.gov.br/en/web/dou/-/portaria-seae/me-n-7.638-de-18-de-outubro-de-2022-437720665",
+      "situacao": "lida em reprodução não oficial (bnldata.com.br); confira no Diário Oficial antes de citar",
+      "vigencia_inicio": "2022-10-20",
+      "temas": [
+        "autorizacao",
+        "regulamento",
+        "aditamento",
+        "entrega",
+        "loteria_federal",
+        "ata",
+        "lista_participantes"
+      ],
+      "pontos": [
+        "Art. 2º, II: no sorteio, as séries têm até 100 mil números, distribuídos de forma concomitante, aleatória e equitativa.",
+        "Anexo II: o plano deve trazer data, horário e local da apuração e um critério de aproximação para o caso de o número não ter sido distribuído.",
+        "Anexo II: a lista de participantes é anexada ao SCPC depois da participação e antes da extração da Loteria Federal.",
+        "Art. 15: desclassificado o participante, apura-se novo contemplado.",
+        "Art. 16: a ata registra data, horário, local, autorização, signatário, duas testemunhas e o relato; segue com a prestação de contas.",
+        "Art. 36: o plano pode ser aditado em certos itens, sem mudar modalidade nem mecânica.",
+        "Arts. 14, 16 e 63: o contemplado é divulgado e notificado; no sorteio, em até 30 dias.",
+        "Arts. 47 e 64: prêmio não reclamado em 180 dias caduca; a prestação de contas vem em até 30 dias depois.",
+        "O art. 60 foi revogado pela Portaria SPA/MF 1.818/2026. Houve retificação dos arts. 2, 11, 14, 48, 49 e 64."
+      ]
+    },
+    {
+      "id": "PORT-1818",
+      "nome": "Portaria SPA/MF 1.818/2026",
+      "url": "https://www.in.gov.br/web/dou/-/portaria-spa/mf-n-1.818-de-22-de-junho-de-2026-716789586",
+      "situacao": "lida em reprodução do Diário Oficial (sijur.com.br); confira no texto oficial antes de citar",
+      "vigencia_inicio": "2026-06-29",
+      "temas": [
+        "sancoes"
+      ],
+      "pontos": [
+        "Art. 1º: alcança promoção comercial, distribuição por radiodifusão, sorteio de organização da sociedade civil e captação antecipada de poupança.",
+        "Art. 2º: são infrações, entre outras, operar sem autorização e descumprir o plano de distribuição de prêmios.",
+        "Art. 16: a defesa tem 30 dias. Art. 22: o recurso tem 10 dias.",
+        "Arts. 29 a 34: multa de até 100% do valor dos prêmios, cassação, proibição de operar e advertência, conforme o caso.",
+        "Art. 37: a promoção pode ser suspensa de imediato quando houver indício de irregularidade.",
+        "Arts. 49 a 56: o termo de compromisso pode ser proposto antes da decisão de primeira instância e não é confissão."
+      ]
+    },
+    {
+      "id": "PORT-20749",
+      "nome": "Portaria SECAP/ME 20.749/2020",
+      "url": "https://www.in.gov.br/en/web/dou/-/portaria-n-20.749-de-17-de-setembro-de-2020-278467072",
+      "situacao": "citada pelo órgão; texto a conferir",
+      "vigencia_inicio": "2020-09-17",
+      "temas": [
+        "filantropia"
+      ],
+      "pontos": [
+        "Trata de sorteios de organizações da sociedade civil para arrecadar recursos. Não é a regra da promoção comercial de empresa.",
+        "É de 2020. Alguns documentos citam '2000' por engano."
+      ]
+    },
+    {
+      "id": "DEC-12307",
+      "nome": "Decreto 12.307/2024 (taxa de autorização)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12307.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "2025-01-01",
+      "temas": [
+        "taxa",
+        "autorizacao"
+      ],
+      "pontos": [
+        "Atualiza a taxa que a promotora paga para pedir a autorização. O participante não paga essa taxa.",
+        "Por valor da promoção: até R$ 1 mil, R$ 34; até R$ 5 mil, R$ 166; até R$ 10 mil, R$ 334; até R$ 50 mil, R$ 1.666; até R$ 100 mil, R$ 4.166; até R$ 500 mil, R$ 13.334; até R$ 1,667 milhão, R$ 41.666; acima disso, R$ 83.334."
+      ]
+    },
+    {
+      "id": "SUSEP",
+      "nome": "Sorteios ligados a seguro ou título de capitalização (SUSEP)",
+      "url": "https://www.gov.br/susep/pt-br",
+      "situacao": "orientação geral; confira o produto na SUSEP",
+      "vigencia_inicio": "1966-11-22",
+      "temas": [
+        "autorizacao",
+        "susep"
+      ],
+      "pontos": [
+        "Sorteio de seguro ou de título de capitalização é fiscalizado pela SUSEP, não pela Secretaria de Prêmios e Apostas.",
+        "Nesses casos, não achar a promoção no SCPC é esperado. Procure o número do processo SUSEP no contrato."
+      ]
+    },
+    {
+      "id": "CDC",
+      "nome": "Código de Defesa do Consumidor (Lei 8.078/1990)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "1991-03-11",
+      "temas": [
+        "oferta",
+        "publicidade",
+        "informacao"
+      ],
+      "pontos": [
+        "Art. 6º, III: direito a informação adequada e clara.",
+        "Art. 30: informação ou publicidade suficientemente precisa obriga o fornecedor.",
+        "Art. 35: recusa de cumprir a oferta permite exigir o cumprimento, aceitar equivalente ou desfazer o contrato.",
+        "Art. 37, §§ 1º e 3º: é enganosa a publicidade falsa ou que omite dado essencial.",
+        "Art. 38: quem patrocina a publicidade deve provar que ela é verdadeira."
+      ]
+    },
+    {
+      "id": "LAI",
+      "nome": "Lei de Acesso à Informação (Lei 12.527/2011)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "2012-05-16",
+      "temas": [
+        "acesso_informacao",
+        "dados_pessoais"
+      ],
+      "pontos": [
+        "Art. 10: o pedido traz identificação do requerente e o que se quer; não se pode exigir o motivo.",
+        "Art. 11: resposta em até 20 dias, prorrogável por 10 com justificativa.",
+        "Art. 15: recurso em 10 dias contados da ciência; a autoridade se manifesta em 5 dias.",
+        "Art. 31: informação pessoal tem acesso restrito."
+      ]
+    },
+    {
+      "id": "LEI-13460",
+      "nome": "Lei 13.460/2017 (usuários de serviços públicos)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "2018-06-22",
+      "temas": [
+        "denuncia",
+        "ouvidoria"
+      ],
+      "pontos": [
+        "Art. 10, § 7º: a identificação de quem se manifesta é informação pessoal protegida.",
+        "Art. 16: decisão final da ouvidoria em 30 dias, prorrogável uma vez por igual período, com justificativa."
+      ]
+    },
+    {
+      "id": "DEC-13135",
+      "nome": "Decreto 13.135/2026 (SAC)",
+      "url": "https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13135.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "2026-11-02",
+      "temas": [
+        "sac"
+      ],
+      "pontos": [
+        "Art. 1º: vale para serviços regulados pelo Executivo federal e certas plataformas. Uma loja comum pode não estar sujeita a ele.",
+        "Art. 21: resposta em até 7 dias corridos para demanda não urgente.",
+        "Art. 18: direito a protocolo e ao histórico.",
+        "Art. 24: revoga o Decreto 11.034/2022."
+      ]
+    },
+    {
+      "id": "LEI-9099",
+      "nome": "Lei dos Juizados Especiais (Lei 9.099/1995)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "1995-11-26",
+      "temas": [
+        "juizado"
+      ],
+      "pontos": [
+        "Art. 3º: causas de até 40 salários mínimos.",
+        "Art. 9º: até 20 salários mínimos, advogado é facultativo.",
+        "Art. 41, § 2º: no recurso, advogado é obrigatório."
+      ]
+    },
+    {
+      "id": "LGPD",
+      "nome": "Lei Geral de Proteção de Dados (Lei 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "situacao": "texto a conferir",
+      "vigencia_inicio": "2020-09-18",
+      "temas": [
+        "dados_pessoais"
+      ],
+      "pontos": [
+        "Trata do uso de dados pessoais, inclusive de ganhadores e participantes."
+      ]
+    },
+    {
+      "id": "DEC-9492",
+      "nome": "Decreto 9.492/2018",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9492.htm",
+      "situacao": "lida na fonte oficial",
+      "vigencia_inicio": "2018-09-06",
+      "temas": [
+        "denuncia",
+        "ouvidoria",
+        "prazo",
+        "complementacao"
+      ],
+      "pontos": [
+        "Art. 18: a ouvidoria federal responde em 30 dias, prorrogáveis por igual período com justificativa.",
+        "Art. 18, § 2º (redação do Decreto 10.228/2020): se faltar informação, a ouvidoria pede complemento, a atender em 20 dias do recebimento.",
+        "Art. 18, § 3º: não cabem pedidos sucessivos de complemento, salvo por situação surgida com o que foi apresentado.",
+        "Art. 18, § 4º: o pedido de complemento suspende o prazo da ouvidoria, retomado quando a pessoa responde.", "Art. 18, § 5º: sem o complemento no prazo, a manifestação é arquivada sem resposta conclusiva."
+      ]
+    }
+  ],
+  "jurisprudencia": [
+    {
+      "id": "STJ-1740997",
+      "tribunal": "STJ, 3ª Turma",
+      "processo": "REsp 1.740.997",
+      "url": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/18042021-A-sorte-esta-lancada-os-conflitos-sobre-premiacoes-e-sorteios-na-jurisprudencia-do-STJ.aspx",
+      "resumo": "Manteve condenação ao pagamento do prêmio em caso de título de capitalização com falta de clareza na informação ao consumidor.",
+      "situacao": "conferida em notícia do próprio tribunal; ler o inteiro teor antes de citar",
+      "limite": "Trata de título de capitalização, não de promoção comercial comum."
+    },
+    {
+      "id": "STJ-INF495",
+      "tribunal": "STJ",
+      "processo": "Informativo de Jurisprudência 495",
+      "url": "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?acao=pesquisarumaedicao&livre=0495.cod.",
+      "resumo": "Promoção de supermercado: consumidora sorteada não pôde participar do segundo sorteio; houve indenização por perda de uma chance.",
+      "situacao": "conferida no informativo oficial; ler o inteiro teor antes de citar",
+      "limite": "Decisão ligada aos fatos daquele caso."
+    },
+    {
+      "id": "STJ-INF132",
+      "tribunal": "STJ",
+      "processo": "Informativo de Jurisprudência 132",
+      "url": "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?acao=pesquisarumaedicao&livre=0132.cod.",
+      "resumo": "Promoção feita para aumentar vendas foi tratada como relação de consumo, com dever de pagar o prêmio.",
+      "situacao": "conferida no informativo oficial; ler o inteiro teor antes de citar",
+      "limite": "Decisão ligada aos fatos daquele caso."
+    }
+  ],
+  "canais": {
+    "promotora": {
+      "nome": "SAC ou ouvidoria da promotora",
+      "url": null,
+      "quando": "primeira dúvida sobre regra, cálculo ou entrega",
+      "prazo_dias": null,
+      "identificacao": "peça protocolo",
+      "obs": "O endereço está no regulamento. Procurar a empresa antes ajuda, mas não é condição para procurar o órgão público."
+    },
+    "falabr": {
+      "nome": "Fala.BR: ouvidoria do Ministério da Fazenda (SPA)",
+      "url": "https://falabr.cgu.gov.br/",
+      "quando": "promoção sem autorização ou possível descumprimento do plano, com fatos e documentos",
+      "prazo_dias": 30,
+      "norma": "LEI-13460",
+      "identificacao": "identificada e protegida; a anônima não permite acompanhar",
+      "obs": "A Secretaria orienta procurar antes a organizadora, quando a promoção é autorizada, e juntar documentos. Promoção sem autorização vai direto ao Fala.BR. Uma manifestação por fato."
+    },
+    "lai": {
+      "nome": "Fala.BR: pedido de acesso à informação",
+      "url": "https://falabr.cgu.gov.br/",
+      "quando": "pedir documento que já exista no órgão",
+      "prazo_dias": 20,
+      "norma": "LAI",
+      "identificacao": "obrigatória",
+      "obs": "Pode haver sigilo empresarial ou dado pessoal. Peça versão com tarja."
+    },
+    "consumidor": {
+      "nome": "Consumidor.gov.br",
+      "url": "https://www.consumidor.gov.br/",
+      "quando": "problema individual com empresa cadastrada na plataforma",
+      "prazo_dias": null,
+      "identificacao": "conta gov.br",
+      "obs": "Verifique se a empresa participa e o prazo informado no site."
+    },
+    "procon": {
+      "nome": "Procon do seu estado ou município",
+      "url": null,
+      "quando": "oferta não cumprida, publicidade enganosa ou prêmio não entregue",
+      "prazo_dias": null,
+      "identificacao": "documento e provas",
+      "obs": "Prazos e formas de atendimento variam por local."
+    },
+    "defensoria": {
+      "nome": "Defensoria Pública",
+      "url": "https://www.dpu.def.br/",
+      "quando": "orientação jurídica gratuita para quem não pode pagar",
+      "prazo_dias": null,
+      "identificacao": "documentos e renda",
+      "obs": "Causa contra empresa privada costuma ser da Defensoria do estado."
+    },
+    "juizado": {
+      "nome": "Juizado Especial Cível",
+      "url": null,
+      "quando": "conflito individual de menor valor",
+      "prazo_dias": null,
+      "norma": "LEI-9099",
+      "identificacao": "documentos",
+      "obs": "Não é canal de denúncia. Converse antes com advogado ou Defensoria."
+    },
+    "mp": {
+      "nome": "Ministério Público",
+      "url": "https://www.mpf.mp.br/mpfservicos",
+      "quando": "indício documentado de dano a muitas pessoas",
+      "prazo_dias": null,
+      "identificacao": "fatos e documentos",
+      "obs": "Em geral, relação de consumo local é do Ministério Público do estado."
+    },
+    "anpd": {
+      "nome": "ANPD",
+      "url": "https://www.gov.br/anpd/",
+      "quando": "exposição ou uso indevido de dados pessoais",
+      "prazo_dias": null,
+      "identificacao": "fatos e documentos",
+      "obs": "Procure antes o encarregado de dados da empresa."
+    },
+    "policia": {
+      "nome": "Autoridade policial",
+      "url": null,
+      "quando": "só com elementos concretos de crime, como falsificação de documento ou pedido de dinheiro para liberar prêmio",
+      "prazo_dias": null,
+      "identificacao": "documentos e relato",
+      "obs": "Diferença de cálculo, sozinha, não é caso de polícia. Procure antes orientação jurídica. Em risco imediato, ligue 190."
+    }
+  },
+  "encaminhamento": {
+    "divergencia_matematica": {
+      "ordem": [
+        "promotora",
+        "lai",
+        "falabr"
+      ],
+      "antes": "Conte a diferença como pergunta. Denúncia só faz sentido com fato e documento.",
+      "minuta": "esclarecimento"
+    },
+    "regra_ausente": {
+      "ordem": [
+        "promotora",
+        "lai"
+      ],
+      "antes": "Lacuna no regulamento é dúvida técnica, não irregularidade provada.",
+      "minuta": "esclarecimento"
+    },
+    "publicidade_contraditoria": {
+      "ordem": [
+        "promotora",
+        "procon",
+        "falabr"
+      ],
+      "antes": "Guarde a peça publicitária e o regulamento, com data.",
+      "minuta": "procon"
+    },
+    "sem_resposta": {
+      "ordem": [
+        "consumidor",
+        "procon",
+        "falabr"
+      ],
+      "antes": "Tenha protocolo e data do primeiro contato.",
+      "minuta": "procon"
+    },
+    "documento_indisponivel": {
+      "ordem": [
+        "promotora",
+        "lai"
+      ],
+      "antes": "Peça um documento determinado, não uma análise.",
+      "minuta": "lai"
+    },
+    "elegibilidade": {
+      "ordem": [
+        "promotora",
+        "lai"
+      ],
+      "antes": "Peça totais e motivos, nunca nomes de participantes.",
+      "minuta": "esclarecimento"
+    },
+    "sem_autorizacao": {
+      "ordem": [
+        "falabr",
+        "procon"
+      ],
+      "antes": "Confira o certificado na consulta pública. Não achar não prova que não existe.",
+      "minuta": "denuncia"
+    },
+    "premio_nao_entregue": {
+      "ordem": [
+        "promotora",
+        "consumidor",
+        "procon",
+        "defensoria"
+      ],
+      "antes": "Reúna a comunicação do prêmio e o prazo do regulamento.",
+      "minuta": "notificacao"
+    },
+    "dados_pessoais": {
+      "ordem": [
+        "promotora",
+        "anpd"
+      ],
+      "antes": "Não republique os dados expostos.",
+      "minuta": "esclarecimento"
+    },
+    "nao_conformidade": {
+      "ordem": [
+        "falabr",
+        "procon",
+        "mp"
+      ],
+      "antes": "Leve a ata, o cálculo refeito e a resposta da empresa.",
+      "minuta": "denuncia"
+    },
+    "golpe_ou_falsificacao": {
+      "ordem": [
+        "policia",
+        "procon",
+        "falabr"
+      ],
+      "antes": "Não pague para receber prêmio e não apague as mensagens.",
+      "minuta": "denuncia"
+    }
+  },
+  "direitos": {
+    "informacao": [
+      "CDC",
+      "Receber informação clara sobre regras e prêmio."
+    ],
+    "oferta": [
+      "CDC",
+      "Exigir o cumprimento do que foi anunciado com precisão."
+    ],
+    "publicidade": [
+      "CDC",
+      "Não ser induzido a erro por anúncio falso ou incompleto."
+    ],
+    "acesso_informacao": [
+      "LAI",
+      "Pedir documento público sem explicar o motivo."
+    ],
+    "identidade": [
+      "LEI-13460",
+      "Ter a identidade protegida ao se manifestar numa ouvidoria pública."
+    ]
+  }
+}

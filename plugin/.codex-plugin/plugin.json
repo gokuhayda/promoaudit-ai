@@ -1,0 +1,37 @@
+{
+  "name": "promoaudit",
+  "version": "1.0.0-rc.3",
+  "description": "Audite sorteios, cupons, descontos e preços no Brasil com a sua IA: pesquisa adaptativa, cálculo exato e canais oficiais.",
+  "author": {
+    "name": "Éric G. R. Sena",
+    "url": "https://github.com/gokuhayda"
+  },
+  "homepage": "https://github.com/gokuhayda/promoaudit-ai",
+  "repository": "https://github.com/gokuhayda/promoaudit-ai",
+  "license": "MIT",
+  "keywords": [
+    "promoções",
+    "sorteio",
+    "loteria federal",
+    "cupom",
+    "black friday",
+    "consumer protection"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "PromoAudit AI",
+    "shortDescription": "Confira sorteios, cupons e preços",
+    "longDescription": "Audite sorteios, cupons, descontos e preços no Brasil com a sua IA: pesquisa adaptativa, cálculo exato e canais oficiais.",
+    "developerName": "Éric G. R. Sena",
+    "category": "Research",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Confira se este sorteio seguiu o regulamento",
+      "Essa Black Friday é de verdade?"
+    ]
+  }
+}

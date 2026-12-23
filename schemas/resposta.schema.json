@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resposta PromoAudit",
+  "type": "object",
+  "required": [
+    "caso",
+    "participante",
+    "modelo",
+    "viu_resultado_publicado",
+    "extracao",
+    "regra",
+    "numero_referencia",
+    "justificativas",
+    "ambiguidades",
+    "limitacoes"
+  ],
+  "properties": {
+    "caso": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participante": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentos_sha256": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "viu_resultado_publicado": {
+      "type": "boolean"
+    },
+    "prompt_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "custo": {
+      "type": "string"
+    },
+    "tempo_segundos": {
+      "type": "number",
+      "minimum": 0
+    },
+    "extracao": {
+      "type": "integer"
+    },
+    "regra": {
+      "type": "object",
+      "required": [
+        "componentes"
+      ],
+      "properties": {
+        "componentes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "nome",
+              "digitos",
+              "faixa"
+            ],
+            "properties": {
+              "nome": {
+                "type": "string",
+                "minLength": 1
+              },
+              "digitos": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "premio",
+                    "posicao"
+                  ],
+                  "properties": {
+                    "premio": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "posicao": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "faixa": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "ajuste": {
+                "enum": [
+                  "nenhum",
+                  "subtrair_ate_caber",
+                  "somar_ou_subtrair_ate_caber"
+                ]
+              },
+              "largura": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "busca": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "unidade",
+            "sentido"
+          ],
+          "properties": {
+            "unidade": {
+              "type": "string"
+            },
+            "sentido": {
+              "enum": [
+                "alternado",
+                "inferior",
+                "superior",
+                "superior_depois_inferior",
+                "inferior_depois_superior"
+              ]
+            },
+            "primeiro": {
+              "enum": [
+                "inferior",
+                "superior"
+              ]
+            },
+            "circular": {
+              "type": "boolean"
+            }
+          }
+        },
+        "busca_desclassificado": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "unidade",
+            "sentido"
+          ],
+          "properties": {
+            "unidade": {
+              "type": "string"
+            },
+            "sentido": {
+              "enum": [
+                "alternado",
+                "inferior",
+                "superior",
+                "superior_depois_inferior",
+                "inferior_depois_superior"
+              ]
+            },
+            "primeiro": {
+              "enum": [
+                "inferior",
+                "superior"
+              ]
+            },
+            "circular": {
+              "type": "boolean"
+            }
+          }
+        },
+        "lacunas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "numero_referencia": {
+      "type": "string",
+      "minLength": 1
+    },
+    "justificativas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "decisao",
+          "localizador"
+        ],
+        "properties": {
+          "decisao": {
+            "type": "string"
+          },
+          "localizador": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ambiguidades": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitacoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

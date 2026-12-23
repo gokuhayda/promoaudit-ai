@@ -1,0 +1,115 @@
+{
+ "nota": "Empresas inventadas. A cifra evita spoiler; não protege segredo.",
+ "desafios": [
+  {
+   "id": "01",
+   "titulo": "Sorveteria Boreal",
+   "texto": "Empresa inventada.\n1. São 40 potes, de 01 a 40, com 1.000 selos cada, de 000 a 999.\n2. O pote usa os últimos algarismos do 1º e do 2º prêmios, nessa ordem. Se passar de 40, subtrai-se 40 até caber.\n3. O selo usa os últimos algarismos do 3º, do 4º e do 5º prêmios, nessa ordem.\nBilhetes, do 1º ao 5º: 083127, 040912, 071658, 029340, 016475.\nA sorveteria publicou: 32.805.\nDê a conclusão e o número de referência.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "b04e7d2b109ac10caa486ec083dfb6bb",
+    "texto": "85llVj06v0etkDhlICkw7xgM+NTMBL6Dw39wrRzd9mjUCSodZvYY87jpvRTiKbKkVECXvto+mHVDAogb0x9X92qqHnRyqp8pcoRQI0Jj0utpWLHeWGqVKVGn",
+    "confere": "b9bc3499fe4bb7ff8bfaeb74483ea7a4eec5137b4997365243ecf37f47fdbf48"
+   }
+  },
+  {
+   "id": "02",
+   "titulo": "Papelaria Vértice",
+   "texto": "Empresa inventada.\n1. São 25 caixas, de 00 a 24, com 1.000 cupons cada, de 000 a 999.\n2. A caixa usa a dezena do 2º e a dezena do 3º prêmios, nessa ordem. Se passar de 24, subtrai-se 25 até caber.\n3. O cupom usa os últimos algarismos do 1º, do 2º e do 3º prêmios, nessa ordem.\n4. Cupom sem dono: vale o imediatamente superior da mesma caixa; depois do 999 vem o 000.\nBilhetes: 054218, 019730, 062585, 000417, 038861.\nCupons com dono nessa caixa: 13.120, 13.433, 13.790, 13.912.\nA papelaria publicou: 13.912.\nDê a conclusão e o número de referência.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "ce5df92411ba13adc70eb6c8e7989db7",
+    "texto": "E4HAZrrk1rB266xWLjspruj4+DxkAl0XYr9KIuG+B0bcvyLrWTNSAvlG4DtFFA8ygagai0yB1aBDRd7ci3gDdna3rB3mOPAo+1HhK5nYVqQCvxYjJ/eHUo47+gkJadyiTPqikA==",
+    "confere": "dbb5fb9674f25d8ebbfac86616697e89c53ad6a6171c34f91b83804d00143b8f"
+   }
+  },
+  {
+   "id": "03",
+   "titulo": "Cinema Estrela-d'Alva",
+   "texto": "Empresa inventada.\n1. São 10 salas, de 0 a 9, com 1.000 poltronas cada, de 000 a 999.\n2. A sala é o último algarismo do 5º prêmio.\n3. A poltrona usa os últimos algarismos do 3º, do 2º e do 1º prêmios, nessa ordem.\n4. Poltrona sem dono: vale a imediatamente superior da mesma sala.\nBilhetes: 023914, 057206, 081335, 046602, 009178.\nPoltronas com dono nessa sala: 8.563, 8.622, 8.654. Todas elegíveis.\nO cinema publicou: 8.563.\nDê a conclusão e o número que deveria ter sido publicado.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "9d9e1cd0bde27a0063c8ade7e126e5e9",
+    "texto": "O/OwR5MtUXjvoa9SMR1H3ZOrm+2IJe/jxjuHEQxeCA8GPx9PXIR/YjCbSa3+AqnojTuKDu35NN2wPsGPUbVMfNlKWYfG4FTkG5QFAtMZbKyeaE2X+ATg79h0hacPlfpplmvBIx1aYs2IfHuqEzlRjIepPrYMzayum/NuwPfqPeTUuVV9/FQFSy54",
+    "confere": "98029aefb91137cb9be9e4cf41f70e5ccbbe669b053297aab77780d8c8f9bb83"
+   }
+  },
+  {
+   "id": "04",
+   "titulo": "Floricultura Orvalho",
+   "texto": "Empresa inventada.\n1. São 1.000 vasos, de 000 a 999.\n2. O vaso usa os últimos algarismos do 1º, do 2º e do 3º prêmios, nessa ordem.\n7. Vaso sem dono: vale o imediatamente superior.\n12. Se o vaso apurado não tiver sido distribuído, vale o imediatamente inferior.\nBilhetes: 031404, 072810, 065956, 013387, 040021.\nVasos com dono: 377, 409.\nA floricultura publicou: 409.\nQual é a conclusão?",
+   "pede_numero": false,
+   "bloco": {
+    "sal": "31bc591875637c40b3fedc0c84c975fc",
+    "texto": "f/dnc0jmV5s2iiScM3ZucvKc3nZGffFrU9Rsibv6C6fS8j/VzOoRGehI55pkzgllWO+zKMI6W9oJHLbRzFqzbkBE7Xl526pelS98MelVrNu1CgR/nJvQ+MEZ5vgLdFui98aso7XwDsMgaQhH5730on8viWbkcVUUMAA=",
+    "confere": "8e3aefb5fa88b6644686815740f1b25d887ae2d4ffc53fbeab99f3641f651ed3"
+   }
+  },
+  {
+   "id": "05",
+   "titulo": "Ótica Meridiano",
+   "texto": "Empresa inventada.\n1. São 100.000 números, de 00000 a 99999.\n2. O número usa os últimos algarismos do 1º ao 5º prêmio, nessa ordem.\n3. Número não distribuído: vale o imediatamente superior; depois do 99999 vem o 00000.\nBilhetes: 058802, 014417, 036690, 071125, 029938.\nA ótica publicou: 28811. A quantidade de números distribuídos não foi informada.\nQual é a conclusão?",
+   "pede_numero": false,
+   "bloco": {
+    "sal": "82bdfae7a4b9c61094b0a8b54ed709bb",
+    "texto": "Rk9ZOAfzcgtoHvh4d9Z/k2QxEVKpX7hcHhnmsdZValmf8Vj4wMhRhYHyTNwNMYyvbfT9OheX/c/CwJzM5p7BfriJ5UqaBsFtyROmdar1Qo+f0HYSJZw39481NN50ZS+QNXNDjK2L9b6My/SulE01Hbhm1WcHOUaCgw+CNIP04QEVD4aTUaQT1Eeojf8a5q89LODUF0aYmAErbTohNpO/zefCDg==",
+    "confere": "634af84cc3e30a280e5b7475d722e227dfc636c6c19cd9fc0cb0dcc966d8de29"
+   }
+  },
+  {
+   "id": "06",
+   "titulo": "Livraria Maré Alta",
+   "texto": "Empresa inventada.\n1. São 1.000 marcadores, de 000 a 999. Sorteio em 14/08/2031.\n2. O marcador usa os últimos algarismos do 1º, do 2º e do 3º prêmios, nessa ordem.\n3. Alteração vale se publicada antes do sorteio.\nAditamento de 30/07/2031: no item 2, a ordem passa a ser 2º, 1º e 3º.\nBilhetes: 046129, 083254, 017870, 060033, 095516.\nA livraria publicou: 490.\nDê a conclusão e o número de referência vigente.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "d9cfcb8d168810230e634e6ff49e7907",
+    "texto": "FC+pnmT7xsTi7KXhpx3+/VmstzWoE20twTC4IoKgRwzhUYDcvvdAMg0ytOswTWoNea70Z5whLT10ACa8E+0jgrHxxtnRO7teD7wiKDR9x1ZUvVapo8Nxm/3HQFC8bMmRdsGkRGPSlnxL7JU=",
+    "confere": "43d5f40acd612ed60e66b38440350d4d3df0c4a1784b2029e28e84cf9351b577"
+   }
+  },
+  {
+   "id": "07",
+   "titulo": "Armazém Três Rios",
+   "texto": "Empresa inventada.\n1. São 100.000 números possíveis, de 00000 a 99999.\n2. O número usa os últimos algarismos do 1º ao 5º prêmio, nessa ordem.\n3. Número não distribuído: vale o imediatamente superior; depois do 99999 vem o 00000.\nBilhetes: 012344, 078501, 043339, 056620, 087772.\nSó cinco números foram distribuídos: 03977, 12008, 38415, 61190, 88243.\nO armazém publicou: 61190.\nDê a conclusão e o número de referência.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "abcbe607d7c7bddbb2f077b331c57c01",
+    "texto": "UCQ8baenh4o6PsxikbsOUlHXCUS9oHWBTKXWKi2rH+DKd/eUGDDd99FUlIDs6vjGX1aSHgfAScuj1bq/41Gs1LdQ+MywELuKgLZExB4O+zv9yvnM8LbYouwvcA3rmDSOFX6+yiwd2dyycyI=",
+    "confere": "9a068f7b5da7c1738dd83ca117caa397ffb8bd59c30f6301750d62359705b8f1"
+   }
+  },
+  {
+   "id": "08",
+   "titulo": "Academia Pulso Leve",
+   "texto": "Empresa inventada.\n1. São 10 turmas, de 0 a 9, com 1.000 fichas cada, de 000 a 999.\n2. A turma é a dezena do 1º prêmio.\n3. A ficha usa os últimos algarismos do 5º, do 4º e do 3º prêmios, nessa ordem.\n4. Ficha sem dono ou cancelada: examina-se uma abaixo, uma acima, duas abaixo, duas acima, e assim por diante, na mesma turma.\n5. Compra devolvida cancela a ficha.\nBilhetes: 090361, 025548, 074403, 033927, 061082.\nFichas com dono nessa turma: 6.264, 6.277, 6.279. A compra da 6.277 foi devolvida.\nA academia publicou: 6.277.\nDê a conclusão e o número que deveria ter sido publicado.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "3db974385bc6675a8de6d65188302fd9",
+    "texto": "RsW+pRmZA6ogntk3d3c6TIHD8dTwHm7S85mxCKwKSDaBzlnPLLlRbmfuel6UHhAwmh3hl6QRPOz1d9LWzh0BBmVHGGmkYzb/kxckRzejw6dlwTxhEt9rwYjGIeKIiv4=",
+    "confere": "0b9a10d88471c8cdf05540fdd3961dc80e0afb43f41bdbaf2d75e54038455072"
+   }
+  },
+  {
+   "id": "09",
+   "titulo": "Pet shop Rabo de Vento",
+   "texto": "Empresa inventada.\n1. São 1.000 coleiras, de 000 a 999.\n2. A coleira usa os últimos algarismos do 3º, do 2º e do 1º prêmios, nessa ordem.\n3. Coleira sem dono: vale a mais próxima.\nBilhetes: 077510, 030864, 052925, 018846, 064473.\nColeiras com dono: 528, 552.\nO pet shop publicou: 552.\nQual é a conclusão?",
+   "pede_numero": false,
+   "bloco": {
+    "sal": "addb71c5a399aff8aacfceff13567960",
+    "texto": "Ao/5hRxFK3wLvWxDmW07unyw2zSviJYP1AbUNoZQ+Xv8HITZeDyGW/DxcNJjzWsj5kxM9JozqUFAow9SGlIA1N7oEup2waO5tLRUUoEkxfS4fat5PwmJlHQcGDuYanG9ZWrDLPfgN2rDyvNKtjJ1dS6qS8Vatac4x5A+KfYnXrDKrIhV0gdcpACJLeg=",
+    "confere": "2e7b6110386609749dc5f1ec619d4ee337592f9e9373b786d80aefeb86e81ba0"
+   }
+  },
+  {
+   "id": "10",
+   "titulo": "Mercearia Bom Dia",
+   "texto": "Empresa inventada.\nForam distribuídos 1.000 números e sorteados 3 prêmios, sem repetir número. O regulamento não limita prêmios por pessoa.\nA mesma cliente ganhou 2 dos 3 prêmios. A ata mostra que os três números foram apurados corretamente e que ela tinha 380 dos 1.000 números.\nQual é a conclusão?",
+   "pede_numero": false,
+   "bloco": {
+    "sal": "6b72f71952b7da24d9a510a6a8d2e2ff",
+    "texto": "2fXRUfKgUwQRfzbRmVTt8lFFbYJQuJxxUWB093T2Gfjdkb0vmDfRS3Nt++578v/0hpVsPOX+TZ1ehDcHditNhNdhdcLafp26l/E7TE+DklqBb6o+secPpy+TKlIof+Sa3Gipjm9RrCBhinSpDdpcNq17hwnSJfdJgAThRtLyOD4i8rFsgGjuqX3S4BIGxMZ/X8CeKjNotzwcXW/hp6U=",
+    "confere": "942ee38771829ffd8d4ea6b9614f110cc9ed5bdb27e111b6e257288374d45b7c"
+   }
+  }
+ ]
+}
