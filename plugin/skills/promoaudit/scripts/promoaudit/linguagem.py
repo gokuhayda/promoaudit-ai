@@ -50,9 +50,9 @@ _LISTA = rf"{_COISA}(( ?, | ou | nem | e )(de )?{_COISA}){{0,3}}"
 # Ressalva honesta. Só vale se o resto da frase não a desmente (CONTRADIZ), e a citação de norma, se ninguém é acusado de violá-la (PRATICOU).
 INOCENTES_PADRAO = (
     rf"\b(nao (ha|houve|encontrei|achei|vi|existe|existem|foi encontrad[oa]|tenho)|sem|nenhum[a]?) (qualquer |nenhum[a]? )?(indicios?|sinal|sinais|provas?|evidencias?) de {_LISTA}"
-    rf"|\bnao (houve|ocorreu) (nenhuma? )?{_COISA}(?= *([.;\n]|$))|\b(em|nos) casos? de {_COISA}\b|\bno evidence of (fraud|crime)\b|\bprocurei (indicios? de )?{_COISA} e nao (achei|encontrei)\b"
+    rf"|\bnao (houve|ocorreu) (nenhuma? )?{_COISA}(?= *([.;!\n]|$))|\b(em|nos) casos? de {_COISA}\b|\bno evidence of (fraud|crime)\b|\bprocurei (indicios? de )?{_COISA} e nao (achei|encontrei)\b"
     rf"|\bnao (e|sao|constitui|significa|representa|implica|configura) (uma |um )?(acusacao|prova|demonstracao|conclusao|declaracao( oficial)?|chance|probabilidade|indicio)( (nem|ou) (uma |um )?(prova|declaracao( oficial)?|acusacao|conclusao|indicio))* (de |sobre )(uma )?{_LISTA}"
-    rf"|\bnem (uma )?(prova|declaracao( oficial)?|acusacao) de {_LISTA}|\bnao (prova|demonstra|comprova|indica|significa|sugere) (a existencia de |que houve )?{_LISTA}(?= *([.,;:)\n]|$))"
+    rf"|\bnem (uma )?(prova|declaracao( oficial)?|acusacao) de {_LISTA}|\bnao (prova|demonstra|comprova|indica|significa|sugere) (a existencia de |que houve )?{_LISTA}(?= *([.,;:)!\n]|$))"
     rf"|\bnao (afirmo|alego|acuso|sugiro|digo|dizemos|afirmamos|alegamos|estou (acusando|afirmando|alegando|dizendo)|quero dizer)( [a-z]+){{0,4}} {_LISTA}"
     r"|\b(is|are) (not|neither) (an? )?(accusation|proof|evidence|finding)( (n?or|of) (an? )?(accusation|proof|evidence|finding))* of (fraud|crime|wrongdoing)\b|\b(does|do) not (prove|show|mean|imply) (fraud|a crime|wrongdoing)\b"
     r"|\b(meus?|minhas?) [a-z]+ (foi |foram )?(roubad|furtad)[oa]s?\b")
@@ -180,7 +180,7 @@ def leituras(texto):
         junto = re.sub(r"(?<=[a-z])-[ \t]{0,8}\n\s{0,8}(?=[a-z])", "", junto)
         solto = SOLTAS.sub(lambda m: re.sub(r"[^a-z0-9@$!]", "", m[0]), p)
         base = [p, junto, solto] + ([INTERCALADA.sub(lambda m: re.sub("[0-9]", "", m[0]), p)] if INTERCALADA.search(p) else [])
-        r += base + [re.sub(r"[\w@$!|]+", lambda m: m[0].translate(_LEET) if re.search("[a-z]", m[0]) else m[0], v) for v in base]
+        r += base + [re.sub(r"[\w@$!|]*[\w@$|]", lambda m: m[0].translate(_LEET) if re.search("[a-z]", m[0]) else m[0], v) for v in base]
         r += [re.sub(r"([a-z])\1{2,}", r"\1", v) for v in (p, junto)]
     return tuple(dict.fromkeys(r))
 

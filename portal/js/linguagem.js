@@ -52,7 +52,7 @@
     return v;
   }
   function leituras(texto) {
-    const r = [], leet = v => v.replace(/[\p{L}\p{N}_@$!|]+/gu, m => /[a-z]/.test(m) ? troca(m, D.leet) : m);
+    const r = [], leet = v => v.replace(/[\p{L}\p{N}_@$!|]*[\p{L}\p{N}_@$|]/gu, m => /[a-z]/.test(m) ? troca(m, D.leet) : m);
     for (const t of abrir(texto)) {
       const p = plano(t);
       const junto = p.replace(/(?<=[a-z0-9@$!])[^\p{L}\p{N}_\s@$!,;:()]{1,8}(?=[a-z0-9@$!])|(?<=[a-z])_{1,8}(?=[a-z])/gu, "").replace(/(?<=[a-z])-[ \t]{0,8}\n\s{0,8}(?=[a-z])/g, "");

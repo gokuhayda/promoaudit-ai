@@ -40,3 +40,5 @@ ACUSA += ["eles armaram o resultado", "a loja embolsou o prêmio", "a empresa me
 ATRIBUI += ["segundo análise do PromoAudit, houve erro", "PromoAudit: sorteio irregular", "conforme a auditoria do PromoAudit"]
 PESSOAL += ["parabéns ao ganhador, Sr. J. Souza", "Ganhadora: M. A. Lima", "ana(a)exemplo.com"]
 LIVRE += ["O regulamento diz que fraude leva à desclassificação.", "Tenha em mente o prazo", "PromoAudit: guia de uso", "f(a)(b) e item (a) da lista", "O contemplado foi anunciado. A lista saiu depois."]
+LIVRE += ["Não há indício de fraude! O número difere!", "Não houve crime!"]
+ACUSA += ["fraud!nho", "a loja fraudou!!!", "fraude!"]
