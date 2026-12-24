@@ -173,7 +173,7 @@ def cupons():
 
 
 def estatistica():
-    for k, n in ((0, 1), (1, 1), (0, 10), (3, 10), (10, 10), (7, 2000), (500, 100000)):
+    for k, n in ((0, 1), (1, 1), (0, 10), (3, 10), (10, 10), (7, 2000), (90, 5000)):
         yield f"clopper {k} {n}", [E.clopper_pearson(k, n), E.clopper_pearson(k, n, .9), E.wilson(k, n)]
     for x in ((-1, 5), (6, 5), (0, 0), (0, 100001)):
         yield f"clopper recusa {x}", tenta(E.clopper_pearson, *x)

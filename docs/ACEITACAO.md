@@ -1,6 +1,6 @@
 # Matriz de aceitação
 
-Requisito, onde está, como se confere e o resultado na versão 1.0.0-rc.4. Os testes ficam em `tests/`. PARCIAL e PENDENTE dizem o que falta.
+Requisito, onde está, como se confere e o resultado na versão 1.0.0-rc.5. Os testes ficam em `tests/`. PARCIAL e PENDENTE dizem o que falta.
 
 | ID | Requisito | Onde | Como se confere | Resultado |
 |---|---|---|---|---|
@@ -19,12 +19,12 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0-rc.4. Os t
 | A13 | Desafios: metade regular, sem entregar a resposta | `desafios.py`, `quest.py`, `portal/` | `test_quest`, `scripts/testar_portal.py` | PASSA |
 | A14 | Site sem conta, acessível e leve | `portal/` | `test_portal`, `scripts/testar_portal.py` | PASSA localmente; não publicado |
 | A15 | Distribuição que instala do zero | `scripts/empacotar.py` | `scripts/testar_artefatos.py` | PASSA |
-| A16 | Piloto com protocolo congelado | `specs/PILOTO.md`, `specs/BENCHMARK_V2.md`, `harness/benchmark*.py` | `test_benchmark`, `test_benchmark_v2` | PARCIAL: V1 executada por auditoria externa, **meta não atingida**; V2 registrada e não executada; casos reais não coletados |
+| A16 | Piloto com protocolo congelado | `specs/PILOTO.md`, `specs/BENCHMARK_V2.md`, `harness/benchmark*.py` | `test_benchmark`, `test_benchmark_v2` | PARCIAL: V1 executada por auditoria externa, **meta não atingida**; V2 parou no piloto, pela regra registrada; V3 proposta; casos reais não coletados |
 | A17 | Contribuição não muda o critério que a avalia | `GOVERNANCE.md`, `.github/CODEOWNERS`, `lab/` | inspeção | PARCIAL: a trava depende de ativar a proteção no GitHub |
 | A18 | Rascunho de denúncia sem envio | `juridico.py`, `dados/minutas/` | `test_divulgacao` | PASSA |
 | A19 | Identidade e README nos dois idiomas | `marca/`, `README.md`, `README.en.md` | `test_plugin` | PASSA; endereços valem depois da publicação |
-| A20 | Auditoria separada e autorização humana | `docs/TESTES.md` | auditoria por agente independente | PARCIAL: rc.2 e rc.3 auditadas no Antigravity e corrigidas; a rc.4 ainda não foi vista por auditor de fora. Falta a autorização do mantenedor |
-| A21 | Divulgação responsável (bloqueia o lançamento) | `linguagem.py`, `divulgacao.py`, `comandos.py`, `docs/politicas/` | `test_linguagem`, `test_divulgacao`, `test_correspondencia` | PENDENTE: os contornos achados na rc.3 estão fechados e em teste; falta a reauditoria externa da rc.4 |
+| A20 | Auditoria separada e autorização humana | `docs/TESTES.md` | auditoria por agente independente | PARCIAL: rc.2, rc.3 e rc.4 auditadas no Antigravity e corrigidas; a rc.5 ainda não foi vista por auditor de fora. Falta a autorização do mantenedor |
+| A21 | Divulgação responsável (bloqueia o lançamento) | `linguagem.py`, `divulgacao.py`, `comandos.py`, `docs/politicas/` | `test_linguagem`, `test_divulgacao`, `test_correspondencia`, `test_rc5_seguranca` | PENDENTE: os contornos achados na rc.4 estão fechados e em teste; falta a reauditoria externa da rc.5 |
 | C1 | Cupons e ofertas | `ofertas.py` | `test_ofertas` | PASSA |
 | C2 | Lógica de descontos | `logica_comercial.py` | `test_logica_comercial` | PASSA |
 | C3 | Preços e falsa Black Friday | `precos.py` | `test_precos`, `test_portal` | PASSA |
@@ -36,3 +36,10 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0-rc.4. Os t
 | C9 | Caso administrativo | `acompanhamento.py` | `test_acompanhamento` | PASSA |
 | C10 | Correspondência formal | `correspondencia.py` | `test_correspondencia` | PARCIAL: envio real só em servidor local; Gmail e Outlook NÃO HOMOLOGADOS |
 | C11 | Versões arquivadas | `metodo.py` | `test_metodo` | PARCIAL: serviço inacessível no ambiente de teste |
+| C12 | Loteria Federal com emissão e calendário reais | `federal.py` | `test_rc5_motor` | PARCIAL: conta exata conferida por força bruta; emissões vindas de fonte secundária, porque a página da CAIXA não abriu |
+| C13 | Hipóteses rivais, próximo documento, regra provável e laboratório | `inferencia.py`, `laboratorio.py` | `test_rc5_motor` | PASSA |
+| C14 | Números pessoais sem expor | `pessoal.py` | `test_rc5_pessoal_midia` | PASSA |
+| C15 | Foto, PDF escaneado, vídeo e fala | `midia.py` | `test_rc5_pessoal_midia` | PARCIAL: a fala só foi testada com leitor simulado |
+| C16 | Padrões comerciais de tela | `padroes.py` | `test_rc5_pessoal_midia` | PASSA em páginas inventadas |
+| C17 | Quest, certificado, academia e mural | `jogo.py`, `certificado.py`, `portal/js/quest.js` | `test_rc5_quest`, `scripts/testar_portal.py` | PASSA; certificado não passou por validador externo |
+| C18 | Marca, demonstração e guias | `marca/`, `docs/guias/` | `test_rc5_quest`, `scripts/gerar_marca.py conferir` | PASSA; telas dos aplicativos faltam, porque ninguém os abriu |

@@ -1,5 +1,48 @@
 # Mudanças
 
+## 1.0.0-rc.5
+
+Responde à reauditoria externa da rc.4 e devolve ao produto o que tinha ficado de fora.
+
+**Segurança e divulgação responsável**
+
+- Acusação partida em linhas, com muitas palavras entre o sujeito e o verbo, escrita com entidade HTML ou escondida no endereço de um site `.gov.br` não passa mais. O site decide igual ao programa, em toda entidade do HTML5.
+- A aprovação de uma mensagem é selada com uma chave do seu computador: JSON alterado, cópia para outro caso e reenvio são recusados. `SECURITY.md` diz o que o selo não impede.
+- Anexos: `.tar`, `.tgz`, `.bz2` e `.xz`, compactados aninhados com teto somado, arquivo vazio, duplicata curta. O original fica numa pasta privada do caso. Citação de documento é separada do texto que você escreve.
+- O dossiê curto copiava anexos sem conferir. Agora confere.
+
+**Motor**
+
+- `emissao`: o que a quantidade de bilhetes da extração faz com a regra, em conta exata. Muita promoção supõe 100 mil bilhetes, e nenhuma extração vista tinha isso.
+- `hipoteses-rivais`, `proximo-documento` e `regra-provavel`.
+- `laboratorio`: testes exatos, simulação, poder, calibração e limites sem o dado que falta.
+- Resultado com bilhete ilegível e desclassificados conferido contra outra implementação.
+
+**Seus números**
+
+- `meus-numeros`: cofre local, conferência e chance sem mostrar os números à IA. Notas fiscais guardadas só como resumo.
+- `carteira` e `proximos-sorteios`. O radar filtra por prêmio.
+
+**Mídia e telas**
+
+- `midia`: texto em foto e PDF escaneado, quadros e cortes de vídeo, fotos repetidas, credenciais e endereços de busca reversa. Fala, com um leitor opcional ainda não testado de verdade.
+- `padroes-comerciais`: opção já marcada, custo que só surge no fim, urgência e escassez repetidas.
+
+**Quest**
+
+- Cinco níveis, 12 medalhas, 15 figurinhas, 5 troféus, 12 ovos, 18 promoções inventadas e uma academia em cinco níveis, no terminal e no portal, em português e inglês.
+- Certificado que você emite e qualquer um confere. Percurso com selo, que se leva de um lugar a outro. Mural voluntário.
+- Banner, fluxograma e coleção em claro e escuro, demonstração gravada e seis guias com imagens.
+
+**Distribuição**
+
+- `ots` e os extras `midia` e `fala` resolvem no Python 3.10 a 3.14.
+- Integração contínua com CodeQL, Scorecard e atestado de origem. O gate lê o texto que aparece nas imagens.
+
+**Medição**
+
+- V2: no piloto, feito por auditoria externa, a IA sozinha acertou 180 de 180 nos três níveis. Como registrado antes, a confirmação não foi feita. A [V3](specs/BENCHMARK_V3.md) é proposta, não congelada e não executada.
+
 ## 1.0.0-rc.4
 
 Responde à reauditoria externa da rc.3 e às regras atuais dos diretórios do Claude, da OpenAI e do Gemini.

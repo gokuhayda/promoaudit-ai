@@ -324,6 +324,77 @@
     "tests.test_rc4_motor.Normas.test_sac_na_data_do_fato"
    ],
    "limite": "Conferido em 23/12/2026. O filtro é por norma inteira, não por artigo. A redação da época precisa ser conferida."
+  },
+  {
+   "id": "emissao-real-muda-a-regra",
+   "tipo": "metodo_matematico_validado",
+   "o_que": "A quantidade de bilhetes da extração, e não 100 mil, diz quais números podem sair e com que chance.",
+   "codigo": "federal.py: distribuicao, emissao, chance",
+   "testes": [
+    "tests.test_rc5_motor.Federal.test_distribuicao_igual_a_forca_bruta"
+   ],
+   "limite": "Vale para o número de referência. A busca por elegível pode inverter quem é favorecido."
+  },
+  {
+   "id": "calendario-da-loteria-federal",
+   "tipo": "regra_temporal",
+   "o_que": "Dias e emissões da Loteria Federal mudam. Data fora do costume é pergunta, não erro.",
+   "codigo": "federal.py: dia",
+   "testes": [
+    "tests.test_rc5_motor.Federal.test_dia"
+   ],
+   "limite": "Conferido em 24/12/2026, em grande parte por fonte secundária: a página da CAIXA não abriu."
+  },
+  {
+   "id": "chance-sem-a-lista-e-intervalo",
+   "tipo": "metodo_matematico_validado",
+   "o_que": "Sem saber quais números foram entregues, a chance de quem participa é um intervalo, não um valor.",
+   "codigo": "inferencia.py: limites_da_chance",
+   "testes": [
+    "tests.test_rc5_motor.Inferencia.test_limites_da_chance_igual_a_forca_bruta"
+   ],
+   "limite": "Busca num sentido só, com volta."
+  },
+  {
+   "id": "pedir-o-documento-que-mais-separa",
+   "tipo": "heuristica_experimental",
+   "o_que": "Pedir primeiro o documento que mais reduz a dúvida pelo que custa.",
+   "codigo": "inferencia.py: ganho",
+   "testes": [
+    "tests.test_rc5_motor.Inferencia.test_informacao_esperada"
+   ],
+   "limite": "As chances são de quem pergunta. O programa mostra quando a ordem muda com elas."
+  },
+  {
+   "id": "uma-extracao-nao-identifica-a-regra",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Várias leituras do regulamento podem dar o mesmo número numa extração. Três ou mais separam.",
+   "codigo": "inferencia.py: regra_provavel",
+   "testes": [
+    "tests.test_rc5_motor.Inferencia.test_regra_provavel"
+   ],
+   "limite": "Procura só leituras vizinhas da declarada."
+  },
+  {
+   "id": "urgencia-so-se-ve-em-dois-dias",
+   "tipo": "heuristica_experimental",
+   "o_que": "Contador e aviso de estoque só dizem algo quando se repetem em visitas de dias diferentes.",
+   "codigo": "padroes.py: examinar",
+   "testes": [
+    "tests.test_rc5_pessoal_midia.Padroes.test_cada_padrao",
+    "tests.test_rc5_pessoal_midia.Padroes.test_o_que_e_normal_nao_vira_achado"
+   ],
+   "limite": "Vê o HTML salvo. Padrão de tela não prova intenção."
+  },
+  {
+   "id": "selo-local-mostra-mudanca",
+   "tipo": "conhecimento_confirmado",
+   "o_que": "Assinar o estado aprovado com chave fora do arquivo mostra que ele mudou. Não protege de quem tem a chave.",
+   "codigo": "correspondencia.py: _selo, _chave",
+   "testes": [
+    "tests.test_rc5_seguranca.Selo.test_cada_campo_da_aprovacao_esta_preso"
+   ],
+   "limite": "Quem controla o computador assina de novo."
   }
  ]
 }

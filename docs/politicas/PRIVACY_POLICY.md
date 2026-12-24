@@ -1,6 +1,6 @@
 # Política de privacidade
 
-Vale para o plugin, a linha de comando e o portal do PromoAudit AI. Última mudança: 23/12/2026.
+Vale para o plugin, a linha de comando e o portal do PromoAudit AI. Última mudança: 24/12/2026.
 
 **Quem responde:** Éric G. R. Sena, mantenedor. Contato: [página do projeto](https://github.com/gokuhayda/promoaudit-ai).
 
@@ -16,6 +16,8 @@ O mantenedor não recebe dado nenhum: não há servidor próprio, conta, cookie,
 | Casos, pedidos, protocolos e rascunhos que você cria | `~/.promoaudit/manifestacoes` | Até você apagar |
 | Regulamentos e relatórios | A pasta que você escolher | Até você apagar |
 | Números da sorte que você confere | Só na memória, durante a conta | Não é guardado |
+| Números e final de notas que você **manda guardar** no cofre | `~/.promoaudit/cofre`, só o seu usuário lê; não é cifrado | Até você apagar |
+| Fotos, PDF escaneado, áudio e vídeo | Lidos no seu computador; o texto lido volta com CPF e telefone ocultos | O programa não guarda cópia, salvo a que você pedir |
 | Desafios e conquistas | No seu computador ou navegador | Até você apagar |
 
 O programa recusa CPF, documento, cartão, e-mail, telefone e nome de ganhador em texto que vai sair. O endereço de quem recebe a sua mensagem formal fica guardado no caso, porque é preciso para controlar a resposta.
@@ -23,7 +25,8 @@ O programa recusa CPF, documento, cartão, e-mail, telefone e nome de ganhador e
 ## O que sai do computador
 
 - **Fontes públicas**, quando você pede uma consulta. O nome, o CNPJ ou o certificado pesquisado aparece no endereço da consulta, e o órgão vê o seu IP, como em qualquer visita.
-- **PyPI**, ao instalar as dependências do servidor local.
+- **PyPI**, ao instalar as dependências do servidor local. O leitor de fala, opcional, baixa um modelo na primeira vez.
+- **Busca reversa de imagem:** o programa só monta o endereço; quem abre e envia é você.
 - **A empresa da IA que você usa** recebe a conversa e o que as ferramentas devolvem, segundo a política dela. O PromoAudit não controla isso. Não ponha na conversa dado que não quer entregar a ela.
 
 O portal funciona inteiro no navegador. Quem hospeda a página pode registrar acessos.

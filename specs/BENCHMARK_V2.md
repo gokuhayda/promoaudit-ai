@@ -64,6 +64,10 @@ O programa só escreve “superior” quando a meta é cumprida. **Meta não ati
 
 São casos inventados, em português, mais limpos que um regulamento de verdade. O resultado vale para o modelo e a data testados. Para caso real vale o [piloto](PILOTO.md).
 
+## Resultado do piloto
+
+Acrescentado em 24/12/2026, sem mudar o protocolo. Uma auditoria externa rodou o piloto: a condição A acertou 60 de 60 em cada um dos três níveis. Pela regra 1 da execução, houve teto também no nível 3 e **a rodada confirmatória não é feita**. A V2 termina aqui; a pergunta segue na [V3](BENCHMARK_V3.md).
+
 ## Errata da V1
 
 Quando um bilhete está ilegível, a V1 diz que falta dado. Às vezes não falta: qualquer algarismo leva ao mesmo contemplado. Em 200 sementes isso atinge 183 de 1.400 casos de bilhete ilegível (13%), perto de um caso por rodada de 120. O gerador, o gabarito e os resultados da V1 não foram alterados. `python -m harness.benchmark_v2 errata-v1 --semente S` lista os casos afetados.
