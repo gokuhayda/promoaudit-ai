@@ -3,6 +3,7 @@
 (function (raiz) {
   "use strict";
   const XP = { desafio: 100, trilha: 50, academia: 100, ovo: 50, descoberta: 0, erro: 0 }, B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  const FORMA = { desafio: /^(0[1-9]|1[0-8])$/, erro: /^(0[1-9]|1[0-8])$/, trilha: /^0[0-4]$/, academia: /^[1-5]$/, ovo: /^OVO-(0[1-9]|1[0-2])$/, descoberta: /^[^]{1,1000}$/ };
   const jcs = o => o === null || typeof o !== "object" ? JSON.stringify(o) : Array.isArray(o) ? "[" + o.map(jcs).join(",") + "]" : "{" + Object.keys(o).sort().map(k => JSON.stringify(k) + ":" + jcs(o[k])).join(",") + "}";
   function b58(b) { let n = 0n, r = ""; for (const x of b) n = n * 256n + BigInt(x); while (n) { r = B58[Number(n % 58n)] + r; n /= 58n; } for (const x of b) { if (x) break; r = "1" + r; } return r; }
   function de58(t) { let n = 0n; for (const c of t) { const i = B58.indexOf(c); if (i < 0) throw new Error("b58"); n = n * 58n + BigInt(i); } const r = []; while (n) { r.unshift(Number(n & 255n)); n >>= 8n; } for (const c of t) { if (c !== "1") break; r.unshift(0); } return Uint8Array.from(r); }
@@ -75,7 +76,7 @@
   async function importar(d) {
     const { assinatura, ...c } = d;
     if (c.formato !== "promoaudit-quest-1" || !Array.isArray(c.eventos) || !await vale(c.chave, bytes(jcs(c)), de58(assinatura))) throw new Error("copia");
-    let n = 0; for (const e of c.eventos) if (e && e.tipo in XP && typeof e.id === "string" && !E.eventos.some(y => y.tipo === e.tipo && y.id === e.id)) { E.eventos.push(e); n++; }
+    let n = 0; for (const e of c.eventos) if (e && typeof e.id === "string" && Object.hasOwn(FORMA, e.tipo) && FORMA[e.tipo].test(e.id) && !E.eventos.some(y => y.tipo === e.tipo && y.id === e.id)) { E.eventos.push(e); n++; }
     await salvar(); return n;
   }
   function apagar() { E.eventos = []; E.mexido = false; try { localStorage.removeItem("pa-percurso"); } catch { /* sem armazenamento */ } }

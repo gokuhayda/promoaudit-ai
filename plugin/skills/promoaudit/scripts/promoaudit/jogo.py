@@ -164,14 +164,15 @@ def importar(pasta, d):
         ok = False
     if not ok:
         raise ErroJogo("a cópia mudou depois de exportada, ou não é do PromoAudit")
-    q = dados()
-    validos = {("ovo", o["id"]) for o in q["ovos"]} | {("academia", a["nivel"]) for a in q["academia"]}
+    from . import desafios
+    q, ds = dados(), [x["id"] for x in desafios.carregar()["desafios"]]
+    validos = {("ovo", o["id"]) for o in q["ovos"]} | {("academia", a["nivel"]) for a in q["academia"]} | {("trilha", e["id"]) for e in quest.carregar()["etapas"]} | {(t, i) for t in ("desafio", "erro") for i in ds}
     ev, _ = carregar(pasta)
     tem, n = {(e["tipo"], e["id"]) for e in ev}, 0
-    for e in corpo["eventos"]:
-        x = (e.get("tipo"), e.get("id"))
-        if x not in tem and (e.get("tipo") in ("desafio", "trilha", "erro", "descoberta") or x in validos):
-            ev.append(e)
+    for e in corpo["eventos"] if isinstance(corpo["eventos"], list) else ():
+        x = (str(e.get("tipo")), str(e.get("id"))) if isinstance(e, dict) else None
+        if x and x not in tem and (x in validos or x[0] == "descoberta" and len(x[1]) <= 1000):
+            ev.append({**{k: str(v)[:100] for k, v in e.items() if k in ("em", "conclusao")}, "tipo": x[0], "id": x[1]})
             tem.add(x)
             n += 1
     salvar(pasta, ev)
