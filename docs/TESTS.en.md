@@ -4,9 +4,10 @@
 
 | What | Result | Redo it |
 |---|---|---|
-| Automated tests | 717 pass on Python 3.13, on Linux. The count includes tests that need Hypothesis, OpenTimestamps, FFmpeg and a photo reader; whatever is missing is skipped, without failing. `uv run` passes too. **Windows, macOS and Linux pass on GitHub Actions**, with and without extras | `python -m unittest discover -s tests -t .` |
+| Automated tests | 726 run without failure on Linux, Python 3.10 to 3.14. The count includes tests that need Hypothesis, OpenTimestamps, FFmpeg and a photo reader; whatever is missing is skipped, without failing. `uv run` passes too. **Windows, macOS and Linux pass on GitHub Actions**, with and without extras | `python -m unittest discover -s tests -t .` |
 | Calculations against another implementation | 893,750 comparisons, no difference | `python scripts/validar_matematica.py --n 25000 --semente 11` |
 | Planted defects (mutation), measured on rc.5 | 3,275 of 3,663 caught (89%) in the older modules; 1,301 of 1,435 (91%) in the new ones | `python scripts/mutacao.py --amostra 100000` |
+| The same **without** stored answers, on 1.0.0 | A harder measure. Inference 217 of 235 (92%); laboratory 243 of 299 (81%); eight older modules, sampled, 920 of 1,200 (77%), worst in language (69%); Quest 90 of 99; screen patterns 48 of 94 (51%) | `python scripts/mutacao.py --sem-guardados --modulos ...` |
 | Made-up controls | 500 correct ones raised no alarm; 500 with an error were all flagged; 450 without a list all ended with no conclusion | `python -m harness.controles` |
 | Website in a real browser | 2,252 checks, 11 pages, 2 languages, no automatic accessibility violation | `python scripts/testar_portal.py --axe ...` |
 | Real clients | Claude Code, Codex and Gemini CLI install, connect and uninstall it | `python scripts/testar_clientes.py` |

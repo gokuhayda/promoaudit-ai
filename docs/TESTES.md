@@ -6,7 +6,7 @@ Versão 1.0.0, em 24/12/2026. Linux, salvo onde a linha diz outra coisa. Para re
 
 | O quê | Resultado | Como refazer |
 |---|---|---|
-| Testes automáticos | 717 passam no Python 3.13, no Linux. A conta inclui o que pede Hypothesis (`[dependency-groups] dev`), OpenTimestamps, FFmpeg e leitor de foto; o que falta no computador é pulado, sem falhar. `uv run`, com o ambiente dentro da pasta, também passa. **Windows, macOS e Linux passam no GitHub Actions**, com e sem extras | `python -m unittest discover -s tests -t .` |
+| Testes automáticos | 726 rodam sem falha no Linux, do Python 3.10 ao 3.14. A conta inclui o que pede Hypothesis (`[dependency-groups] dev`), OpenTimestamps, FFmpeg e leitor de foto; o que falta no computador é pulado, sem falhar. `uv run`, com o ambiente dentro da pasta, também passa. **Windows, macOS e Linux passam no GitHub Actions**, com e sem extras | `python -m unittest discover -s tests -t .` |
 | Contas contra outra implementação | 893.750 comparações, cinco sementes, nenhuma divergência | `python scripts/validar_matematica.py --n 25000 --semente 11` |
 | Defeitos plantados (mutação), medida na rc.5 | 3.275 de 3.663 percebidos (89%) nos módulos que já existiam na rc.4, onde eram 78%; dossiê, 97%; 1.301 de 1.435 (91%) nos módulos novos. Pior em linguagem (77%), quase tudo faixa de caractere e teto de tamanho | `python scripts/mutacao.py --amostra 100000` |
 | Método contra oráculos | Ver abaixo | `python -m harness.metodo --semente 2026 --n 4000` |
@@ -20,6 +20,7 @@ Versão 1.0.0, em 24/12/2026. Linux, salvo onde a linha diz outra coisa. Para re
 | Benchmark V1, 120 casos, por auditoria externa | 118 acertos sem o plugin, 120 com ele; p = 0,50. **Meta não atingida** | [protocolo](../specs/BENCHMARK.md) |
 | Benchmark V2, piloto por auditoria externa | A IA sozinha acertou 180 de 180. Fácil demais: **parou no piloto, como registrado antes** | [protocolo](../specs/BENCHMARK_V2.md) |
 | Benchmark V3, 168 tarefas, sete famílias | **Arquivada, sem execução**, por decisão do titular. O projeto não afirma que o plugin melhora a resposta da IA | [protocolo](../specs/BENCHMARK_V3.md) |
+| A mesma medida **sem** as respostas guardadas, na 1.0.0 | Mais dura, porque resposta guardada acusa mudança, não erro. Inferência: 217 de 235 (92%; eram 59% antes da bateria direta). Laboratório: 243 de 299 (81%; eram 51%). Oito módulos anteriores, amostra: 920 de 1.200 (77%), do melhor em ofertas (92%) ao pior em linguagem (69%). Quest: 90 de 99. Padrões de tela: 48 de 94 (51%) | `python scripts/mutacao.py --sem-guardados --modulos ...` |
 | Resultados de fronteira guardados | 662 entradas, iguais em cinco versões do Python. Avisa que a conta mudou; não prova que estava certa | `tests/test_congelado.py` |
 | Emissão da Loteria Federal | Conferida bilhete a bilhete em 440 regras sorteadas | `tests/test_rc5_motor.py` |
 | Laboratório estatístico | Diferença de até 2,5e-13 para o SciPy | `tests/test_rc5_motor.py` |
