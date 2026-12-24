@@ -115,6 +115,52 @@ class Percurso(ComPasta):
             with self.assertRaises(J.ErroJogo):
                 f()
 
+    def test_dicas_e_entradas(self):
+        for o in J.dados()["ovos"]:
+            self.assertEqual([J.dica(o["id"].lower(), n)["dica"] for n in (1, "2", 3)], o["dicas"])
+            self.assertEqual(J.dica(o["id"])["dica"], o["dicas"][0])
+        for i, n in (("OVO-01", 0), ("OVO-01", 4), ("OVO-13", 1)):
+            with self.assertRaises(J.ErroJogo):
+                J.dica(i, n)
+        with self.assertRaisesRegex(J.ErroJogo, "OVO-12"):
+            J.ovo(self.d, "OVO-99", "x")
+
+    def test_um_evento_de_cada_vez(self):
+        for i in ("a", "b", "a"):
+            J.errou(self.d, i)
+        self.assertEqual(J.carregar(self.d)[0], [{"tipo": "erro", "id": "a"}, {"tipo": "erro", "id": "b"}])
+        r = J.marcar(self.d, "descoberta", "a")  # mesmo nome, outro tipo: é outro evento
+        self.assertEqual((r["novo"], r["pontos"]), (True, 0))
+        self.assertNotIn("nivel", [g["tipo"] for g in r["ganhou"]])
+        self.assertEqual(J.marcar(self.d, "inventado", "a")["pontos"], 0)
+        self.assertEqual(json.loads((self.d / "quest.json").read_text(encoding="utf-8"))["versao"], 1)
+
+    def test_selo_nao_depende_da_ordem_dos_campos(self):
+        self.assertEqual(J._selo(b"k", [{"a": 1, "b": "é"}]), J._selo(b"k", [{"b": "é", "a": 1}]))
+        import hashlib
+        import hmac
+        self.assertEqual(J._selo(b"k", [{"b": "é"}]), hmac.new(b"k", '[{"b": "é"}]'.encode(), hashlib.sha256).hexdigest())
+
+    def test_importar_nas_bordas(self):
+        k = C.chave(self.d)
+
+        def copia(ev):
+            d = {"formato": "promoaudit-quest-1", "eventos": ev, "chave": C._did(C.publica(k))}
+            return {**d, "assinatura": C._b58(C.assinar(k, C.jcs(d).encode()))}
+        ev = [{"tipo": "descoberta", "id": "x" * 1000, "em": "2" * 150, "conclusao": "c" * 150, "outro": "z"}, {"tipo": "descoberta", "id": "x" * 1001}, {"tipo": "descoberta", "id": "x" * 1000}, "lixo", None, {"tipo": "ovo", "id": "OVO-13"}, {"tipo": "erro", "id": "não existe"}]
+        self.assertEqual(J.importar(self.d, copia(ev)), {"importados": 1, "total": 1})
+        self.assertEqual(J.carregar(self.d)[0], [{"em": "2" * 100, "conclusao": "c" * 100, "tipo": "descoberta", "id": "x" * 1000}])
+        self.assertEqual(J.importar(self.d, copia("texto")), {"importados": 0, "total": 1})
+        for ruim in ({}, {**copia([]), "formato": "x"}, {**copia([]), "chave": "z"}, None):
+            with self.assertRaises(J.ErroJogo):
+                J.importar(self.d, ruim)
+
+    def test_mural_corta_e_exige_apelido(self):
+        h = J.hall(self.d, " " + "ab " * 20, "@" + "c" * 60)["conteudo"]
+        self.assertEqual((h["apelido"], h["github"]), (("ab " * 20)[:40], "c" * 39))
+        with self.assertRaisesRegex(J.ErroJogo, "apelido"):
+            J.hall(self.d, "  ")
+
     def test_copia_assinada(self):
         J.marcar(self.d, "ovo", "OVO-01")
         J.marcar(self.d, "desafio", "01", conclusao="regular")
