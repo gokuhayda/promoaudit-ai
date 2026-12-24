@@ -231,6 +231,22 @@ class Certificado(ComPasta):
             n += 1
         self.assertGreater(n, 20)
 
+    def test_assinatura_valida_com_forma_errada_nao_passa(self):
+        """Quem tem a chave assina o que quiser, mas a credencial só vale se disser quem assinou, com que método e para quê."""
+        k = C.chave(self.d)
+
+        def refeita(**muda):
+            d = C.emitir(k, "Ana", self.P, "2030-01-02")
+            p = {x: v for x, v in {**d["proof"], **muda}.items() if x != "proofValue"}
+            return {**d, "proof": {**p, "proofValue": "z" + C._b58(C.assinar(k, C._resumo({x: v for x, v in d.items() if x != "proof"}, p)))}}
+        outra = C._did(C.publica(b"9" * 32))
+        self.assertTrue(C.conferir(json.dumps(refeita()))["integro"])
+        for m in ({"cryptosuite": "eddsa-rdfc-2022"}, {"proofPurpose": "authentication"}, {"verificationMethod": outra + "#x"}):
+            self.assertFalse(C.conferir(json.dumps(refeita(**m)))["integro"], m)
+        r = refeita()
+        r["proof"]["proofValue"] = "u" + r["proof"]["proofValue"][1:]
+        self.assertFalse(C.conferir(json.dumps(r))["integro"])
+
     def test_recusas(self):
         for t in ("x", "[]", "{}", "<svg></svg>"):
             with self.assertRaises(C.ErroCertificado):

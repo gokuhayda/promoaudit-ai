@@ -258,6 +258,12 @@ class Comercio(unittest.TestCase):
 
 
 class Linguagem(unittest.TestCase):
+    def test_atribuicao_pela_chave_ou_so_pelos_valores(self):
+        """Um dos dois caminhos basta: o texto com as chaves, ou só os valores em sequência."""
+        for o, prosa, vals in (({"PromoAudit": "comprovou o erro no sorteio"}, True, False), ({"a": "O PromoAudit", "Nota da loja. Fim. Nada mais.": "comprovou o erro no sorteio"}, False, True)):
+            self.assertEqual((bool(G.institucional("\n".join(G.textos(o)))), bool(G.institucional(" ".join(G._valores(o))))), (prosa, vals))
+            self.assertEqual(G.bloqueios(o), ["a conclusão é sua: não a atribua ao PromoAudit"])
+
     def test_palavra_apontada(self):
         """Quem escreve precisa saber qual palavra tirar."""
         for t, p in (("A loja praticou fraude.", "fraude"), ("Leia oãçuarf ou eduarf", "fraude"), ("f r a u d e aqui", "fraude"), ("Veja http://golpe.gov.br/x", "golpe.gov.br"), ("fra ude", "fraude"), ("veja https://x.com/lojafraudou", "fraudou")):
