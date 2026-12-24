@@ -7,6 +7,7 @@
 - Políticas, resumo dos testes e lista de comandos em inglês.
 - O pacote do ChatGPT declara o ícone, exigido pelo portal, e ganhou o passo a passo para testar no aplicativo antes de publicar.
 - Windows: arquivos saem do Git byte a byte iguais, e a mensagem de PDF com páginas demais aparece com o acento certo.
+- Achados ao rodar em Windows e macOS: a chance de ninguém ter número numa faixa variava na nona casa entre sistemas e agora é igual à fração exata; o programa de reprodução do dossiê saía com acento trocado no Windows; foto, PDF ou áudio estragado dava falha interna em vez de aviso.
 - LinkedIn do mantenedor no README e no site, como link simples, sem rastreamento.
 - A Benchmark V3 foi arquivada sem execução. Provar ganho para a IA deixou de ser condição para publicar, e nada aqui afirma esse ganho.
 

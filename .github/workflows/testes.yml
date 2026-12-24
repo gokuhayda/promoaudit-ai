@@ -63,4 +63,5 @@ jobs:
           python -m venv limpo
           limpo/bin/pip install ".[tudo]"
           pip install pip-audit
-          pip-audit --path limpo/lib/python3.13/site-packages
+          # CVE-2026-137940: falha no ImageMath do Pillow, que o projeto não usa. Correção (13.1.0) ainda fora do PyPI em 24/12/2026; tirar a exceção quando sair.
+          pip-audit --path limpo/lib/python3.13/site-packages --ignore-vuln CVE-2026-137940

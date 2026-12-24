@@ -2,7 +2,7 @@
 import random
 from math import comb, erf, exp, lgamma, log, sqrt
 
-from .busca import conferir
+from .busca import conferir, nenhum_na_faixa
 
 AVISO = ("Resultado condicionado às hipóteses informadas. Distância ou probabilidade baixa não demonstra "
          "irregularidade: pode indicar que a hipótese usada está errada.")
@@ -36,7 +36,7 @@ def espacamento(universo, distribuidos, distancia):
         raise ValueError("parâmetros fora do universo")
     if distancia + distribuidos > universo:
         return 0.0
-    return min(1.0, exp(_lncomb(universo - distancia, distribuidos) - _lncomb(universo, distribuidos)))
+    return nenhum_na_faixa(universo, distancia, distribuidos)
 
 
 def sensibilidade_quantidade(universo, distancia, limiar=0.05):

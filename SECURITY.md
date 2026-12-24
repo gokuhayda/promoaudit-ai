@@ -12,3 +12,7 @@ O que o programa faz para se proteger está em "Ameaças tratadas", no [SPEC.md]
 - **Cofre pessoal.** Só o seu usuário lê o arquivo, mas ele não é cifrado.
 - **Fotos, áudio e vídeo** são lidos por programas do seu computador. Um arquivo malicioso pode explorar falha desses programas; mantenha-os atualizados.
 - O servidor MCP lê e grava na pasta de trabalho. Aponte `PROMOAUDIT_PASTA` para uma pasta própria.
+
+## Dependência com falha conhecida
+
+O extra `midia`, opcional, instala o Pillow. A versão 13.0.0 tem a [CVE-2026-137940](https://www.cve.org/CVERecord?id=CVE-2026-137940), que pode derrubar o programa em uma função (`ImageMath`) que o PromoAudit não chama. A correção é a 13.1.0; em 24/12/2026 ela ainda não estava no PyPI. O plugin, sem extras, não usa o Pillow.

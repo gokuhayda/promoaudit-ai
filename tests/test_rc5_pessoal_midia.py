@@ -260,6 +260,27 @@ class MidiaFina(ComPasta):
                 r = MI.ocr(self._arquivo("a.png"))
                 self.assertEqual(([(x["texto"], x["confianca"]) for x in r["linhas"]], r["leitor"]), (sai, "rapidocr"))
 
+    def test_arquivo_estragado_tem_um_erro_so(self):
+        """Achado no GitHub Actions: o RapidOCR e o Pillow levantavam erros próprios, e quem anexava a foto via uma falha interna."""
+        class Estranho(Exception):
+            pass
+        a = self._arquivo("a.png")
+        self._so(modulos=("rapidocr",))
+        falso = mock.MagicMock()
+        falso.RapidOCR.return_value.side_effect = Estranho("x")
+        with mock.patch.dict("sys.modules", {"rapidocr": falso}), self.assertRaisesRegex(MI.ErroMidia, "Estranho.*abre"):
+            MI.ocr(a)
+        self._so(modulos=("pypdfium2",))
+        falso = mock.MagicMock()
+        falso.PdfDocument.side_effect = Estranho("x")
+        with mock.patch.dict("sys.modules", {"pypdfium2": falso}), self.assertRaisesRegex(MI.ErroMidia, "o PDF"):
+            MI.ocr_pdf(self._arquivo("a.pdf"))
+        self._so(modulos=("faster_whisper",))
+        falso = mock.MagicMock()
+        falso.WhisperModel.side_effect = Estranho("x")
+        with mock.patch.dict("sys.modules", {"faster_whisper": falso}), self.assertRaisesRegex(MI.ErroMidia, "modelo"):
+            MI.transcrever(self._arquivo("a.mp3"))
+
     def test_ocultar(self):
         ls = lambda: [{"texto": f"CPF {CPF} do titular", "confianca": 99}, {"texto": "regra 5", "confianca": 99}]
         r = MI._resultado(ls(), True)

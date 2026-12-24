@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import quote
 
@@ -72,13 +73,25 @@ def _ocr_rapid(p):
     return [{"texto": t, "confianca": round(100 * float(s))} for t, s in zip(r.txts or (), r.scores or ())], "rapidocr"
 
 
+@contextmanager
+def _legivel(o_que):
+    """Cada biblioteca tem os seus erros para arquivo estragado; quem chama recebe um só."""
+    try:
+        yield
+    except (ErroMidia, KeyboardInterrupt):
+        raise
+    except Exception as e:
+        raise ErroMidia(f"não consegui ler {o_que} ({type(e).__name__}); confira se o arquivo abre") from e
+
+
 def ocr(caminho, mascarar=True):
     """Texto de uma foto ou captura, linha a linha, com a confiança da pior palavra."""
     p = _arq(caminho, IMAGENS, 40)
     q = recursos()["texto_em_foto"]
     if not q:
         raise ErroMidia("nenhum leitor de texto em foto instalado: " + recursos()["como_instalar"]["texto_em_foto"] + ". Ou digite o que está na foto e marque com ? o que não dá para ler")
-    ls, com = (_ocr_tesseract if q == "tesseract" else _ocr_rapid)(p)
+    with _legivel("a imagem"):
+        ls, com = (_ocr_tesseract if q == "tesseract" else _ocr_rapid)(p)
     return {**_resultado(ls, mascarar), "leitor": com, "arquivo": p.name}
 
 
@@ -106,9 +119,11 @@ def ocr_pdf(caminho, paginas=10, mascarar=True):
             _rodar(["pdftoppm", "-r", "200", "-l", int(paginas), "-png", p, Path(t) / "p"])
         else:
             import pypdfium2
-            d = pypdfium2.PdfDocument(str(p))
-            for i in range(min(len(d), int(paginas))):
-                d[i].render(scale=200 / 72).to_pil().save(Path(t) / f"p-{i:03d}.png")
+            with _legivel("o PDF"):
+                d = pypdfium2.PdfDocument(str(p))
+                for i in range(min(len(d), int(paginas))):
+                    d[i].render(scale=200 / 72).to_pil().save(Path(t) / f"p-{i:03d}.png")
+                d.close()  # no Windows, arquivo aberto não pode ser apagado
         for i, f in enumerate(sorted(Path(t).glob("*.png")), 1):
             r.append({"pagina": i, **{k: v for k, v in ocr(f, mascarar).items() if k in ("texto", "numeros_a_conferir", "leitor", "dados_pessoais_ocultados")}})
     return {"arquivo": p.name, "paginas": r, "aviso": "Rascunho feito por máquina. Datas, valores e algarismos precisam ser vistos na página original antes de citar."}
@@ -124,8 +139,9 @@ def transcrever(caminho, modelo="small", idioma="pt"):
         raise ErroMidia("modelo ou idioma inválido")
     if q == "faster-whisper":
         from faster_whisper import WhisperModel
-        segs, _ = WhisperModel(modelo, device="cpu", compute_type="int8").transcribe(str(p), language=idioma, vad_filter=True)
-        fs = [(s.start, s.end, s.text.strip()) for s in segs]
+        with _legivel("o áudio, ou baixar o modelo"):
+            segs, _ = WhisperModel(modelo, device="cpu", compute_type="int8").transcribe(str(p), language=idioma, vad_filter=True)
+            fs = [(s.start, s.end, s.text.strip()) for s in segs]
     else:
         with tempfile.TemporaryDirectory() as t:
             w = Path(t) / "a.wav"
@@ -163,7 +179,7 @@ def quadros(caminho, destino, cada=5, maximo=60):
 def _cinza(p, l=9, a=8):
     if _tem("PIL"):
         from PIL import Image
-        with Image.open(p) as i:
+        with _legivel("a imagem"), Image.open(p) as i:
             i.draft("L", (l * 8, a * 8))
             return i.convert("L").resize((l, a), Image.LANCZOS).tobytes()
     return _rodar(["ffmpeg", "-v", "error", "-nostdin", "-i", p, "-frames:v", "1", "-vf", f"scale={l}:{a}:flags=area,format=gray", "-f", "rawvideo", "-"])

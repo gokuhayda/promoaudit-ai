@@ -1,5 +1,5 @@
 """Busca por aproximação: quantas posições são examinadas antes de um alvo e com que probabilidade se chega a ele."""
-from math import exp, lgamma
+from math import exp, log1p
 
 from .regras import SENTIDOS, indice, tamanho_universo
 
@@ -105,6 +105,21 @@ def contemplado(regra, base, distribuidos):
     return melhor[1] if melhor else None
 
 
+def nenhum_na_faixa(total, faixa, sorteados):
+    """C(total - faixa, sorteados) / C(total, sorteados), fator a fator.
+
+    A conta com lgamma subtrai números enormes: errava na nona casa e dava outro algarismo em outro sistema.
+    """
+    a, b, ln, resto = min(faixa, sorteados), max(faixa, sorteados), 0.0, 0.0
+    for i in range(a):
+        x = log1p(-b / (total - i)) - resto  # soma compensada: igual em toda versão do Python
+        s = ln + x
+        ln, resto = s, (s - ln) - x
+        if ln < -746:
+            return 0.0
+    return exp(ln)
+
+
 def prob_nenhum_antes(universo, antes_do_alvo, n):
     """P(nenhuma das posições anteriores foi distribuída | alvo distribuído), com n números distintos e uniformes."""
     outros, livres = universo - 1, universo - 1 - antes_do_alvo
@@ -115,5 +130,4 @@ def prob_nenhum_antes(universo, antes_do_alvo, n):
         return 1.0
     if k > livres:
         return 0.0
-    ln = lgamma(livres + 1) - lgamma(livres - k + 1) - lgamma(outros + 1) + lgamma(outros - k + 1)
-    return min(1.0, exp(ln))
+    return nenhum_na_faixa(outros, antes_do_alvo, k)

@@ -206,6 +206,19 @@ class Inferencia(unittest.TestCase):
                     c = {"faixa": [lo, hi], "ajuste": aj, "digitos": D((1, 2), (1, 1))}
                     self.assertEqual(I._valor(c, [f"0000{v:02d}"]), x if lo <= x <= hi else None, (lo, hi, v, aj))
 
+    def test_chance_de_ninguem_na_faixa_igual_a_fracao_exata(self):
+        """Achado no macOS: a conta antiga diferia na nona casa de um sistema para outro."""
+        from promoaudit import busca, estatistica
+        g = random.Random(12)
+        for u, q, n in [(g.randint(3, 60), g.randint(0, 30), g.randint(1, 30)) for _ in range(300)] + [(100000, 70, 5000), (7_000_000, 300, 40_000), (7_000_000, 1, 6_999_999), (10 ** 8, 3000, 3000)]:
+            if n <= u - 1 and q <= u - 1:
+                certo = float(Fraction(comb(u - 1 - q, n - 1), comb(u - 1, n - 1))) if n < 50_000 else 0.0 if n - 1 > u - 1 - q else None
+                if certo is not None:
+                    self.assertAlmostEqual(busca.prob_nenhum_antes(u, q, n), certo, delta=1e-13, msg=(u, q, n))
+                if n < 50_000 and q + n <= u:
+                    self.assertAlmostEqual(estatistica.espacamento(u, n, q), float(Fraction(comb(u - q, n), comb(u, n))), delta=1e-13)
+        self.assertEqual(busca.nenhum_na_faixa(10 ** 7, 10 ** 6, 10 ** 6), 0.0)
+
     def test_chance_de_cada_um_contada_passo_a_passo(self):
         from promoaudit import estatistica
         g = random.Random(8)
