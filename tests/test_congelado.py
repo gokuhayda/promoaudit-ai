@@ -113,3 +113,28 @@ class FaixaQueNaoComecaEmZero(unittest.TestCase):
                 if d and alvo in cam and base != alvo and d["estado"] != "em aberto":
                     vale = not set(cam[:cam.index(alvo)]) & (set(dist) | {alvo})
                     self.assertEqual(d["estado"] == "condição satisfeita", vale) if d["estado"] == "condição satisfeita" else self.assertFalse(vale)
+
+    def test_contemplado_e_posicoes(self):
+        from promoaudit import busca
+        g = random.Random(5)
+        for _ in range(200):
+            b = {"unidade": g.choice(("numero", "cupom")), "sentido": g.choice(("superior", "inferior")), "circular": g.random() < .5}
+            r, todos = self.regra(g, b)
+            passo, base = 1 if b["sentido"] == "superior" else -1, g.choice(todos)
+            anel = todos if b["unidade"] == "numero" else [y for y in todos if y[0] == base[0]]
+            i = anel.index(base)
+            cam = [anel[(i + passo * j) % len(anel)] for j in range(len(anel)) if b["circular"] or 0 <= i + passo * j < len(anel)]
+            v = lambda x: {"serie": x[0], "cupom": x[1]}
+            for x in todos:
+                self.assertEqual(busca.posicoes_antes(r, v(base), v(x)), cam.index(x) if x in cam else None)
+            dist = g.sample(todos, g.randint(1, min(6, len(todos))))
+            quer = next((x for x in cam if x in dist), None)
+            self.assertEqual(busca.contemplado(r, v(base), [v(x) for x in dist]), quer and v(quer))
+        for u in range(1, 9):
+            for q in range(u + 1):
+                for n in range(1, u + 1):
+                    # o alvo existe; os outros n-1 caem ao acaso nas u-1 posições restantes, e nenhum antes dele
+                    from math import comb
+                    certo = comb(u - 1 - q, n - 1) / comb(u - 1, n - 1) if q <= u - 1 and n - 1 <= u - 1 - q else 0
+                    if q < u:
+                        self.assertAlmostEqual(busca.prob_nenhum_antes(u, q, n), certo, msg=(u, q, n))
