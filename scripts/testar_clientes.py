@@ -29,7 +29,7 @@ def rodar(cmd, env, cwd, prazo=120, entrada=None):
 def claude(p, env, t):
     rodar(["claude", "plugin", "marketplace", "add", str(p)], env, t)
     a = rodar(["claude", "plugin", "install", "promoaudit@promoaudit-ai"], env, t)
-    s = rodar(["claude", "-p", "oi", "--output-format", "stream-json", "--verbose"], env, t)
+    s = rodar(["claude", "-p", "oi", "--output-format", "stream-json", "--verbose"], {**env, "MCP_CONNECTION_NONBLOCKING": "false"}, t)  # o cliente não espera o servidor por padrão; aqui se quer o estado final
     ini = next((json.loads(l) for l in s.splitlines() if l.startswith("{") and '"init"' in l), {})
     srv = [x for x in ini.get("mcp_servers", []) if "promoaudit" in x["name"]]
     d = rodar(["claude", "plugin", "uninstall", "promoaudit@promoaudit-ai"], env, t)
