@@ -9,6 +9,7 @@ description: "Levanta promoções autorizadas no Brasil por período, empresa, e
 2. Rode `discover_promotions` com `promotora`, `cnpj` ou `certificado` e o período (`ultimos: "5a"`). Veja `completo`: se for falso, diga o que faltou.
 3. Para histórico, use `query_history` (`historico`, `comparar`, `aditamentos`, `tendencias`, `anomalias`).
 4. Se a fonte oficial não responder, peça à pessoa o arquivo exportado do SCPC, ou abra a consulta pública com o seu navegador. Diga a data da consulta.
+5. Portaria, multa e norma saem no Diário Oficial da União: pesquise nome, CNPJ ou número em `https://www.in.gov.br/consulta` com o seu navegador e guarde a página. O programa não consulta esse site.
 
 Não achar não prova que falta autorização. O cadastro federal não cobre tudo: loterias estaduais seguem outro caminho, e sorteio de seguro ou de título de capitalização é com a SUSEP. A situação "não homologada" também não é, sozinha, irregularidade.
 

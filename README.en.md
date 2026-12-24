@@ -11,7 +11,7 @@
 
 The AI you already use does the searching, reading and talking. PromoAudit adds investigation playbooks, exact arithmetic, evidence control and the official complaint channels. There is no server, account or tracking.
 
-[Português](README.md) · [Install guide](docs/INSTALAR.md) · [Tutorial](docs/TUTORIAL.md) · [What was tested](docs/TESTES.md) (in Portuguese) · [Illustrated guides](docs/guias/README.en.md) · [Academy](docs/academia/README.en.md) · [Quest](quest/README.en.md)
+[Português](README.md) · [Install guide](docs/INSTALL.en.md) · [Tutorial](docs/TUTORIAL.md) · [What was tested](docs/TESTES.md) (in Portuguese) · [Illustrated guides](docs/guias/README.en.md) · [Academy](docs/academia/README.en.md) · [Quest](quest/README.en.md)
 
 <details open>
 <summary>See it run in 33 seconds (collapse to stop the animation)</summary>
@@ -59,7 +59,7 @@ codex plugin marketplace add gokuhayda/promoaudit-ai
 codex plugin add promoaudit@promoaudit-ai
 ```
 
-All three use [uv](https://docs.astral.sh/uv/) to start the local server with pinned dependencies; it fetches Python 3.11 if needed. Without uv, or in Claude on the web and on mobile, the skill runs the same engine with plain Python. For other apps, see the [install guide](docs/INSTALAR.md), which says what was tested in each.
+All three use [uv](https://docs.astral.sh/uv/) to start the local server with pinned dependencies; it fetches Python 3.11 if needed. Without uv, or in Claude on the web and on mobile, the skill runs the same engine with plain Python. For other apps, see the [install guide](docs/INSTALL.en.md), which says what was tested in each.
 
 **Terminal only**, with Python 3.10 or newer and no dependencies:
 

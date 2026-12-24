@@ -1,5 +1,7 @@
 # Instalar em cada IA
 
+[English](INSTALL.en.md) · [Guias com imagens](guias/LEIA.md)
+
 O plugin fica na pasta `plugin/`. O resto do repositório (testes, site, laboratório) não é instalado. Baixe os arquivos prontos na página de versões e confira o hash em `SHA256SUMS`.
 
 | Agente | O que instala | Situação do teste |
@@ -97,6 +99,8 @@ pip install git+https://github.com/gokuhayda/promoaudit-ai
 promoaudit ajuda
 ```
 
+Extras, no Python 3.11 ou mais novo: `[midia]` lê texto em foto e PDF escaneado; `[fala]` transcreve áudio e baixa um modelo na primeira vez. `pip install "promoaudit-ai[midia] @ git+https://github.com/gokuhayda/promoaudit-ai"`.
+
 ## Ajustes
 
 | Variável | Para quê |
@@ -104,3 +108,4 @@ promoaudit ajuda
 | `PROMOAUDIT_PASTA` | Pasta de trabalho. Padrão: `~/.promoaudit` |
 | `PROMOAUDIT_DOMINIOS` | Domínios a mais que o leitor de regulamentos pode abrir, separados por vírgula |
 | `PROMOAUDIT_EMBARGO` | Lista de termos que não podem sair em rascunho de divulgação |
+| `PROMOAUDIT_CHAVE` | Outro lugar para a chave que sela as aprovações |
