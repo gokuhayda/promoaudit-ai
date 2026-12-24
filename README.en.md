@@ -105,7 +105,7 @@ You don't need a fork to use it. To contribute, fork it, try an idea in [`lab/`]
 
 Everything needed to use it is in English. Internal specifications and the program's own messages are in Portuguese, like the source documents. The website works in both languages.
 
-Created and maintained by Éric G. R. Sena ([GitHub](https://github.com/gokuhayda) · [LinkedIn](https://www.linkedin.com/in/eric-araya)). MIT licence for code and original text.
+Created and maintained by Éric G. R. Sena ([GitHub](https://github.com/gokuhayda) · [LinkedIn](https://www.linkedin.com/in/eric-arayai)). MIT licence for code and original text.
 
 PromoAudit AI can make mistakes. Check the results against official sources.
 
