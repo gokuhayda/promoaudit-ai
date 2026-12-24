@@ -2,13 +2,13 @@
 
 [Summary in English](TESTS.en.md)
 
-Versão 1.0.0-rc.5, em 24/12/2026, Linux. Para refazer, use os comandos de cada linha.
+Versão 1.0.0, em 24/12/2026. Linux, salvo onde a linha diz outra coisa. Para refazer, use os comandos de cada linha.
 
 | O quê | Resultado | Como refazer |
 |---|---|---|
-| Testes automáticos | 692 passam no Python 3.13 com os extras; no 3.10, 3.11, 3.12, 3.13 e 3.14, sem os extras, rodam 683: 665 passam e 18 são puladas por falta de biblioteca opcional | `python -m unittest discover -s tests -t .` |
+| Testes automáticos | 695 passam no Python 3.13 com os extras, no Linux. Sem os extras, rodam 686 e nenhuma falha; umas 19 são puladas por falta de biblioteca opcional. **Windows, macOS e Linux passam no GitHub Actions**, com e sem extras | `python -m unittest discover -s tests -t .` |
 | Contas contra outra implementação | 893.750 comparações, cinco sementes, nenhuma divergência | `python scripts/validar_matematica.py --n 25000 --semente 11` |
-| Defeitos plantados (mutação) | 3.275 de 3.663 percebidos (89%) nos módulos que já existiam na rc.4, onde eram 78%; dossiê, 97%; 1.301 de 1.435 (91%) nos módulos novos. Pior em linguagem (77%), quase tudo faixa de caractere e teto de tamanho | `python scripts/mutacao.py --amostra 100000` |
+| Defeitos plantados (mutação), medida na rc.5 | 3.275 de 3.663 percebidos (89%) nos módulos que já existiam na rc.4, onde eram 78%; dossiê, 97%; 1.301 de 1.435 (91%) nos módulos novos. Pior em linguagem (77%), quase tudo faixa de caractere e teto de tamanho | `python scripts/mutacao.py --amostra 100000` |
 | Método contra oráculos | Ver abaixo | `python -m harness.metodo --semente 2026 --n 4000` |
 | Site contra o Python | 7.300 contas iguais; mesma lista de linguagem, com divergência conhecida em entidades HTML raras | `tests/test_portal.py` |
 | Controles inventados | 500 corretos sem alarme; 500 com erro, todos apontados; 450 sem lista, todos sem conclusão | `python -m harness.controles` |
@@ -73,7 +73,7 @@ Foram 22 achados na primeira rodada, 3 críticos e 6 altos. A segunda rodada con
 
 Na rc.3, outro agente separado atacou a primeira versão da barreira de linguagem e do motor novo: 5 altos e 7 médios, corrigidos e postos em teste. A rc.3 final foi reauditada no Antigravity: 18 achados, 2 críticos e 8 altos, todos reproduzidos e tratados na rc.4. Uma sonda própria, feita depois, achou mais dez textos que passavam. 
 
-A rc.4 foi reauditada no Antigravity: 15 achados, 9 altos, entre eles acusação partida em linhas, aprovação forjada no arquivo e instalação que falhava. Os que dependiam de código foram corrigidos na rc.5 e viraram teste. A revisão própria achou mais 11. **A rc.5 ainda não foi vista por auditor de fora.**
+A rc.4 foi reauditada no Antigravity: 15 achados, 9 altos, entre eles acusação partida em linhas, aprovação forjada no arquivo e instalação que falhava. Os que dependiam de código foram corrigidos na rc.5 e viraram teste. A revisão própria achou mais 11. A primeira rodada em Windows e macOS, feita antes da 1.0.0, achou quatro defeitos que o Linux escondia; estão no `CHANGELOG.md`. **A 1.0.0 ainda não foi vista por auditor de fora.**
 
 Os filtros de linguagem continuam sendo listas de padrões. Uma acusação escrita de um jeito novo pode passar, e é por isso que o texto final exige a leitura da prévia.
 
@@ -84,14 +84,13 @@ Quem auditou é do mesmo fornecedor de modelo que ajudou a escrever o código. N
 | Item | Por quê |
 |---|---|
 | Serviço de resultados da CAIXA | Recusou o acesso do ambiente de teste |
-| Consulta ao SCPC pelo programa, na rc.5 | A auditoria externa consultou ao vivo com a rc.4; falta repetir com a rc.5 |
+| Consulta ao SCPC pelo programa, na 1.0.0 | A auditoria externa consultou ao vivo com a rc.4; falta repetir |
 | Quantidade de bilhetes por extração | Lida em três portais que coincidem, não na CAIXA |
 | Transcrição de fala | O modelo de voz não pôde ser baixado aqui; só testada com um leitor simulado |
 | Certificado num validador público de Open Badges | Não feito |
 | Claude no navegador, no computador e no celular | A skill calcula sozinha numa pasta isolada; ninguém a abriu no aplicativo |
 | Carimbo de tempo na rede pública | Rede bloqueada; o ciclo foi testado com calendário local |
 | Escolha da skill por um modelo dentro de cada aplicativo | Exige conta em cada serviço |
-| Windows e macOS | A integração contínua está configurada, mas só roda quando o repositório existir |
 | Internet Archive | Respondeu à auditoria externa; aqui a leitura foi testada com resposta de exemplo |
 | Envio por Gmail, Outlook ou outro serviço | Exige autorização do dono da conta |
 | Antigravity | O comando `agy` não está disponível; os arquivos seguem a documentação |

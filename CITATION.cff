@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Sena
     given-names: Éric G. R.
-version: 1.0.0-rc.5
+version: 1.0.0
 license: MIT
 repository-code: https://github.com/gokuhayda/promoaudit-ai
 keywords: [promoções, sorteios, auditoria, loteria federal, defesa do consumidor]

@@ -1,6 +1,6 @@
 # Matriz de aceitação
 
-Requisito, onde está, como se confere e o resultado na versão 1.0.0-rc.5. Os testes ficam em `tests/`. PARCIAL e PENDENTE dizem o que falta.
+Requisito, onde está, como se confere e o resultado na versão 1.0.0. Os testes ficam em `tests/`. PARCIAL e PENDENTE dizem o que falta.
 
 | ID | Requisito | Onde | Como se confere | Resultado |
 |---|---|---|---|---|
@@ -23,8 +23,8 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0-rc.5. Os t
 | A17 | Contribuição não muda o critério que a avalia | `GOVERNANCE.md`, `.github/CODEOWNERS`, `lab/` | inspeção | PARCIAL: a trava depende de ativar a proteção no GitHub |
 | A18 | Rascunho de denúncia sem envio | `juridico.py`, `dados/minutas/` | `test_divulgacao` | PASSA |
 | A19 | Identidade e README nos dois idiomas | `marca/`, `README.md`, `README.en.md` | `test_plugin` | PASSA; endereços valem depois da publicação |
-| A20 | Auditoria separada e autorização humana | `docs/TESTES.md` | auditoria por agente independente | PARCIAL: rc.2, rc.3 e rc.4 auditadas no Antigravity e corrigidas; a rc.5 ainda não foi vista por auditor de fora. Falta a autorização do mantenedor |
-| A21 | Divulgação responsável (bloqueia o lançamento) | `linguagem.py`, `divulgacao.py`, `comandos.py`, `docs/politicas/` | `test_linguagem`, `test_divulgacao`, `test_correspondencia`, `test_rc5_seguranca` | PENDENTE: os contornos achados na rc.4 estão fechados e em teste; falta a reauditoria externa da rc.5 |
+| A20 | Auditoria separada e autorização humana | `docs/TESTES.md` | auditoria por agente independente | PARCIAL: rc.2, rc.3 e rc.4 auditadas no Antigravity e corrigidas; a 1.0.0 ainda não foi vista por auditor de fora. Falta a autorização do mantenedor |
+| A21 | Divulgação responsável (bloqueia o lançamento) | `linguagem.py`, `divulgacao.py`, `comandos.py`, `docs/politicas/` | `test_linguagem`, `test_divulgacao`, `test_correspondencia`, `test_rc5_seguranca` | PENDENTE: os contornos achados na rc.4 estão fechados e em teste; falta a reauditoria externa da 1.0.0 |
 | C1 | Cupons e ofertas | `ofertas.py` | `test_ofertas` | PASSA |
 | C2 | Lógica de descontos | `logica_comercial.py` | `test_logica_comercial` | PASSA |
 | C3 | Preços e falsa Black Friday | `precos.py` | `test_precos`, `test_portal` | PASSA |
