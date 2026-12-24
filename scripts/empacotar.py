@@ -25,7 +25,7 @@ EXTRAS = ["docs/politicas", "README.en.md", "SECURITY.md"]
 
 
 def arquivos(p):
-    return [p] if p.is_file() else sorted(x for x in p.rglob("*") if x.is_file() and not FORA & set(x.parts) and x.suffix != ".pyc")
+    return [p] if p.is_file() else sorted(x for x in p.rglob("*") if x.is_file() and not FORA & set(x.parts) and x.suffix != ".pyc" and not any(y.endswith(".egg-info") for y in x.parts))
 
 
 def zipar(destino, itens):

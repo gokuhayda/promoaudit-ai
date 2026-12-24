@@ -311,6 +311,20 @@ def _enderecos(v):
     return {x.lower() for t in (v if isinstance(v, list) else [v] if v else []) for x in re.findall(r"[^\s<>,;\"']+@[^\s<>,;\"']+", str(t))}
 
 
+def _mesmos_anexos(lidos, aprovados):
+    """Um a um: dois anexos podem ter o mesmo nome e conteúdos diferentes. O que não foi lido não desmente."""
+    casa = lambda y, x: str(y.get("arquivo")) == x["arquivo"] and y.get("sha256") in (None, "", x["sha256"]) and y.get("bytes") in (None, x["bytes"])
+    if len(lidos) != len(aprovados):
+        return False
+    resta = list(aprovados)
+    for y in sorted(lidos, key=lambda y: (not y.get("sha256"), y.get("bytes") is None)):  # primeiro os que dizem mais
+        x = next((x for x in resta if casa(y, x)), None)
+        if x is None:
+            return False
+        resta.remove(x)
+    return True
+
+
 def _comparar(m, lido):
     """(o que difere, o que não foi lido)."""
     if not isinstance(lido, dict) or not {"para", "assunto", "corpo"} <= set(lido):
@@ -328,7 +342,7 @@ def _comparar(m, lido):
         falta.append("anexos")
     else:
         vs = [x if isinstance(x, dict) else {"arquivo": x} for x in lido["anexos"] or []]
-        if sorted(str(x.get("arquivo")) for x in vs) != sorted(x["arquivo"] for x in m["anexos"]) or any(y.get("sha256") and y["sha256"] != x["sha256"] or y.get("bytes") is not None and y["bytes"] != x["bytes"] for y in vs for x in m["anexos"] if x["arquivo"] == y.get("arquivo")):
+        if not _mesmos_anexos(vs, m["anexos"]):
             dif.append("anexos")
         elif any(not y.get("sha256") for y in vs):
             falta.append("conteúdo dos anexos (sha256)")
@@ -353,6 +367,7 @@ def registrar_envio(pasta, id_, codigo, servico, id_mensagem, enviado_em, lido=N
     est = "diferente do aprovado" if dif else "informado" if lido is None else "conferido em parte" if falta else "conferido"
     m.update(estado="enviada", enviada_em=d, envio={"servico": str(servico or "não informado")[:40], "id_mensagem": str(id_mensagem or "")[:200] or None, "data": d, "estado": est, **({"difere_em": dif} if dif else {}), **({"nao_lido": falta} if falta else {}), **({"comprovante": {"arquivo": Path(comprovante).name, "sha256": sha256_arquivo(comprovante)}} if comprovante else {})})
     _selar(pasta, id_, m)
+    (Path(pasta) / ".selo").mkdir(parents=True, exist_ok=True, mode=0o700)  # com a chave em outro lugar (PROMOAUDIT_CHAVE), ninguém a criou ainda
     with open(Path(pasta) / ".selo" / "enviadas.txt", "a", encoding="ascii") as f:
         f.write(_digest(m) + "\n")
     c["eventos"].append({"tipo": "mensagem", "data": d, "n": len(c["eventos"]) + 1, "texto": f"{m['tipo']} para {m['para']}: {m['assunto']}", "comprovante": m["envio"].get("comprovante") or {"id_mensagem": m["envio"]["id_mensagem"], "servico": m["envio"]["servico"]}, **({"prazo_ate": (date.fromisoformat(d) + timedelta(days=m["prazo_dias"])).isoformat()} if m.get("prazo_dias") else {})})

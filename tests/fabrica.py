@@ -2,6 +2,13 @@
 import csv
 import io
 import json
+from pathlib import Path
+
+
+def documentos_md(raiz=Path(__file__).resolve().parent.parent):
+    """Os .md do projeto. Pasta oculta (como o .venv que o uv cria na raiz), menos .github, e saída de montagem são de terceiros."""
+    fora = {"dist", "build", "node_modules", "venv", "env"}
+    return [p for p in raiz.rglob("*.md") if not any(x in fora or x.startswith(".") and x not in (".github", ".claude", ".agents") for x in p.relative_to(raiz).parts)]
 
 
 def cnpj_ficticio(n):

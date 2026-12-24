@@ -4,9 +4,10 @@ import unittest
 from pathlib import Path
 
 from promoaudit.comandos import COMANDOS
+from tests.fabrica import documentos_md
 
 RAIZ = Path(__file__).resolve().parent.parent
-MDS = [p for p in RAIZ.rglob("*.md") if not {".git", "dist", "node_modules"} & set(p.relative_to(RAIZ).parts)]
+MDS = documentos_md()
 
 
 def ancora(t):

@@ -35,7 +35,7 @@ def jogar(trilha, fonte):
 
 def vazamentos(fonte):
     achados = []
-    textos = [p for p in RAIZ.rglob("*") if p.is_file() and ".git" not in p.relative_to(RAIZ).parts
+    textos = [p for p in RAIZ.rglob("*") if p.is_file() and not any(x in ("dist", "build", "node_modules", "venv") or x.startswith(".") and x != ".github" for x in p.relative_to(RAIZ).parts)
               and p.suffix in {".md", ".py", ".json", ".yml", ""}]
     for e in fonte["etapas"]:
         alvo = str(e["resposta"])

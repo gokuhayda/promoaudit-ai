@@ -180,6 +180,7 @@ def tamanho_pareado(p01, p10, alfa=.05, poder=.8, limite=5000):
 
 def calibracao(previsoes, faixas=10):
     """`previsoes`: [[chance dita, aconteceu 0/1], ...]. Brier e erro de calibração."""
+    faixas = _int(faixas, "faixas", 1, 100)
     vs = [(_prob(p, "previsão"), int(bool(y))) for p, y in previsoes]
     if len(vs) < 10:
         raise ErroLaboratorio("ao menos 10 previsões já resolvidas")

@@ -144,6 +144,8 @@ def _resumo(partes, u):
         pesos, tot, dentro = novo, tot * t, dentro * (t - fora)
     pesos = {k: v for k, v in pesos.items() if v}
     pos = [k for k in pesos if k]
+    if not pos:
+        raise ErroFederal("nenhum bilhete desta emissão dá número dentro da faixa: confira a faixa, as posições e o ajuste")
     mn, mx = min(pos), max(pos)
     g = gcd(mn, mx)
     tvd = sum(v * abs(k * u - dentro) for k, v in pesos.items()) / (2 * u * dentro)

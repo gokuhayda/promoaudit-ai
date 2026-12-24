@@ -28,7 +28,7 @@
   let D = null, R = null;
   function carregar(d) {
     D = d; const g = (p, f) => new RegExp(p, f || "");
-    R = { ac: g(d.acusacao), ino: g(d.inocentes, "g"), norma: g(d.norma, "g"), contra: g(d.contradiz), prat: g(d.praticou), inst: g(d.institucional), usei: g(d.usei, "g"), longe: d.longe.map((p, k) => g(p, k < 2 ? "g" : "")), paginas: new Set(d.paginas), fortes: g(d.fortes), inteira: g(`^(?:${d.fortes})$`), dep: g(d.minusculo_depois, "g"), ant: g(d.minusculo_antes, "g"), sob: g(d.sobrenome_depois, "g"), tema: g(d.tema, "g"), quem: g(d.quem_fez), avesso: g(`^(?:${d.avesso})$`), extenso: g(d.cpf_extenso), nao: new Set(d.nao_e_nome), pre: new Set(d.prenomes.split(" ")) };
+    R = { ac: g(d.acusacao), ino: g(d.inocentes, "g"), norma: g(d.norma, "g"), contra: g(d.contradiz), prat: g(d.praticou), inst: g(d.institucional), usei: g(d.usei, "g"), longe: d.longe.map((p, k) => g(p, k < 2 ? "g" : "")), paginas: new Set(d.paginas), fortes: g(d.fortes), inteira: g(`^(?:${d.fortes})$`), dep: g(d.minusculo_depois, "g"), ant: g(d.minusculo_antes, "g"), sob: g(d.sobrenome_depois, "g"), tema: g(d.tema, "g"), quem: g(d.quem_fez), rot: g(d.rotulo), gen: g(d.generico), genG: g(d.generico, "g"), genT: g(`^(?:${d.generico})$`), nor: g(d.normativo), norG: g(d.normativo, "g"), dito: g(d.dito_de), geral: new Set(d.norma_palavras), srv: g(d.servidor_acusa), srvTema: g(`^(?:${d.servidor_tema})$`), avesso: g(`^(?:${d.avesso})$`), extenso: g(d.cpf_extenso), nao: new Set(d.nao_e_nome), pre: new Set(d.prenomes.split(" ")) };
   }
   const troca = (t, m) => { let r = ""; for (const c of t) r += Object.hasOwn(m, c) ? m[c] : c; return r; };
   const semInvisivel = t => t.replace(/[\p{Cf}\p{Co}]|(?![\n\t\r])\p{Cc}/gu, "");
@@ -50,7 +50,7 @@
     t = t.replace(/(?:%[0-9a-f]{2})+/gi, m => new TextDecoder().decode(Uint8Array.from(m.slice(1).split("%"), h => parseInt(h, 16))));
     return t.replace(/&(#[0-9]+;?|#[xX][0-9a-fA-F]+;?|[^\t\n\f <&#;]{1,32};?)/g, entidade);
   }
-  const lim = t => troca(semInvisivel(t).normalize("NFKC"), D.digitos);
+  const lim = t => troca(troca(semInvisivel(t), D.digitos).normalize("NFKC"), D.digitos);
   function abrir(t) {
     const v = [lim(String(t).replace(/(.)\1{60,}/gu, (m, c) => c.repeat(60)))];
     for (let k = 0; k < 4; k++) { const n = lim(decodificar(v[v.length - 1])); if (n === v[v.length - 1]) break; v.push(n); }
@@ -65,25 +65,38 @@
   function leituras(texto) {
     const r = [], leet = v => v.replace(/[\p{L}\p{N}_@$!|]*[\p{L}\p{N}_@$|]/gu, m => /[a-z]/.test(m) ? troca(m, D.leet) : m);
     for (const t of abrir(texto)) {
-      const p = plano(t);
+      const p = plano(t), a1 = plano(t.replace(/(?<=[a-zà-öø-ÿ])(?=[A-ZÀ-ÖØ-Ý])|(?<=[A-ZÀ-ÖØ-Ý])(?=[A-ZÀ-ÖØ-Ý][a-zà-öø-ÿ])/g, " ")).replaceAll("_", " "), partes = [a1, a1.replace(/(?<=[a-z])[0-9]{1,3}(?=[a-z])/g, " ")];
       const junto = p.replace(/(?<=[a-z0-9@$!])[^\p{L}\p{N}_\s@$!,;:()]{1,8}(?=[a-z0-9@$!])|(?<=[a-z])_{1,8}(?=[a-z])/gu, "").replace(/(?<=[a-z])-[ \t]{0,8}\n\s{0,8}(?=[a-z])/g, "");
       const solto = p.replace(SOLTAS, m => m.replace(/[^a-z0-9@$!]/g, "")), base = [p, junto, solto, p.replace(INTERCALADA, m => m.replace(/[0-9]/g, ""))];
-      r.push(...base, ...base.map(leet), ...[p, junto].map(v => v.replace(/([a-z])\1{2,}/g, "$1")));
+      r.push(...base, ...base.map(leet), ...[p, junto].map(v => v.replace(/([a-z])\1{2,}/g, "$1")), ...partes, ...partes.map(leet));
     }
     return [...new Set(r)];
   }
   function oficial(u) { try { const x = new URL(u.includes("://") ? u : "https://" + u); return !x.username && /^[\x00-\x7f]+$/.test(u.replace(/^https?:\/\//i, "").split(/[/?#]/)[0]) && D.oficiais.some(s => x.hostname.replace(/\.$/, "").endsWith(s)); } catch { return false; } }
   function tirarRessalvas(v) {
     const frase = (t, a, b) => { const ini = Math.max(...[".", ";", "\n", "!", "?"].map(x => a ? t.lastIndexOf(x, a - 1) : -1)) + 1, fins = [".", ";", "\n", "!", "?"].map(x => t.indexOf(x, b)).filter(k => k >= 0); return [t.slice(ini, a), t.slice(b, fins.length ? Math.min(...fins) : t.length).slice(0, 400)]; };
-    const x = v.replace(R.ino, (m, ...a) => { const p = a[a.length - 2]; return R.contra.test(frase(v, p, p + m.length)[1]) ? m : " . "; });
-    return x.replace(R.norma, (m, ...a) => { const p = a[a.length - 2]; return R.prat.test(frase(x, p, p + m.length).join(" ")) ? m : " . "; });
+    const x = v.replace(R.ino, (m, ...a) => { const p = a[a.length - 2]; return R.contra.test(frase(v, p, p + m.length)[1]) || R.rot.test(m) ? m : " . "; });
+    return x.replace(R.norma, (m, ...a) => { const p = a[a.length - 2]; return normaGeral(m, ...frase(x, p, p + m.length)) ? " . " : m; });
+  }
+  function normaGeral(trecho, antes, depois) {
+    if (R.prat.test(antes + " " + depois) || R.rot.test(trecho)) return false;
+    const m = R.nor.exec(trecho);
+    if (m && R.ac.test(trecho.slice(0, m.index))) return false;
+    const meio = m ? trecho.slice(m.index + m[0].length) : trecho, d = m && m[0].endsWith("que") ? R.dito.exec(meio) : null;
+    if (d && !R.gen.test(meio.slice(0, d.index))) return false;
+    const soltas = (meio.replace(R.norG, " ").replace(R.genG, " ").match(/\p{L}+/gu) || []).some(p => !R.geral.has(p));
+    const alvo = /^\w* (?:d[aeo]s?|n[ao]s?|pel[ao]s?) (?:(?:uma?|ess[ea]|est[ea]|sua?) )?([a-z]+)/.exec(depois);
+    return !soltas && !(alvo && !R.geral.has(alvo[1]) && !R.genT.test(alvo[1]));
   }
   const abreUrl = t => t.replace(/(?:%[0-9a-f]{2})+/gi, m => new TextDecoder().decode(Uint8Array.from(m.slice(1).split("%"), h => parseInt(h, 16))));
   function soOCaminho(m) {
     if (!oficial(m)) return m;
-    const c = plano(abreUrl(abreUrl(m.replace(/^(?:https?:\/\/)?[^/?#]*/i, "")))).replace(/[-_/+.?=&#%]+/g, " ");
+    let s = /^(?:https?:\/\/)?([^/?#]*)/i.exec(m), casa = plano(s[1].replace(/^www\.|:\d+$|(\.(gov|jus|mp|leg))?\.br\.?$/gi, ""));
+    const colado = casa.split(/[-_.]+/).filter(x => R.srv.test(x) && !R.srvTema.test(x)).map(x => R.srv.exec(x)[0]);
+    casa = (casa + " " + colado.join(" ")).replace(/[-_.:@]+/g, " ");
+    const c = plano(abreUrl(abreUrl(m.slice(s[0].length)))).replace(/[-_/+.?=&#%]+/g, " ");
     const limpo = c.replace(R.tema, " "), sobra = (limpo.match(/[\p{L}\p{N}]+/gu) || []).some(p => !R.paginas.has(p) && !/^\d{1,8}$/.test(p));
-    return " . " + (sobra || R.quem.test(c) ? c : limpo) + " . ";
+    return " . " + casa.replace(R.tema, " ") + " . " + (sobra || R.quem.test(c) ? c : limpo) + " . ";
   }
   function acusacao(texto) {
     texto = String(texto); const f = FALSO_OFICIAL.exec(texto); if (f) return f[1];

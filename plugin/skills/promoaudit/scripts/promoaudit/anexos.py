@@ -16,6 +16,7 @@ import lzma
 import re
 import tarfile
 import zipfile
+import zlib
 from pathlib import Path
 from zlib import error as zlib_error
 
@@ -93,12 +94,40 @@ def _texto_solto(b):
     return "\n".join(m.decode("latin-1") for x in (b, b.replace(b"\0", b"")) for m in re.findall(rb"[\x20-\x7e\xa0-\xff]{6,}", x))
 
 
+def _texto_de_foto(b):
+    """O que está escrito dentro do arquivo da foto: metadados, comentário e o que vier colado no fim, em qualquer posição.
+
+    Foto comprimida é cheia de letras ao acaso. Só conta trecho com cara de texto, com mais rigor no meio, onde não costuma haver metadado.
+    """
+    def cara_de_texto(x, minimo, parte):
+        return [l for l in dict.fromkeys(_texto_solto(x).split("\n")) if len(l) >= minimo and len(re.findall(r"[A-Za-z0-9 .,:;/_<>=\"'()@-]", l)) >= parte * len(l)]
+    return "\n".join([*cara_de_texto(b[:MB], 6, .8), *cara_de_texto(b[MB:-MB], 11, .9), *cara_de_texto(b[MB:][-MB:], 6, .8), *_blocos_png(b)])
+
+
+def _blocos_png(b):
+    """Texto comprimido nos blocos zTXt e iTXt do PNG."""
+    r, i = [], 8
+    while b[:4] == b"\x89PNG" and i + 8 <= len(b) and len(r) < 50:
+        n, tipo = int.from_bytes(b[i:i + 4], "big"), b[i + 4:i + 8]
+        if tipo in (b"zTXt", b"iTXt"):
+            d = b[i + 8:i + 8 + n]
+            for k in range(d.find(b"\0") + 1, min(len(d), d.find(b"\0") + 200)):
+                if d[k:k + 1] == b"x":
+                    try:
+                        r.append(zlib.decompressobj().decompress(d[k:], MB).decode("utf-8", "replace"))
+                        break
+                    except zlib.error:
+                        pass
+        i += n + 12
+    return r
+
+
 def _item(nome, c, fundo, teto):
     if ESCRITORIO.fullmatch(nome.lstrip("/")):
         return _texto_solto(c)
     if _foto(c):
         teto.fotos += 1
-        return _texto_solto(c[:MB])
+        return _texto_de_foto(c)
     try:
         return texto_de(nome, c, fundo + 1, teto)
     except NaoLido as x:
@@ -225,8 +254,25 @@ NORMATIVA = re.compile(r"\b(ser(a|ao)|poder(a|ao)|dever(a|ao)|fica(m|ra|rao)?|su
 PASSADO = re.compile(r"\b(comet(eu|eram)|pratic(ou|aram)|fez|fizeram|houve|viol(ou|aram)|descumpri(u|ram)|fraud(ou|aram)|engan(ou|aram)|manipul(ou|aram)|foi o que|e o que)\b")
 
 
+# Mas a cláusula deixa de ser geral quando chama alguém de alguma coisa, no presente ou no futuro: "a loja é fraudadora e deverá pagar multa".
+_ALVO = r"(empresas?|lojas?|promotoras?|redes?|marcas?|organizadoras?|mandatarias?|companhias?|firmas?|sites?|franquias?)"
+_COISA = r"(fraudes?|golpes?|crimes?|roubos?|manipulac(ao|oes)|estelionatos?|adulterac(ao|oes)|falsificac(ao|oes))"
+DIRETA = re.compile(rf"{linguagem.DITO_DE_PADRAO.replace('ilega(l|is)|ilicit[oa]s?|fraude|golpe|crime|mentira', 'mentira')}|\b(e|eh|sao|foi|foram|era|eram) (uma?|uns|umas|puro|pura) (fraude|golpe|crime|roubo|enganacao)\b"
+                    rf"|\b{_ALVO}\b(?! (que|se|quando)\b)(?:(?! (?:de|por|podera|que|exclui\w*|desclassifica\w*|pune) )[^.;\n]){{0,60}}\b{linguagem.ROTULO_BRANDO}\b(?<!fraude)(?<!golpe)(?<!crime)|\b{linguagem.ROTULO_BRANDO}s? {_ALVO}\b"
+                    rf"|\b{_COISA} (d[aeo]s?|n[ao]s?|pel[ao]s?|por parte d[aeo]s?) (ess[ea] |est[ea] )?{_ALVO}\b"
+                    r"|(?<!que )(?<!quem )(?<!se )(?<!caso )\b(frauda|manipula|engana|rouba|falsifica|adultera|lesa|aplicam? golpes?|cometem? (fraudes?|crimes?)|praticam? (fraudes?|crimes?|estelionato))m?\b(?! (sera|serao|fica|ficam|respondera|perde)\b)")
+DE_ALGUEM = re.compile(r"(?i:\b(?:fraudes?|golpes?|crimes?|roubos?|manipula[cç][aã]o|estelionato|adultera[cç][aã]o|falsifica[cç][aã]o) (?:d[ao]|n[ao]|pel[ao]) )([A-ZÀ-Ý]\w+)")
+INSTITUICOES = set("promocao campanha lei codigo internet participante participantes loteria regulamento uniao justica receita concurso sorteio apuracao cadastro inscricao art artigo lgpd cdc cpf caixa secretaria ministerio brasil empresa".split())
+
+
+def _de_alguem(y):
+    p = linguagem.plano(y)
+    nome = DE_ALGUEM.search(y)
+    return bool(linguagem.ROTULO.search(p) or PASSADO.search(p) or DIRETA.search(p) or nome and linguagem.plano(nome[1]) not in INSTITUICOES)
+
+
 def acusacoes(t):
-    """Frases que acusam. Cláusula que prevê o que acontece com quem frauda não conta."""
+    """Frases que acusam. Cláusula que prevê o que acontece com quem frauda, sem dizer que alguém frauda, não conta."""
     r = []
     for f in range(0, len(t), linguagem.MAXIMO - 200):
         x = t[f:f + linguagem.MAXIMO]
@@ -234,7 +280,7 @@ def acusacoes(t):
             continue
         fs = [y for y in re.split(r"(?<=[.;!?])\s+|\n\s*\n", x) if y.strip()]
         ac = [y for y in fs if linguagem.acusacao(y)]
-        r += [y.strip()[:160] for y in ac if not NORMATIVA.search(linguagem.plano(y)) or PASSADO.search(linguagem.plano(y))] or ([] if ac else [x.strip()[:160]])  # partida entre frases: vale o conjunto
+        r += [y.strip()[:160] for y in ac if not NORMATIVA.search(linguagem.plano(y)) or _de_alguem(y)] or ([] if ac else [x.strip()[:160]])  # partida entre frases: vale o conjunto
     return r
 
 
@@ -263,7 +309,7 @@ def conferir(arquivos, originais=()):
                 t = "\n".join(d["paginas"])
                 av += [x for x in d["avisos"] if "pouco texto" in x]
             elif _foto(b):
-                t = _texto_solto(b[:MB])
+                t = _texto_de_foto(b)
                 lido = _ler_foto(a)
                 t = "\n".join(filter(None, (t, lido)))
                 av.append(f"é foto ({_foto(b)}): olhe se aparece CPF, nome ou acusação" + ("; o leitor automático já passou, mas erra" if lido is not None else ""))

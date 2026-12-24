@@ -20,8 +20,11 @@ pdf = ["pypdf>=7.3,<8"]
 mcp = ["mcp>=2.4,<3; python_version >= '3.11'"]
 ots = ["opentimestamps-client>=0.8,<1; python_version >= '3.11'"]
 midia = ["rapidocr>=3.4,<4; python_version >= '3.11'", "onnxruntime>=1.20; python_version >= '3.11'", "pypdfium2>=5,<6; python_version >= '3.11'", "pillow>=12.1; python_version >= '3.11'"]
-fala = ["faster-whisper>=1.2,<2; python_version >= '3.11'"]
+fala = ["faster-whisper>=1.2,<2; python_version >= '3.11'", "av>=11,<17; python_version >= '3.11'"]  # o faster-whisper 1.2 chama o PyAV de um jeito que a versão 17 retirou
 tudo = ["promoaudit-ai[pdf,mcp,midia]"]
+
+[dependency-groups]
+dev = ["hypothesis>=6.100"]
 
 [project.scripts]
 promoaudit = "promoaudit.cli:main"

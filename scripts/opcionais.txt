@@ -1,6 +1,6 @@
 # Versões com que os extras midia e fala foram testados (Python 3.12, Linux). Entram na lista de componentes; não são instaladas sozinhas.
 anyio==4.16.0
-av==19.1.0
+av==16.1.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 click==8.5.1

@@ -12,6 +12,7 @@ from pathlib import Path
 from promoaudit import __version__, contradicoes, divulgacao, regras
 from promoaudit.comandos import COMANDOS
 from harness.investigacao import medir
+from tests.fabrica import documentos_md
 
 RAIZ = Path(__file__).resolve().parent.parent
 PLUGIN = RAIZ / "plugin"
@@ -68,9 +69,7 @@ class Plugin(unittest.TestCase):
         import gerar_docs
         self.assertEqual(ler("docs/COMANDOS.md"), gerar_docs.texto())
         self.assertEqual(ler("docs/COMMANDS.en.md"), gerar_docs.text())
-        for p in RAIZ.rglob("*.md"):
-            if {"dist", "node_modules", ".git"} & set(p.parts):
-                continue
+        for p in documentos_md():
             t = p.read_text(encoding="utf-8")
             self.assertNotIn("@@", t, p)
             for m in re.finditer(r"\]\((?!https?:|#|mailto:)([^)#]+)", t):
