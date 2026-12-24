@@ -27,6 +27,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--papel);border:1
 footer{border-top:1px solid var(--linha);padding:1.2rem 1rem 2rem;color:var(--suave);font-size:.92rem}footer>div{max-width:70rem;margin:auto}
 #festa{position:fixed;inset:0;pointer-events:none;overflow:hidden}#festa i{position:absolute;top:-2vh;width:.6rem;height:1rem;animation:cai 2.4s linear forwards}@keyframes cai{to{transform:translateY(105vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#festa{display:none}}
+@media (max-width:30rem){.topo{gap:.4rem}.topo .marca{font-size:1rem;gap:.4rem}.topo .marca img{width:28px;height:28px}.topo button{padding:.4rem .5rem;font-size:.85rem}nav a{padding:.45rem .5rem}}
 @media print{header,nav,form,.botao,footer button{display:none}body{background:#fff;color:#000}}
  .faixa{display:block;width:100%;height:auto;border-radius:.7rem;margin:.2rem 0 1.2rem}video.faixa{background:#0b1828;border:1px solid var(--linha)}
 select{appearance:none;padding-right:2.2rem;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 1.05rem) 55%,calc(100% - .7rem) 55%;background-size:.36rem .36rem;background-repeat:no-repeat}
