@@ -4,9 +4,9 @@ Versão 1.0.0-rc.5, em 24/12/2026, Linux. Para refazer, use os comandos de cada 
 
 | O quê | Resultado | Como refazer |
 |---|---|---|
-| Testes automáticos | 690 passam no Python 3.13 com os extras; no 3.10, 3.11, 3.12, 3.13 e 3.14, sem os extras, rodam 681: 663 passam e 18 são puladas por falta de biblioteca opcional | `python -m unittest discover -s tests -t .` |
+| Testes automáticos | 692 passam no Python 3.13 com os extras; no 3.10, 3.11, 3.12, 3.13 e 3.14, sem os extras, rodam 683: 665 passam e 18 são puladas por falta de biblioteca opcional | `python -m unittest discover -s tests -t .` |
 | Contas contra outra implementação | 893.750 comparações, cinco sementes, nenhuma divergência | `python scripts/validar_matematica.py --n 25000 --semente 11` |
-| Defeitos plantados (mutação) | 3.274 de 3.663 percebidos (89%) nos módulos que já existiam na rc.4, onde eram 78%; dossiê, 97%; 1.295 de 1.435 (90%) nos módulos novos. Pior em linguagem (77%), quase tudo faixa de caractere e teto de tamanho | `python scripts/mutacao.py --amostra 100000` |
+| Defeitos plantados (mutação) | 3.275 de 3.663 percebidos (89%) nos módulos que já existiam na rc.4, onde eram 78%; dossiê, 97%; 1.301 de 1.435 (91%) nos módulos novos. Pior em linguagem (77%), quase tudo faixa de caractere e teto de tamanho | `python scripts/mutacao.py --amostra 100000` |
 | Método contra oráculos | Ver abaixo | `python -m harness.metodo --semente 2026 --n 4000` |
 | Site contra o Python | 7.300 contas iguais; mesma lista de linguagem, com divergência conhecida em entidades HTML raras | `tests/test_portal.py` |
 | Controles inventados | 500 corretos sem alarme; 500 com erro, todos apontados; 450 sem lista, todos sem conclusão | `python -m harness.controles` |
