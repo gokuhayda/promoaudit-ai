@@ -133,6 +133,27 @@ class Texto(unittest.TestCase):
         self.assertIn("a busca não chega ao número divulgado", x["03_RELATORIO.md"])
         self.assertNotIn("grafico_posicao.svg", x)
 
+    def test_formacao_aparece_com_um_motivo_so(self):
+        """Chance desigual sem algarismo repetido, e algarismo repetido sem chance desigual: qualquer um basta."""
+        c = lambda n, ds, hi: {"nome": n, "digitos": [{"premio": p, "posicao": 1} for p in ds], "faixa": [0, hi], "ajuste": "subtrair_ate_caber"}
+        for comps, bil, pub, tem, nao in (([c("s", (1, 2), 29)], ["000001", "000002"], "12", "vai de 3,0000% a 4,0000%", "é usado em"), ([c("s", (1, 2), 99), c("n", (1,), 9)], ["000001", "000002"], "12.1", "é usado em n e s", "a chance de cada valor")):
+            r = dossie.montar({**D, "calculo": {"regra": {"componentes": comps}, "bilhetes": bil, "publicado": pub}})[0]["03_RELATORIO.md"]
+            self.assertIn("### Formação", r)
+            self.assertIn(tem, r)
+            self.assertNotIn(nao, r)
+
+    def test_arquivos_gravados(self):
+        d = copy.deepcopy(D)
+        d["calculo"]["bilhetes"]["última extração"] = ["000009", "000003", "000002", "000001"]
+        x = dossie.montar(d)[0]["05_REPRODUCAO.py"]
+        self.assertNotIn("última extração", x)  # o programa vai em ASCII: abre em qualquer editor
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "nota lida é ação.txt").write_text("x", encoding="utf-8")
+            dossie.gravar(D, Path(t) / "a/b", [Path(t) / "nota lida é ação.txt"])
+            m = (Path(t) / "a/b/manifesto.json").read_text(encoding="utf-8")
+            self.assertIn("é ação", m)
+            self.assertIn('\n  "', m)
+
     def test_formacao_desigual_aparece(self):
         d = copy.deepcopy(D)
         d["calculo"] = {"regra": {"componentes": [{"nome": "s", "digitos": [{"premio": 1, "posicao": 1}, {"premio": 2, "posicao": 1}], "faixa": [0, 29], "ajuste": "subtrair_ate_caber"}, {"nome": "n", "digitos": [{"premio": 1, "posicao": 1}], "faixa": [0, 9]}]}, "bilhetes": ["000001", "000002"], "publicado": "12.1"}
