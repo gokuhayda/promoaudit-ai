@@ -4,7 +4,7 @@ Só biblioteca padrão. As contas exatas usam inteiros ou `math.comb`; as que so
 """
 import random
 from fractions import Fraction
-from math import comb, erf, inf, log, sqrt
+from math import comb, inf, log
 
 from . import estatistica as E
 
@@ -118,10 +118,6 @@ def bootstrap(valores, estatistica="media", confianca=.95, sorteios=5000, sement
     q = lambda x: r[min(s - 1, max(0, int(x * s)))]
     return {"estimativa": f(v), "intervalo": [q((1 - confianca) / 2), q((1 + confianca) / 2)], "confianca": confianca, "semente": semente, "sorteios": s,
             "limite": "Método percentil: com menos de 20 valores o intervalo costuma sair estreito demais. Supõe valores independentes, o que preço diário não é."}
-
-
-def _phi(z):
-    return (1 + erf(z / sqrt(2))) / 2
 
 
 # OVO-03: com proporção de 50% e confiança de 95%, qual é o menor n em que o intervalo de Wilson tem margem de até um ponto?

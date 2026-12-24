@@ -83,6 +83,51 @@ class Cofre(ComPasta):
         r = P.chances({"componentes": [{"nome": "cupom", "faixa": [0, 99999], "digitos": [{"premio": 1, "posicao": i} for i in (5, 4, 3, 2, 1)]}]}, ["95000", "00010"], 90000)
         self.assertEqual((r["nunca_saem"], r["ser_a_referencia_com_a_emissao"]), (1, 1 / 90000))
 
+    def test_estados(self):
+        """Códigos do IBGE: a dezena é a região. Conferidos por região, em outra ordem que a do programa."""
+        ufs = {"1": "RO AC AM RR PA AP TO", "2": "MA PI CE RN PB PE AL SE BA", "3": "MG ES RJ SP", "4": "PR SC RS", "5": "MS MT GO DF"}
+        certo = {int(r + str(i)): u for r, us in ufs.items() for i, u in enumerate(us.split(), r != "5")}  # o Centro-Oeste começa em 50
+        certo[35] = certo.pop(34)  # São Paulo é 35; não existe 34
+        self.assertEqual(P.UFS, certo)
+        for uf in certo:
+            self.assertEqual(P.chave_fiscal(chave(uf=uf))["uf"], certo[uf])
+
+    def test_digito_da_nota_pela_definicao(self):
+        import random
+        g = random.Random(4)
+        for _ in range(300):
+            k = "41" + f"30{g.randint(1, 12):02d}" + cnpj_ficticio(g.randrange(10 ** 6)) + g.choice(("55", "65")) + "".join(str(g.randrange(10)) for _ in range(21))
+            resto = sum(int(c) * p for c, p in zip(k, [4, 3, 2] + [9, 8, 7, 6, 5, 4, 3, 2] * 5)) % 11
+            certo = 0 if resto in (0, 1) else 11 - resto
+            f = P.chave_fiscal(k + str(certo))
+            self.assertTrue(f["valida"], k)
+            self.assertEqual((f["modelo"], f["serie"], f["numero"], f["cnpj_emissor"]), ({"55": "NF-e", "65": "NFC-e"}[k[20:22]], int(k[22:25]), int(k[25:34]), k[6:20]))
+            self.assertEqual(P.chave_fiscal(k + str((certo + 1) % 10))["problemas"], ["dígito verificador não confere"])
+        for mes, ok in (("3000", False), ("3001", True), ("3012", True), ("3013", False)):
+            self.assertEqual(P.chave_fiscal(chave(mes=mes))["valida"], ok)
+        cpf = chave(doc="000" + CPF.replace(".", "").replace("-", ""))
+        self.assertTrue(P.chave_fiscal(cpf)["valida"])  # emissor pessoa física
+        self.assertIn("CNPJ do emissor não confere", P.chave_fiscal(chave(doc="12345678000100"))["problemas"])
+
+    def test_tetos(self):
+        with mock.patch.object(P, "MAX_FAIXA", 10), mock.patch.object(P, "MAX_NUMEROS", 12):
+            self.assertEqual(len(P.ler_numeros("0001-0010")), 10)
+            self.assertEqual(P.ler_numeros("0007-0007"), ["0007"])
+            self.assertEqual(len(P.ler_numeros("0001-0010\n0021-0022")), 12)
+            for t in ("0001-0011", "0001-0010\n0021-0023", "0002-0001"):
+                with self.assertRaises(P.ErroPessoal, msg=t):
+                    P.ler_numeros(t)
+        self.assertEqual(P.ler_numeros("01-001"), ["01001"])  # tamanhos diferentes não são faixa
+        self.assertEqual(len(P._limpo("a" * 200, "x")), 120)
+        P.guardar(self.d, "A", "1", "", "2030-01-01"), P.guardar(self.d, "B", "2", "", "2030-01-01"), P.guardar_nota(self.d, "A", chave(), "2030-01-01")
+        self.assertEqual(P.apagar(self.d, "A"), {"apagados": 2, "promocao": "A"})
+        self.assertEqual(P.apagar(self.d), {"apagados": 1, "promocao": "todas"})
+        self.assertEqual(P.guardar_nota(self.d, "A", chave(), "2030-01-01")["final"], chave()[-6:])
+        r = P.chances(REGRA, ["1234", "1234", "1235", "1236"], 7)
+        self.assertEqual((r["seus_numeros"], r["nunca_saem"]), (3, 0))
+        self.assertAlmostEqual(r["ser_a_referencia_com_a_emissao"], 4 / 7 ** 4)
+        self.assertEqual(P.conferir({k: v for k, v in REGRA.items() if k != "busca"}, BS, ["1234"], "1235")["mais_perto_na_busca"], None)
+
     def test_nota(self):
         k = chave()
         f = P.chave_fiscal("https://exemplo.invalid/qr?p=" + k + "|2|1")
@@ -117,6 +162,26 @@ class Carteira(ComPasta):
         self.assertEqual(executar("proximos-sorteios", {"dias": 5}, x)["itens"], [])
         self.assertTrue(executar("carteira", {"acao": "remover", "numero": "2030/00001"}, x)["removida"])
         self.assertEqual(executar("carteira", {}, x)["acompanhadas"], 0)
+        def al(hoje, dias=7, marcar=False):
+            y = Contexto(self.d, hoje=hoje)
+            b = y.base()
+            try:
+                return P.alertas(self.d, b, hoje.isoformat(), dias, marcar)["promocoes"][0]["alertas"]
+            finally:
+                b.fechar()
+        executar("carteira", {"acao": "adicionar", "numero": "2030/00001"}, x)
+        um = lambda h, d=7: [a.split(":")[0].split(" em ")[0] for a in al(date(2030, 5, h), d) if "costume" not in a]
+        self.assertEqual({h: um(h) for h in (1, 2, 3, 9, 10, 11, 17, 18)}, {1: ["último dia para participar"], 2: [], 3: ["apuração"], 9: ["apuração"], 10: ["apuração"], 11: ["apuração"], 17: ["apuração"], 18: []})
+        self.assertEqual((um(3, 6), um(3, 7)), ([], ["apuração"]))
+        self.assertIn("apuração: 10/05/2030 (hoje)", al(date(2030, 5, 10)))
+        self.assertIn("apuração em 10/05/2030: procure o resultado e confira", al(date(2030, 5, 11)))
+        self.assertEqual([any("costume" in a for a in al(date(2030, 5, h))) for h in (9, 10, 11)], [True, True, False])
+        mudou = Contexto(self.d, hoje=date(2030, 5, 2), baixador=servidor({2030: [promo(1, nome="Outro nome", situacao="CANCELADA"), promo(2)]}))
+        P.alertas(self.d, x.base(), "2030-05-01")
+        executar("descobrir", {"anos": ["2030"]} if "anos" in __import__("promoaudit.comandos", fromlist=["x"]).COMANDOS["descobrir"].params else {}, mudou)
+        self.assertIn("o cadastro mudou 1 vez", str(al(date(2030, 5, 2))))
+        self.assertIn("nome, situacao", str(al(date(2030, 5, 2), marcar=True)))
+        self.assertNotIn("mudou", str(al(date(2030, 5, 2))))
         for a in ({"acao": "adicionar"}, {"acao": "adicionar", "numero": "2030/99999"}, {"dias": 999}):
             with self.assertRaises(ErroUso):
                 executar("carteira", a, x)

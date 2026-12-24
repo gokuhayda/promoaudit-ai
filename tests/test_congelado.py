@@ -39,6 +39,9 @@ class Guardado(unittest.TestCase):
     def test_inferencia(self):
         self._grupo("inferencia")
 
+    def test_laboratorio(self):
+        self._grupo("laboratorio")
+
     def test_telas(self):
         self._grupo("telas")
 

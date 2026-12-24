@@ -199,11 +199,11 @@ def alertas(pasta, base, hoje, dias=7, marcar=True):
                     if d and campo == "data" and d >= h and not (x := federal.dia(d.isoformat()))["dia_de_costume"] and "Sorteio" in (p["modalidade"] or "") and not x.get("excecao_conhecida"):
                         al.append(f"{d.strftime('%d/%m/%Y')} ({x['dia_da_semana']}) não é dia de costume da Loteria Federal: veja qual extração vale")
             vs = base.versoes(num)
-            novas = [v for v in vs if v["mudancas"] and v["capturado"] > vista]
+            novas = [v for v in vs[int(vista or 0):] if v["mudancas"]]  # pela contagem, não pela hora: duas coletas no mesmo segundo são duas
             if novas:
                 al.append(f"o cadastro mudou {len(novas)} vez(es) desde a última olhada: {', '.join(sorted({m['campo'].split('.')[0] for v in novas for m in v['mudancas']})[:6])}")
             ls.append({"numero": num, "nome": p["nome"], "situacao": p["situacao"], "alertas": list(dict.fromkeys(al))})
             if marcar and vs:
                 with k.c:
-                    k.c.execute("update acompanhada set vista=? where numero=?", (vs[-1]["capturado"], num))
+                    k.c.execute("update acompanhada set vista=? where numero=?", (str(len(vs)), num))
     return {"acompanhadas": len(ls), "com_alerta": sum(bool(x["alertas"]) for x in ls), "promocoes": ls, "nota": "Usa o que já está na base local. Para atualizar, rode 'monitorar'. O PromoAudit não fica ligado: quem agenda é você ou o seu agente."}

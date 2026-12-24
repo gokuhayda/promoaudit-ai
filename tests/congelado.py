@@ -10,7 +10,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "plugin/skills/promoaudit/scripts"))
-from promoaudit import estatistica as E, inferencia as I, jogo as J, logica_comercial as L, mecanismo as M, metodo as T, ofertas as O, padroes as PA, precos as P  # noqa: E402
+from promoaudit import estatistica as E, inferencia as I, jogo as J, laboratorio as B, logica_comercial as L, mecanismo as M, metodo as T, ofertas as O, padroes as PA, precos as P  # noqa: E402
 
 ARQ = Path(__file__).parent / "dados/congelado.json"
 D = lambda *x: [{"premio": a, "posicao": b} for a, b in x]
@@ -236,6 +236,39 @@ def inferencia():
     yield "regra provável impossível", I.regra_provavel(um(9, [(1, 1)]), [{"bilhetes": ["11111"] * 5, "publicado": "2"}])
 
 
+def laboratorio():
+    r = lambda nome, **k: (f"{nome} {json.dumps(k, ensure_ascii=False)}", tenta(B.rodar, nome, k))
+    for k, n, p in ((0, 1, .5), (1, 1, .5), (8, 10, .5), (2, 10, .5), (5, 10, .5), (3, 40, .02), (0, 40, .02), (40, 40, .98), (3, 3, 1), (0, 3, 0), (2, 3, 1), (700, 2000, .33)):
+        for lado in ("dois", "maior", "menor"):
+            yield r("binomial", sucessos=k, n=n, p0=p, lado=lado)
+    for x in ({"sucessos": 0, "n": 0, "p0": .5}, {"sucessos": 1, "n": 200001, "p0": .5}, {"sucessos": -1, "n": 3, "p0": .5}, {"sucessos": 1, "n": 3, "p0": 1.01}, {"sucessos": 1, "n": 3, "p0": -.01}):
+        yield r("binomial", **x)
+    for a, b, c, d in ((8, 2, 1, 5), (0, 5, 5, 0), (3, 3, 3, 3), (1, 9, 11, 3), (0, 3, 0, 4), (2, 0, 3, 0), (0, 0, 1, 2), (1, 2, 0, 0), (2500, 0, 2499, 1), (2500, 1, 2500, 0)):
+        yield r("fisher", a=a, b=b, c=c, d=d)
+    for a, b in ((0, 0), (0, 5), (5, 0), (0, 6), (3, 9), (10, 10), (2400, 2600), (2500, 2501)):
+        yield r("mcnemar", so_a=a, so_b=b)
+    um_a_nove, g = [1, 2, 3, 4], random.Random(6)
+    for a, b, k in ((um_a_nove, [5, 6, 7, 8], {}), ([1, 1, 2], [1, 2, 2], {}), ([.1, .2, .3], [.1, .2, .30000001], {}), (list(range(12)), [x + 3 for x in range(12)], {"sorteios": 500}), (list(range(12)), [x + 3 for x in range(12)], {"sorteios": 500, "semente": 2}), ([0] * 30 + [1], [0] * 30, {"sorteios": 100}), ([0] * 59 + [1], [0, 1], {"sorteios": 100}), ([1e6, 2e6], [1e6, 3e6], {}),
+                    ([1], [1, 2], {}), ([1, 2], [1], {}), (um_a_nove, um_a_nove, {"sorteios": 99}), (um_a_nove, um_a_nove, {"sorteios": 200001})):
+        yield r("permutacao", a=a, b=b, **k)
+    v = [g.randint(1, 50) for _ in range(11)]
+    for k in ({}, {"estatistica": "mediana"}, {"confianca": .5}, {"confianca": .9, "sorteios": 200}, {"semente": 2, "sorteios": 200}, {"confianca": .999, "sorteios": 200}, {"confianca": 1}, {"confianca": .49}, {"sorteios": 199}, {"estatistica": "moda"}):
+        yield r("bootstrap", valores=v, **k)
+    yield r("bootstrap", valores=v + [100], estatistica="mediana", sorteios=300)
+    yield r("bootstrap", valores=[1, 2, 3, 4])
+    for n, p, k in ((1, .5, {}), (4, .5, {}), (5, .5, {}), (50, .1, {}), (50, .1, {"alfa": .01}), (50, .1, {"poder": .95}), (300, .02, {}), (20, 0, {}), (20, 1, {}), (0, .5, {}), (20001, .5, {})):
+        yield r("efeito_minimo", n=n, p0=p, **k)
+    for a, b, k in ((.2, .05, {}), (.05, .2, {}), (.2, .1, {"alfa": .0125}), (.4, .1, {"poder": .9}), (.9, .05, {}), (.5, 0, {}), (.6, .5, {}), (.1, .1, {}), (.06, .05, {"limite": 200}), (1, 0, {}), (.55, .45, {"limite": 1000}), (.3, .1, {"limite": 64}), (.3, .1, {"limite": 63})):
+        yield f"tamanho {a} {b} {k}", tenta(B.tamanho_pareado, a, b, **k)
+    pv = [[round(g.random(), 2), g.randrange(2)] for _ in range(37)] + [[0, 0], [1, 1], [.1, 1]]
+    for x, k in ((pv, {}), (pv, {"faixas": 5}), (pv[:10], {}), (pv[:9], {}), ([[.5, 1]] * 10, {}), ([[.3, 0]] * 12, {}), ([[2, 0]] * 12, {})):
+        yield f"calibracao {len(x)} {x[0]} {k}", tenta(B.calibracao, x, **k)
+    for c, k in (([10, 10, 10], {}), ([12, 7, 11, 10], {"simulacoes": 700}), ([12, 7, 11, 10], {"simulacoes": 700, "semente": 2}), ([30, 0, 0, 1], {"simulacoes": 500}), ([1, 0, 0], {"simulacoes": 300}), ([1, 2], {}), ([0, 0, 0], {}), ([10 ** 7 + 1, 0, 0], {}), ([100, 100, 100], {"simulacoes": 100001}), ([-1, 2, 3], {})):
+        yield r("dispersao", contagens=c, **k)
+    yield "teste desconhecido", tenta(B.rodar, "x", {})
+    yield "dados que não são objeto", tenta(B.rodar, "fisher", [1])
+
+
 def telas():
     pg = lambda tipo, h, **k: {"tipo": tipo, "html": h, **k}
     ex = lambda *ps: tenta(PA.examinar, list(ps))
@@ -283,7 +316,7 @@ def _arruma(o):
     return [_arruma(x) for x in o] if isinstance(o, (list, tuple)) else o
 
 
-GRUPOS = {"mecanismo": mecanismo, "fontes": fontes, "comercio": comercio, "cupons": cupons, "estatistica": estatistica, "inferencia": inferencia, "telas": telas, "percurso": percurso}
+GRUPOS = {"mecanismo": mecanismo, "fontes": fontes, "comercio": comercio, "cupons": cupons, "estatistica": estatistica, "inferencia": inferencia, "laboratorio": laboratorio, "telas": telas, "percurso": percurso}
 
 
 def medir(grupo):
