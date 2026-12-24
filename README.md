@@ -11,7 +11,7 @@
 
 A IA que você já usa pesquisa, lê e conversa. O PromoAudit acrescenta roteiros de investigação, contas exatas, controle de evidências e os canais oficiais. Não há servidor, conta nem rastreamento.
 
-[English](README.en.md) · [Instalar em cada IA](docs/INSTALAR.md) · [Guias ilustrados](docs/guias/LEIA.md) · [Academia](docs/academia/LEIA.md) · [Quest](quest/LEIA.md) · [Comandos](docs/COMANDOS.md) · [O que foi testado](docs/TESTES.md)
+**[Abrir o site e jogar](https://gokuhayda.github.io/promoaudit-ai/)** · [English](README.en.md) · [Instalar em cada IA](docs/INSTALAR.md) · [Guias ilustrados](docs/guias/LEIA.md) · [Academia](docs/academia/LEIA.md) · [Quest](quest/LEIA.md) · [Comandos](docs/COMANDOS.md) · [O que foi testado](docs/TESTES.md)
 
 <details open>
 <summary>Veja rodando, em 33 segundos (recolha para parar a animação)</summary>

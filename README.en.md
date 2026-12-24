@@ -11,7 +11,7 @@
 
 The AI you already use does the searching, reading and talking. PromoAudit adds investigation playbooks, exact arithmetic, evidence control and the official complaint channels. There is no server, account or tracking.
 
-[Português](README.md) · [Install guide](docs/INSTALL.en.md) · [Tutorial](docs/TUTORIAL.md) · [Commands](docs/COMMANDS.en.md) · [What was tested](docs/TESTS.en.md) · [Illustrated guides](docs/guias/README.en.md) · [Academy](docs/academia/README.en.md) · [Quest](quest/README.en.md)
+**[Open the website and play](https://gokuhayda.github.io/promoaudit-ai/)** · [Português](README.md) · [Install guide](docs/INSTALL.en.md) · [Tutorial](docs/TUTORIAL.md) · [Commands](docs/COMMANDS.en.md) · [What was tested](docs/TESTS.en.md) · [Illustrated guides](docs/guias/README.en.md) · [Academy](docs/academia/README.en.md) · [Quest](quest/README.en.md)
 
 <details open>
 <summary>See it run in 33 seconds (collapse to stop the animation)</summary>
