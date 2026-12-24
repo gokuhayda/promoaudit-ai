@@ -192,6 +192,37 @@ class Inferencia(unittest.TestCase):
             with self.assertRaises(I.ErroInferencia):
                 I.limites_da_chance(*x)
 
+    def test_ajuste_igual_a_definicao(self):
+        """Somar ou subtrair a quantidade da faixa, um passo por vez, até caber."""
+        for lo, hi in ((0, 9), (20, 29), (20, 49), (50, 56), (90, 99), (97, 99), (1, 3)):
+            n = hi - lo + 1
+            for v in range(100):
+                for aj in ("nenhum", "subtrair_ate_caber", "somar_ou_subtrair_ate_caber"):
+                    x = v
+                    while aj != "nenhum" and x > hi:
+                        x -= n
+                    while aj.startswith("somar") and x < lo:
+                        x += n
+                    c = {"faixa": [lo, hi], "ajuste": aj, "digitos": D((1, 2), (1, 1))}
+                    self.assertEqual(I._valor(c, [f"0000{v:02d}"]), x if lo <= x <= hi else None, (lo, hi, v, aj))
+
+    def test_chance_de_cada_um_contada_passo_a_passo(self):
+        from promoaudit import estatistica
+        g = random.Random(8)
+        for _ in range(60):
+            u = g.randint(3, 14)
+            xs = g.sample(range(u), g.randint(1, u))
+            for s, passos in (("superior", (1,)), ("inferior", (-1,)), ("alternado", (-1, 1))):
+                q = Counter()
+                for r in range(u):
+                    q[next((r + p * k) % u for k in range(u) for p in passos if (r + p * k) % u in xs)] += 1
+                e = estatistica.chance_do_contemplado(u, xs, s, circular=True)
+                if s != "alternado":
+                    self.assertAlmostEqual(e["menor"], min(q[x] for x in xs) / u)
+                    self.assertAlmostEqual(e["maior"]["chance"], max(q.values()) / u)
+                    self.assertAlmostEqual(e["razao_maior_menor"], max(q.values()) / min(q[x] for x in xs))
+                self.assertAlmostEqual(e["chance_media"], 1 / len(xs))
+
     def test_regra_provavel(self):
         g, certa = random.Random(9), UM([0, 99999], D((5, 1), (4, 1), (3, 1), (2, 1), (1, 1)))
         cs = []
