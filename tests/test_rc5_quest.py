@@ -197,6 +197,25 @@ class Certificado(ComPasta):
         with self.assertRaises(C.ErroCertificado):
             C.chave(self.d)
 
+    def test_forma_da_credencial(self):
+        import os
+        import stat
+        import uuid
+        k = C.chave(self.d)
+        for _ in range(40):
+            u = C._uuid()
+            self.assertEqual((str(uuid.UUID(u)), uuid.UUID(u).version, uuid.UUID(u).variant), (u, 4, uuid.RFC_4122))
+        d = C.emitir(k, "n" * 90, {**self.P, "medalhas": []}, "2030-01-02")
+        self.assertEqual(len(d["credentialSubject"]["name"]), 60)
+        self.assertEqual(d["evidence"][0]["narrative"], "nenhuma ainda")
+        i = d["issuer"]["id"]
+        self.assertEqual(d["proof"]["verificationMethod"], f"{i}#{i.removeprefix('did:key:')}")
+        self.assertEqual(C.conferir(json.dumps({**d, "credentialSubject": None}))["integro"], False)
+        self.assertEqual(C.chave(self.d), k)
+        if os.name == "posix":
+            self.assertEqual(stat.S_IMODE((self.d / ".selo/quest").stat().st_mode), 0o600)
+        self.assertIn("Refutador", C.emitir(k, "a", self.P, "2030-01-02")["evidence"][0]["narrative"])
+
     def test_jcs(self):
         self.assertEqual(C.jcs({"b": [1, True, None], "a": "é\n", "\U0001f600": 1, "\ufb33": 2}), '{"a":"é\\n","b":[1,true,null],"\U0001f600":1,"\ufb33":2}')
         with self.assertRaises(C.ErroCertificado):
