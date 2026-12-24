@@ -76,6 +76,8 @@ def distribuicao(regra, emissoes):
             usados.setdefault(d["premio"], set()).add(d["posicao"])
     if max(p for s in usados.values() for p in s) > 5:
         raise ErroFederal("a regra usa mais de cinco algarismos do bilhete")
+    if not isinstance(emissoes, (int, dict)):
+        raise ErroFederal("informe quantos bilhetes a extração tinha")
     ns = {p: (emissoes if isinstance(emissoes, int) else emissoes.get(p) or emissoes.get(str(p))) for p in usados}
     if any(not isinstance(n, int) or not 1 <= n <= 100000 for n in ns.values()):
         raise ErroFederal("a emissão deve ser de 1 a 100.000 bilhetes")

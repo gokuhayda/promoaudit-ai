@@ -205,7 +205,7 @@ def credenciais(caminho):
     q = recursos()["credenciais_c2pa"]
     if not q:
         tem = b"c2pa" in p.read_bytes()[:40 * MB]
-        return {"tem_marca_c2pa": tem, "conferida": False, "leitura": ("há dados C2PA, mas falta o programa que confere a assinatura: pip install 'promoaudit-ai[midia]' ou c2patool" if tem else "não achei credenciais: é o caso da maioria dos arquivos e não quer dizer nada")}
+        return {"tem_marca_c2pa": tem, "conferida": False, "leitura": ("há dados C2PA, mas falta o programa que confere a assinatura: pip install c2pa-python, ou o c2patool" if tem else "não achei credenciais: é o caso da maioria dos arquivos e não quer dizer nada")}
     if q == "c2pa":
         import c2pa
         try:
