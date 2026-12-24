@@ -129,8 +129,8 @@ def evento(historico, data_evento, preco_oferta, preco_anterior=None, contexto=N
     if not h:
         return {**r, "conclusao": "dados_insuficientes", "motivo": "o preço habitual registrado é zero; confira as observações"}
     ic = ic_mediana([v for _, v in base])
-    r |= {"preco_habitual": reais(h), "ic95_habitual": [reais(x) for x in ic] if ic else None, "preco_no_mes_anterior": reais(q), "alta_no_mes_anterior": _pct(q, h), "desconto_real": -_pct(p, h) if h else None,
-          "desconto_sobre_o_mes_anterior": -_pct(p, q) if q else None, "desconto_anunciado": -_pct(so_preco, de) if de else None, "preco_depois": reais(int(median(v for _, v in pos))) if len(pos) >= 3 else None}
+    r |= {"preco_habitual": reais(h), "ic95_habitual": [reais(x) for x in ic] if ic else None, "preco_no_mes_anterior": reais(q), "alta_no_mes_anterior": _pct(q, h), "desconto_real": -_pct(p, h) or 0.0,
+          "desconto_sobre_o_mes_anterior": (-_pct(p, q) or 0.0) if q else None, "desconto_anunciado": (-_pct(so_preco, de) or 0.0) if de else None, "preco_depois": reais(int(median(v for _, v in pos))) if len(pos) >= 3 else None}
     visto = sum(v >= de * .98 for _, v in base + prep) / len(base + prep) if de else None
     achados = []
     if q > h * 1.05:
