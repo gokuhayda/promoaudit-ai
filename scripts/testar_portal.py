@@ -14,9 +14,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(RAIZ), str(RAIZ / "plugin/skills/promoaudit/scripts"), str(RAIZ / "scripts")]
 from construir_portal import construir  # noqa: E402
+from promoaudit import certificado  # noqa: E402
 from tests.fabrica import promo  # noqa: E402
 
-ABAS = ["inicio", "instalar", "sorteio", "desconto", "radar", "direitos", "desafios", "arquivo", "sobre"]
+ABAS = ["inicio", "instalar", "sorteio", "desconto", "radar", "direitos", "desafios", "quest", "academia", "arquivo", "sobre"]
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -104,6 +105,32 @@ def main():
                         confere(g.locator("#lista-desafios details[open]").count() == 1 and d.locator("select").input_value() == "ambiguo", "desafio continua aberto na troca de idioma")
                         confere(g.evaluate("document.querySelector('#s-minuta button').textContent") == "Copy" and g.evaluate("document.querySelector('#s-minuta pre').textContent.includes('O número difere')"), "rascunho acompanha o idioma")
                         g.click("#idioma")
+                    if aba == "quest" and idioma == "pt-BR":
+                        g.locator("#colecao img").first.wait_for()
+                        n = g.locator("#colecao img").count()
+                        confere(n == 32, f"coleção: {n}")
+                        g.fill('#f-certificado [name="nome"]', "Ana <b>")
+                        with g.expect_download() as b1:
+                            g.click("#f-certificado button")
+                            g.locator("#s-certificado button, #s-certificado a").first.click()
+                        svg = Path(b1.value.path()).read_text(encoding="utf-8")
+                        confere(certificado.conferir(svg)["integro"], "certificado do portal confere no Python")
+                        for t2, esperado in ((svg, True), (svg.replace("Observador", "Mestre"), False)):
+                            g.evaluate("document.querySelector('#s-conferir').replaceChildren()")
+                            g.set_input_files("#arq-certificado", {"name": "c.svg", "mimeType": "image/svg+xml", "buffer": t2.encode()})
+                            g.wait_for_function("document.querySelector('#s-conferir').children.length>0")
+                            confere((g.locator("#s-conferir .alerta, #s-conferir .erro").count() == 0) == esperado, f"conferência no portal: {esperado}")
+                        g.reload()
+                        g.wait_for_selector("#painel progress")
+                        confere("100" in g.inner_text("#painel"), "percurso continua depois de recarregar")
+                        g.evaluate("(()=>{const d=JSON.parse(localStorage['pa-percurso']);d.eventos.push({tipo:'ovo',id:'OVO-02'});localStorage['pa-percurso']=JSON.stringify(d)})()")
+                        g.reload()
+                        g.wait_for_selector("#painel progress")
+                        confere("0 pontos" in g.inner_text("#painel"), "percurso adulterado não conta")
+                        g.add_script_tag(path=a.axe)
+                    if aba == "academia":
+                        confere(g.locator("#academia details").count() == 5, "cinco níveis")
+                        g.locator("#academia details summary").first.click()
                     if aba == "arquivo":
                         g.set_input_files("#arq", {"name": "a", "mimeType": "text/plain", "buffer": b"abc"})
                         g.wait_for_selector("#s-arquivo pre")

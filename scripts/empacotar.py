@@ -77,6 +77,13 @@ def travadas():
     return re.findall(r'(?m)^name = "([^"]+)"\nversion = "([^"]+)"', (P / "servidor.py.lock").read_text(encoding="utf-8"))
 
 
+def opcionais():
+    """[(nome, versão)] dos extras de mídia e fala, só o que o servidor já não traz."""
+    ja = {n for n, _ in travadas()}
+    ls = [l.split("==") for l in (RAIZ / "scripts/opcionais.txt").read_text(encoding="utf-8").splitlines() if "==" in l]
+    return [(n, v) for n, v in ls if n not in ja]
+
+
 def skill_unica():
     """Uma skill só, com as demais como referência e o motor junto. Para agentes que aceitam skill e não plugin."""
     s = {f"promoaudit/{k}": v for k, v in coletar(["scripts"], base=P / "skills/promoaudit").items() if not k.endswith("mcp_servidor.py")}
@@ -109,7 +116,7 @@ def mcpb():
 
 def sbom(saida):
     lic = json.loads((RAIZ / "scripts/licencas.json").read_text(encoding="utf-8"))
-    comp = [{"type": "library", "name": n, "version": v, "scope": "optional", "purl": f"pkg:pypi/{n}@{v}", **({"licenses": [{"expression": lic[n]}]} if n in lic else {"properties": [{"name": "promoaudit:licenca", "value": "não conferida: só entra em outro sistema"}]})} for n, v in travadas()]
+    comp = [{"type": "library", "name": n, "version": v, "scope": "optional", "purl": f"pkg:pypi/{n}@{v}", **({"licenses": [{"expression": lic[n]}]} if n in lic else {"properties": [{"name": "promoaudit:licenca", "value": "não conferida: só entra em outro sistema"}, *extra]} if extra or n not in lic else {})} for n, v, extra in [(n, v, []) for n, v in travadas()] + [(n, v, [{"name": "promoaudit:extra", "value": "midia ou fala"}]) for n, v in opcionais()]]
     d = {"bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1, "metadata": {"component": {"type": "application", "name": "promoaudit-ai", "version": V, "licenses": [{"license": {"id": "MIT"}}]}}, "components": comp}
     (saida / "sbom.cdx.json").write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

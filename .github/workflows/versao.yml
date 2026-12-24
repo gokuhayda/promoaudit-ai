@@ -1,0 +1,32 @@
+# Só roda quando o mantenedor aciona à mão. Monta e atesta os arquivos; quem cria a versão pública é ele, na página do GitHub.
+name: versao
+on:
+  workflow_dispatch:
+    inputs:
+      confirmo:
+        description: Escreva ATESTAR para montar os arquivos e assinar a origem deles
+        required: true
+permissions:
+  contents: read
+jobs:
+  montar:
+    if: inputs.confirmo == 'ATESTAR'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.13" }
+      - run: python -m unittest discover -s tests -t .
+      - run: python scripts/gate_publicacao.py --modo ci
+      - run: |
+          python -m pip install build
+          python scripts/empacotar.py
+      - uses: actions/attest-build-provenance@96278af6caaf10aea03fd8d33a09a777ca52d62f # v3.2.0
+        with: { subject-path: "dist/release/*" }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: versao, path: dist/release, if-no-files-found: error }

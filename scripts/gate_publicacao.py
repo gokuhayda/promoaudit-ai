@@ -10,6 +10,7 @@ import argparse
 import base64
 import binascii
 import gzip
+import hashlib
 import html
 import io
 import json
@@ -18,6 +19,7 @@ import struct
 import subprocess
 import sys
 import tarfile
+import tempfile
 import unicodedata
 import urllib.parse
 import zipfile
@@ -73,7 +75,8 @@ def carregar_termos(arq):
 
 
 class Gate:
-    def __init__(self, termos, release):
+    def __init__(self, termos, release, ocr=False):
+        self.ocr, self.imagens = ocr, {}
         self.termos, self.release, self.achados, self.vistos, self.lidos = termos, release, [], set(), 0
 
     def erro(self, onde, o_que):
@@ -146,6 +149,15 @@ class Gate:
             self.gz(onde, b, prof)
         elif b[:8] == b"\x89PNG\r\n\x1a\n":
             self.png(onde, b)
+            self.figura(onde, b, ".png")
+        elif b[:6] == b"GIF89a":
+            self.gif(onde, b)
+            self.figura(onde, b, ".gif")
+        elif b[:4] == b"\x1a\x45\xdf\xa3" and nome.endswith(".webm"):
+            self.texto(onde, "".join(m.decode("latin-1") + "\n" for m in re.findall(rb"[\x20-\x7e\xa0-\xff]{4,}", b[:4000] + b[-4000:])))
+            if b"\x12\x54\xc3\x67" in b[-4000:] and re.search(rb"(?i)title|artist|comment|location", b[-4000:]):
+                self.erro(onde, "vídeo com metadado")
+            self.figura(onde, b, ".webm")
         elif nome.endswith(".ico"):
             self.texto(onde, b.decode("latin-1"))
         elif len(b) > 262 and b[257:262] == b"ustar":
@@ -245,6 +257,54 @@ class Gate:
         if p != len(b):
             self.erro(onde, "dados sobrando no fim da imagem")
 
+    def gif(self, onde, b):
+        """Anda bloco a bloco: comentário, aplicativo desconhecido ou sobra depois do fim não passam."""
+        try:
+            p = 13 + (3 * 2 ** ((b[10] & 7) + 1) if b[10] & 128 else 0)
+
+            def sub(p):
+                d = b""
+                while b[p]:
+                    d += b[p + 1:p + 1 + b[p]]
+                    p += b[p] + 1
+                return p + 1, d
+            while b[p] != 0x3b:
+                if b[p] == 0x21:
+                    tipo = b[p + 1]
+                    p, d = sub(p + 2)
+                    if tipo == 0xfe or tipo == 0x01 or tipo == 0xff and not d.startswith(b"NETSCAPE2.0"):
+                        self.erro(onde, "animação com comentário ou bloco não previsto")
+                        self.texto(onde, d.decode("latin-1"))
+                elif b[p] == 0x2c:
+                    p += 10 + (3 * 2 ** ((b[p + 9] & 7) + 1) if b[p + 9] & 128 else 0)
+                    p, _ = sub(p + 1)
+                else:
+                    return self.erro(onde, "animação ilegível")
+            if p + 1 != len(b):
+                self.erro(onde, "dados sobrando no fim da animação")
+        except IndexError:
+            self.erro(onde, "animação ilegível")
+
+    def figura(self, onde, b, tipo):
+        """Lê o texto que aparece na imagem e o confere como qualquer outro. Animação: um quadro a cada dois segundos."""
+        if not self.ocr:
+            return
+        h = hashlib.sha256(b).hexdigest()
+        if h not in self.imagens:
+            with tempfile.TemporaryDirectory() as t:
+                a = Path(t) / ("a" + tipo)
+                a.write_bytes(b)
+                if tipo != ".png":
+                    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(a), "-vf", "fps=1/2", str(Path(t) / "q%03d.png")], check=True, timeout=300)
+                qs = [a] if tipo == ".png" else sorted(Path(t).glob("q*.png"))
+                if not qs:
+                    raise ValueError(f"não consegui tirar quadros de {onde}")
+                self.imagens[h] = "\n".join(subprocess.run(["tesseract", str(q), "stdout", "-l", "por+eng", "--psm", "11"], capture_output=True, check=True, timeout=300).stdout.decode("utf-8", "replace") for q in qs)
+        x = self.imagens[h]
+        self.texto(f"{onde} (texto na imagem)", x)
+        if CPF.search(x):
+            self.erro(onde, "número com formato de CPF na imagem")
+
     def arvore(self, raiz):
         for p in sorted(raiz.rglob("*")):
             r = p.relative_to(raiz)
@@ -293,6 +353,7 @@ def main(argv=None):
     p.add_argument("--modo", choices=["ci", "release"], required=True)
     p.add_argument("--embargo")
     p.add_argument("--raiz", default=str(RAIZ))
+    p.add_argument("--ocr", action="store_true", help="lê também o texto das imagens (precisa de Tesseract e FFmpeg)")
     p.add_argument("--json", action="store_true")
     p.add_argument("artefatos", nargs="*")
     a = p.parse_args(argv)
@@ -307,7 +368,7 @@ def main(argv=None):
         else:
             termos = []
             faltou.append("termos embargados (sem lista privada)")
-        g = Gate(termos, a.modo == "release")
+        g = Gate(termos, a.modo == "release", a.ocr)
         g.arvore(raiz)
         licencas(g, raiz)
         n = None
@@ -324,7 +385,7 @@ def main(argv=None):
     except Exception as e:  # fail-closed: qualquer falha bloqueia
         print(f"BLOQUEADO: {type(e).__name__}: {e}")
         return 2
-    r = {"modo": a.modo, "aprovado": not g.achados, "achados": g.achados, "nao_conferido": faltou + ["texto dentro de imagem (sem OCR)"], "termos": len(termos), "objetos_git": n, "artefatos": [Path(x).name for x in a.artefatos],
+    r = {"modo": a.modo, "aprovado": not g.achados, "achados": g.achados, "nao_conferido": faltou + ([] if a.ocr else ["texto dentro de imagem (rode com --ocr)"]), "termos": len(termos), "objetos_git": n, "artefatos": [Path(x).name for x in a.artefatos],
          "nota": "Aprovação técnica. Publicar ainda depende de autorização humana."}
     print(json.dumps(r, ensure_ascii=False, indent=2) if a.json else "\n".join(["APROVADO" if r["aprovado"] else "BLOQUEADO", *g.achados, *(f"não conferido: {x}" for x in r["nao_conferido"]), r["nota"]]))
     return 0 if r["aprovado"] else 1

@@ -1,0 +1,18 @@
+# Confere, sem segredo e sem gravar nada, os arquivos do mural voluntário e as contribuições.
+name: mural
+on:
+  pull_request:
+    paths: ["submissions/**", "quest/**", "plugin/skills/promoaudit/scripts/promoaudit/dados/quest.json"]
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.13" }
+      - run: python scripts/validar_mural.py
+      - run: python -m harness.quest validar
+      - run: python -m unittest tests.test_rc5_quest tests.test_quest

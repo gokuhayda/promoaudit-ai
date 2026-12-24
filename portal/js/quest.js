@@ -113,7 +113,7 @@
       por("#academia-niveis", ...Q.academia.map(a => {
         const d = el("details", null, { "data-id": a.nivel }), s = el("summary", `${a.nivel}. ${t(a.titulo, a.en)}` + (r.feitos.academia.has(a.nivel) ? t(" (concluído)", " (done)") : "")); if (abertos.has(a.nivel)) d.open = true;
         const c = el("dl"); t(a.conceitos, a.conceitos_en).forEach(([k, v]) => c.append(el("dt", k), el("dd", v)));
-        d.append(s, el("p", t(a.objetivo, a.objetivo_en)), c, el("h3", t("Exercício", "Exercise")), el("p", t(a.exercicio, a.exercicio_en)), questao(a.bloco, () => marcar(Q, "academia", a.nivel), t(a.dica, a.dica_en)), el("p", t("Para pensar: ", "Think about it: ") + t(a.reflita, a.reflita_en), { class: "nota" })); return d;
+        d.append(s, el("p", t(a.objetivo, a.objetivo_en)), c, el("h2", t("Exercício", "Exercise"), { class: "menor" }), el("p", t(a.exercicio, a.exercicio_en)), questao(a.bloco, () => marcar(Q, "academia", a.nivel), t(a.dica, a.dica_en)), el("p", t("Para pensar: ", "Think about it: ") + t(a.reflita, a.reflita_en), { class: "nota" })); return d;
       }));
     }
     function ovos() {

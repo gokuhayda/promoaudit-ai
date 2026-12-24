@@ -4,6 +4,7 @@ import contextlib
 import gzip
 import importlib.util
 import io
+import shutil
 import struct
 import subprocess
 import tarfile
@@ -167,6 +168,37 @@ class Gate(unittest.TestCase):
         self.git("commit", "-qm", "dois")
         (self.r / "b.md").unlink()
         self.assertEqual(self.rodar("--modo", "ci", "--embargo", str(self.e))[0], 1)
+
+
+
+class ImagensRC5(unittest.TestCase):
+    def test_gif(self):
+        G = gate
+        b = (RAIZ / "marca/demo/demo-pt.gif").read_bytes()
+
+        def achados(x):
+            g = G.Gate([(1, "segredoinventado")], False)
+            g.dados("a.gif", x)
+            return g.achados
+        self.assertEqual(achados(b), [])
+        com = b[:-1] + b"\x21\xfe\x10segredo inventad\x01o\x00;"
+        self.assertTrue(any("comentário" in a for a in achados(com)) and any("embargado" in a for a in achados(com)))
+        self.assertTrue(any("sobrando" in a for a in achados(b + b"x")))
+        self.assertTrue(any("ilegível" in a for a in achados(b[:-1])))
+
+    @unittest.skipUnless(shutil.which("tesseract") and importlib.util.find_spec("PIL"), "sem leitor de imagem")
+    def test_texto_dentro_da_imagem(self):
+        import io
+        from PIL import Image, ImageDraw, ImageFont
+        G = gate
+        i = Image.new("RGB", (900, 120), "white")
+        ImageDraw.Draw(i).text((20, 30), "Segredo Inventado", fill="black", font=ImageFont.load_default(56))
+        s = io.BytesIO()
+        i.save(s, "PNG")
+        for ocr, n in ((False, 0), (True, 1)):
+            g = G.Gate([(1, "segredoinventado")], False, ocr)
+            g.dados("a.png", s.getvalue())
+            self.assertEqual(len(g.achados), n, g.achados)
 
 
 if __name__ == "__main__":
