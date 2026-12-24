@@ -1,6 +1,6 @@
 # Mudanças
 
-## 1.0.0 (em preparação)
+## 1.0.0, 24/12/2026
 
 Última versão do desenvolvimento planejado. Nenhuma função nova: correções, documentos e apresentação.
 

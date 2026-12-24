@@ -17,13 +17,13 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0. Os testes
 | A11 | Segurança | `rede.py`, `documentos.py`, `comandos.py` | `test_seguranca`, `test_mcp` | PASSA |
 | A12 | Material reservado não sai | `scripts/gate_publicacao.py` | `test_gate` | PASSA |
 | A13 | Desafios: metade regular, sem entregar a resposta | `desafios.py`, `quest.py`, `portal/` | `test_quest`, `scripts/testar_portal.py` | PASSA |
-| A14 | Site sem conta, acessível e leve | `portal/` | `test_portal`, `scripts/testar_portal.py` | PASSA localmente; não publicado |
+| A14 | Site sem conta, acessível e leve | `portal/` | `test_portal`, `scripts/testar_portal.py` | PASSA |
 | A15 | Distribuição que instala do zero | `scripts/empacotar.py` | `scripts/testar_artefatos.py` | PASSA |
 | A16 | Piloto com protocolo congelado | `specs/PILOTO.md`, `specs/BENCHMARK_V2.md`, `harness/benchmark*.py` | `test_benchmark`, `test_benchmark_v2` | PARCIAL: V1 executada por auditoria externa, **meta não atingida**; V2 parou no piloto, pela regra registrada; V3 arquivada sem execução; casos reais não coletados. **Não impede a publicação**, por decisão do titular em 24/12/2026: o projeto não afirma ganho |
 | A17 | Contribuição não muda o critério que a avalia | `GOVERNANCE.md`, `.github/CODEOWNERS`, `lab/` | inspeção | PARCIAL: a trava depende de ativar a proteção no GitHub |
 | A18 | Rascunho de denúncia sem envio | `juridico.py`, `dados/minutas/` | `test_divulgacao` | PASSA |
-| A19 | Identidade e README nos dois idiomas | `marca/`, `README.md`, `README.en.md` | `test_plugin` | PASSA; endereços valem depois da publicação |
-| A20 | Auditoria separada e autorização humana | `docs/TESTES.md` | auditoria por agente independente | PARCIAL: rc.2 a rc.4 e a candidata 1.0.0 auditadas no Antigravity, corrigidas e com as últimas correções confirmadas no commit `6e90ada`. Falta a autorização do mantenedor |
+| A19 | Identidade e README nos dois idiomas | `marca/`, `README.md`, `README.en.md` | `test_plugin` | PASSA |
+| A20 | Auditoria separada e autorização humana | `docs/TESTES.md` | auditoria por agente independente | PASSA: rc.2 a rc.4 e a candidata 1.0.0 auditadas no Antigravity, corrigidas e com as últimas correções confirmadas no commit `6e90ada`. Publicação autorizada pelo mantenedor em 24/12/2026 |
 | A21 | Divulgação responsável (bloqueia o lançamento) | `linguagem.py`, `divulgacao.py`, `comandos.py`, `docs/politicas/` | `test_linguagem`, `test_divulgacao`, `test_correspondencia`, `test_rc5_seguranca` | PASSA: os contornos achados na rc.4 e na 1.0.0 estão fechados, em teste e confirmados por auditoria externa. A barreira continua sendo lista de padrões, com leitura humana no fim |
 | C1 | Cupons e ofertas | `ofertas.py` | `test_ofertas` | PASSA |
 | C2 | Lógica de descontos | `logica_comercial.py` | `test_logica_comercial` | PASSA |
