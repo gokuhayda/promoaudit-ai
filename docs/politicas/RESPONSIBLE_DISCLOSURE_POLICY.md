@@ -1,5 +1,7 @@
 # Política de divulgação responsável
 
+[English](POLICIES.en.md)
+
 Vale para o plugin, o site, os relatórios e quem contribui. Não foi revisada por advogado.
 
 ## Avisos

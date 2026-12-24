@@ -1,5 +1,7 @@
 # O que foi testado
 
+[Summary in English](TESTS.en.md)
+
 Versão 1.0.0-rc.5, em 24/12/2026, Linux. Para refazer, use os comandos de cada linha.
 
 | O quê | Resultado | Como refazer |
@@ -17,7 +19,7 @@ Versão 1.0.0-rc.5, em 24/12/2026, Linux. Para refazer, use os comandos de cada 
 | Correspondência | Rascunho, aprovação em cliente MCP real, envio SMTP a um servidor deste computador, leitura de volta e registro | `tests/test_correspondencia.py` |
 | Benchmark V1, 120 casos, por auditoria externa | 118 acertos sem o plugin, 120 com ele; p = 0,50. **Meta não atingida** | [protocolo](../specs/BENCHMARK.md) |
 | Benchmark V2, piloto por auditoria externa | A IA sozinha acertou 180 de 180. Fácil demais: **parou no piloto, como registrado antes** | [protocolo](../specs/BENCHMARK_V2.md) |
-| Benchmark V3, 168 tarefas, sete famílias | Proposta. **Não congelada e não executada** | [protocolo](../specs/BENCHMARK_V3.md) |
+| Benchmark V3, 168 tarefas, sete famílias | **Arquivada, sem execução**, por decisão do titular. O projeto não afirma que o plugin melhora a resposta da IA | [protocolo](../specs/BENCHMARK_V3.md) |
 | Resultados de fronteira guardados | 662 entradas, iguais em cinco versões do Python. Avisa que a conta mudou; não prova que estava certa | `tests/test_congelado.py` |
 | Emissão da Loteria Federal | Conferida bilhete a bilhete em 440 regras sorteadas | `tests/test_rc5_motor.py` |
 | Laboratório estatístico | Diferença de até 2,5e-13 para o SciPy | `tests/test_rc5_motor.py` |

@@ -1,0 +1,112 @@
+descobrir|Searches the official register (SCPC) for promotions and stores them locally
+buscar|Searches the local base, without using the network
+historico|One promoter's promotions over time
+comparar|Compares promoters using SCPC data
+monitorar|Queries the source again and shows only what changed. Runs when you ask
+aditamentos|Changes seen in a promotion's registration
+tendencias|Yearly evolution, with a trend test when there are enough periods
+carteira|Promotions you follow: upcoming dates, changes in the register and days with no regular draw
+proximos-sorteios|Draws still to come, soonest first
+anomalias|Exact inconsistencies in the register itself, such as sums and dates
+dataset|Exports the local base, filtered
+mapa|How many promotions reach each state
+mercado|Summary by type, status, value and promoter
+regulamento|Reads rules in PDF, HTML or text, or a transcript in SRT or VTT, and shows where each topic appears
+metadados|Dates, software and revisions stored in a PDF, photo or video. A hint only: metadata gets lost and altered
+comparar-regulamentos|Shows what changed between two versions of the rules, item by item
+cronologia|Orders the promotion's dates and points out sequences that do not fit
+calcular|Works out the reference number from the declared rule
+conferir-numeros|Checks your lucky numbers. Stores nothing
+meus-numeros|Local vault: keeps your numbers and receipts, checks them and works out your chance. Nothing leaves this computer
+midia|Reads photos, scanned PDFs, audio and video with programs on your computer; nothing is sent
+contradicoes|Compares what the video, the ad, the rules and the cart say about the same point
+condicoes-necessarias|What would have to be true for the rule to lead to the published number, and which documents show it
+cenarios|Matrix of hypotheses that can coexist, with condition, counter-evidence and the document that decides
+documentos-necessarios|What to ask for, cheapest first, and what each document decides
+equidade|Chance of each number in a given distribution: attraction regions, concentration, Gini, entropy
+emissao|What the number of tickets in the draw does to the rule: numbers that never come out and unequal chances, computed exactly
+hipoteses-rivais|Sets hypotheses side by side: what each piece of evidence separates, how much the conclusion moves with your assumptions and which evidence it depends on
+proximo-documento|Which document to ask for first: expected information, in bits, per cost
+regra-provavel|Searches nearby readings of the rule for those that reproduce the results of several draws
+laboratorio|Tests, intervals, simulation, power and bounds without the missing data
+sensibilidade|How concentration changes with the quantity handed out in sequence
+contraevidencias|What the stored official register shows against a suspicion
+estatistica|Tests with explicit hypotheses
+investigar|Runs the investigation: says what to look for next and records what was found
+hipoteses|Shows the hypotheses and what decides each one
+refutar|Lists what still has to be tried to overturn the conclusion
+verificar|Checks an answer: form, coherence and the calculation redone
+relatorio|Writes a report with facts, calculation, hypotheses and gaps
+evidencia-minima|The cheapest request that decides each hypothesis, and what incomplete data already allows you to conclude
+defesa|Builds the best regular explanation still standing, including a mistake by the auditor, and what would overturn it
+leituras|Compares readings of an ambiguous rule and says whether the difference changes the result
+fontes-independentes|Groups sources that repeat the same origin and counts how many supports remain
+ao-longo-do-tempo|Compares promotions already examined: changes in mechanism and recurrence, regular ones included
+versoes-arquivadas|Lists old versions of a page on the Internet Archive, separated by content
+evidencias|Creates or checks a SHA-256 manifest
+certificar|Stamps the hash on OpenTimestamps or upgrades a proof (optional; uses the network)
+validar-prova|Checks an .ots proof
+dossie|Builds report, calculation memo, scenarios, matrix, charts, texts, a program that redoes the maths and a manifest. Does not send
+prontidao-protocolo|Checks text and attachments before you file: portal limits, mentions with no attachment, duplicates, gaps
+juridico|General legal information on a topic
+legislacao|Rules in the register, filtered by date
+direitos|Rights of people who take part, with the legal rule
+jurisprudencia|Decisions checked at an official source. The program cites none outside this list
+denuncia|Points to the right channel for each kind of finding; not every finding is a complaint
+canais-oficiais|All official channels, with their remit and address
+falabr|Draft for Fala.BR, the federal ombudsman. Does not send
+lai|Draft of a freedom of information request. Does not send
+procon|Draft of a complaint to Procon, the consumer agency. Does not send
+notificacao|Draft asking the company to act. Does not send
+esclarecimento|Draft asking the promoter for clarification. Does not send
+prazos|Estimates reply deadlines
+assistencia|Where to find real legal help
+caso-administrativo|Follows a filing: protocol number, deadlines, requests, receipts, reply and follow-up. Does not query or send
+correspondencia|Formal message to a company or agency: checks the address, drafts, asks for your approval and records the proof. Your own e-mail sends it, not PromoAudit
+cupom|Public coupons recorded for a company
+descontos|Coupons on record and prize promotions of the company
+testar-cupom|Checks a known coupon against the declared rules. Does not try it in the shop
+economizar|Finds the cheapest allowed combination
+combinar-cupons|Says which coupons can be used together
+auditar-preco|Compares the advertised "was" price with the one charged before the offer
+auditar-checkout|Redoes the cart and points out what does not add up
+falhas-promocionais|Inconsistencies in the offer's rules, or the rule that explains the discounts seen
+comparar-ofertas|Ranks offers by effective cost per unit
+historico-precos|Stores observed prices and analyses how they moved
+desconto-real|Compares the advertised discount with the real saving
+blackfriday|Compares the event's offer with the price before it
+fake-promocao|Says what to gather and how to check each kind of advertising claim
+padroes-comerciais|Reads pages you saved and points out pre-ticked options, costs that only show up at the end, repeated urgency and scarcity
+fake-urgencia|Sees whether the offer's countdown restarts
+fake-estoque|Sees whether the "last units" claim changes over time
+monitorar-preco|Records today's price and compares it with the previous one and your target. Runs when you ask
+melhor-momento|Months that were repeatedly cheaper, if there is enough history
+auditar-loja|Brings together checks already made on a shop, regular ones included
+fake-preco|Sees whether the "was" price was ever charged (same maths as audit-price)
+simular-checkout|Works out the expected cart under a policy, in a local simulation
+validar-desconto|Compares the total charged with the one expected under the policy
+vulnerabilidades-cupons|Looks for flaws in discount logic, in a local simulation
+contraexemplo-cupom|Smallest counterexample for a property
+auditar-cupom|Brings together rule inconsistencies and counterexamples from the simulation
+fuzz-cupons|Generates test vectors for the company to run in its own environment, or checks the results. Connects to no system
+reportar-vulnerabilidade|Private report to the company. Does not send
+divulgacao-responsavel|Policy and steps before you publish
+validar-evidencias|Checks type, source, date and hash of each piece of evidence, and the legal citations
+classificar-achado|Says the highest level the evidence supports
+contraditorio|Prepares the request for the company's side. Does not send
+compartilhar-descoberta|Checks and builds a bilingual draft. Does not publish
+calibrar|Points out sentences stronger than the evidence supports
+preauditoria|Looks for gaps in the rules before they are published
+compliance|Same list, for the promoter's own routine
+conformidade|Same list, for people reviewing someone else's promotion
+jornalismo|Reporting checklist that includes the other side
+descoberta|Says whether a finding is new, an independent reproduction or a refutation, and records it only on this computer
+desafio|Challenges with made-up promotions
+conquistas|Your progress, stored only on this computer
+quest|PromoAudit Quest: trail, eggs, medals, certificate and voluntary wall. All stored only here
+aprender|Five-level academy: read, compare, compute, conclude and refute
+benchmark|Generates new cases to measure an AI, or marks its answers
+contribuir|Checks an answer before you send it to the project
+explorar|Possible new uses, with benefit, cost, risk and test
+status|Version, folder, local base and installed extras
+ajuda|Lists the commands or explains one

@@ -183,6 +183,6 @@ class Protocolo(unittest.TestCase):
         t = (Path(__file__).resolve().parent.parent / "specs/BENCHMARK_V3.md").read_text(encoding="utf-8")
         for f in B.FAMILIAS:
             self.assertIn(f"`{f}`", t)
-        self.assertIn("proposta", t[:200])
+        self.assertIn("sem execução", t[:200])  # arquivado por decisão do titular
         self.assertIn("40% e 75%", t)
         self.assertEqual(B.JANELA, (.4, .75))

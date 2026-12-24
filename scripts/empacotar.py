@@ -101,6 +101,7 @@ def skill_unica():
 def so_skills():
     """Plugin sem servidor, com uma skill que leva o motor: é o que o portal da OpenAI aceita sem servidor remoto."""
     m = json.loads((P / "plugin.json").read_text(encoding="utf-8"))
+    m["extensions"]["com.openai"]["interface"] |= {"logo": "./assets/icon.png", "composerIcon": "./assets/icon.png"}  # o portal exige ícone
     return {"plugin.json": (json.dumps(m, ensure_ascii=False, indent=2) + "\n").encode(), "LICENSE": (RAIZ / "LICENSE").read_bytes(), "README.md": (P / "README.md").read_bytes(), "assets/icon.png": (P / ".claude-plugin/icon.png").read_bytes()} | {f"skills/{k}": v for k, v in skill_unica().items()}
 
 

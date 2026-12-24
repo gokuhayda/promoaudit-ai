@@ -1,5 +1,13 @@
 # Mudanças
 
+## 1.0.0 (em preparação)
+
+Última versão do desenvolvimento planejado. O motor é o da rc.5; entram as correções da reauditoria.
+
+- Políticas, resumo dos testes e lista de comandos em inglês.
+- O pacote do ChatGPT declara o ícone, exigido pelo portal, e ganhou o passo a passo para testar no aplicativo antes de publicar.
+- A Benchmark V3 foi arquivada sem execução. Provar ganho para a IA deixou de ser condição para publicar, e nada aqui afirma esse ganho.
+
 ## 1.0.0-rc.5
 
 Responde à reauditoria externa da rc.4 e devolve ao produto o que tinha ficado de fora.

@@ -1,5 +1,7 @@
 # Comandos
 
+[English](COMMANDS.en.md)
+
 São 112, em português e inglês. No agente, você não precisa deles: peça com as suas palavras. No terminal: `python3 -m promoaudit COMANDO --help`.
 
 Este arquivo é gerado por `scripts/gerar_docs.py`.

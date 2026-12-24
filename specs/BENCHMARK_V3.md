@@ -1,6 +1,6 @@
 # Benchmark V3: protocolo proposto
 
-**Situação: proposta de 24/12/2026. Nada foi executado nem congelado.** O piloto e a confirmação só começam depois do aval do titular. Depois de congelado, mudar tarefa, critério, meta ou análise cria a V4.
+**Situação: arquivado em 24/12/2026, sem execução.** O titular decidiu não rodar o piloto nem a confirmação, e a comprovação de ganho não é condição para publicar. O texto fica como estava para quem quiser retomar. Se um dia for retomado, piloto e confirmação só começam com aval do titular. Depois de congelado, mudar tarefa, critério, meta ou análise cria a V4.
 
 ## De onde vem
 

@@ -1,6 +1,6 @@
 # Instalar em cada IA
 
-[English](INSTALL.en.md) · [Guias com imagens](guias/LEIA.md)
+[English](INSTALL.en.md) · [Guias com imagens](guias/LEIA.md) · [Testar no aplicativo](HOMOLOGAR.md)
 
 O plugin fica na pasta `plugin/`. O resto do repositório (testes, site, laboratório) não é instalado. Baixe os arquivos prontos na página de versões e confira o hash em `SHA256SUMS`.
 
@@ -53,9 +53,15 @@ O pacote `.mcpb` do Claude Desktop não é distribuído: o diretório da Anthrop
 
 ## ChatGPT
 
-O ChatGPT só aceita servidor local de parceiros aprovados pela OpenAI. Duas saídas:
+O ChatGPT só aceita servidor local de parceiros aprovados pela OpenAI, então ali vai só a skill, com o motor dentro.
 
-- **Se a sua conta aceita skills ou plugins próprios**, envie `promoaudit-skill-*.zip`.
+- **No aplicativo do computador**, como plugin local: descompacte `promoaudit-openai-skills-*.zip` (gerado por `python scripts/empacotar.py` em `dist/candidatos`, fora da versão até ser homologado) em `~/.codex/plugins/promoaudit`, crie `~/.agents/plugins/marketplace.json` com o conteúdo abaixo, reinicie o aplicativo e instale pela tela de plugins.
+
+```json
+{"name": "meus-plugins", "plugins": [{"name": "promoaudit", "source": {"source": "local", "path": "./.codex/plugins/promoaudit"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Research"}]}
+```
+
+- **Se a sua conta aceita skill própria**, envie `promoaudit-skill-*.zip`.
 - **Em um projeto ou GPT próprio**, cole o texto de [`prompts/INSTRUCOES_CHAT.md`](../prompts/INSTRUCOES_CHAT.md) nas instruções e anexe o mesmo zip, para a análise de dados rodar o motor.
 
 ## Antigravity

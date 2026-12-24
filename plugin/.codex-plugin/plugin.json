@@ -32,6 +32,8 @@
     "defaultPrompt": [
       "Confira se este sorteio seguiu o regulamento",
       "Essa Black Friday é de verdade?"
-    ]
+    ],
+    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./.claude-plugin/icon.png"
   }
 }

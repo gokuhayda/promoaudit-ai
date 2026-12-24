@@ -19,7 +19,7 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0-rc.5. Os t
 | A13 | Desafios: metade regular, sem entregar a resposta | `desafios.py`, `quest.py`, `portal/` | `test_quest`, `scripts/testar_portal.py` | PASSA |
 | A14 | Site sem conta, acessível e leve | `portal/` | `test_portal`, `scripts/testar_portal.py` | PASSA localmente; não publicado |
 | A15 | Distribuição que instala do zero | `scripts/empacotar.py` | `scripts/testar_artefatos.py` | PASSA |
-| A16 | Piloto com protocolo congelado | `specs/PILOTO.md`, `specs/BENCHMARK_V2.md`, `harness/benchmark*.py` | `test_benchmark`, `test_benchmark_v2` | PARCIAL: V1 executada por auditoria externa, **meta não atingida**; V2 parou no piloto, pela regra registrada; V3 proposta; casos reais não coletados |
+| A16 | Piloto com protocolo congelado | `specs/PILOTO.md`, `specs/BENCHMARK_V2.md`, `harness/benchmark*.py` | `test_benchmark`, `test_benchmark_v2` | PARCIAL: V1 executada por auditoria externa, **meta não atingida**; V2 parou no piloto, pela regra registrada; V3 arquivada sem execução; casos reais não coletados. **Não impede a publicação**, por decisão do titular em 24/12/2026: o projeto não afirma ganho |
 | A17 | Contribuição não muda o critério que a avalia | `GOVERNANCE.md`, `.github/CODEOWNERS`, `lab/` | inspeção | PARCIAL: a trava depende de ativar a proteção no GitHub |
 | A18 | Rascunho de denúncia sem envio | `juridico.py`, `dados/minutas/` | `test_divulgacao` | PASSA |
 | A19 | Identidade e README nos dois idiomas | `marca/`, `README.md`, `README.en.md` | `test_plugin` | PASSA; endereços valem depois da publicação |

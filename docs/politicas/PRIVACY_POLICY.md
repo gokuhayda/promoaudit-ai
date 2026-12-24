@@ -1,5 +1,7 @@
 # Política de privacidade
 
+[English](POLICIES.en.md)
+
 Vale para o plugin, a linha de comando e o portal do PromoAudit AI. Última mudança: 24/12/2026.
 
 **Quem responde:** Éric G. R. Sena, mantenedor. Contato: [página do projeto](https://github.com/gokuhayda/promoaudit-ai).

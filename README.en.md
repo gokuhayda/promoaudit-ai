@@ -11,7 +11,7 @@
 
 The AI you already use does the searching, reading and talking. PromoAudit adds investigation playbooks, exact arithmetic, evidence control and the official complaint channels. There is no server, account or tracking.
 
-[Português](README.md) · [Install guide](docs/INSTALL.en.md) · [Tutorial](docs/TUTORIAL.md) · [What was tested](docs/TESTES.md) (in Portuguese) · [Illustrated guides](docs/guias/README.en.md) · [Academy](docs/academia/README.en.md) · [Quest](quest/README.en.md)
+[Português](README.md) · [Install guide](docs/INSTALL.en.md) · [Tutorial](docs/TUTORIAL.md) · [Commands](docs/COMMANDS.en.md) · [What was tested](docs/TESTS.en.md) · [Illustrated guides](docs/guias/README.en.md) · [Academy](docs/academia/README.en.md) · [Quest](quest/README.en.md)
 
 <details open>
 <summary>See it run in 33 seconds (collapse to stop the animation)</summary>
@@ -87,7 +87,7 @@ A difference does not prove wrongdoing, and a match does not prove everything we
 - Possible irregularities should be taken to the competent authorities.
 - No complaint or accusation is ever published automatically.
 
-Read the [responsible disclosure policy](docs/politicas/RESPONSIBLE_DISCLOSURE_POLICY.md).
+Read the [responsible disclosure policy](docs/politicas/POLICIES.en.md#responsible-disclosure) and the [privacy policy](docs/politicas/POLICIES.en.md#privacy).
 
 ## Learn by playing
 
@@ -99,7 +99,7 @@ Read the [responsible disclosure policy](docs/politicas/RESPONSIBLE_DISCLOSURE_P
 
 You don't need a fork to use it. To contribute, fork it, try an idea in [`lab/`](lab/LEIA.md) and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
 
-Most documentation is in Portuguese, like the source documents. The website works in both languages.
+Everything needed to use it is in English. Internal specifications and the program's own messages are in Portuguese, like the source documents. The website works in both languages.
 
 Created and maintained by Éric G. R. Sena ([GitHub](https://github.com/gokuhayda)). MIT licence for code and original text.
 

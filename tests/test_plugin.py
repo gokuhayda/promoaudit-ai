@@ -67,6 +67,7 @@ class Plugin(unittest.TestCase):
         sys.path.insert(0, str(RAIZ / "scripts"))
         import gerar_docs
         self.assertEqual(ler("docs/COMANDOS.md"), gerar_docs.texto())
+        self.assertEqual(ler("docs/COMMANDS.en.md"), gerar_docs.text())
         for p in RAIZ.rglob("*.md"):
             if {"dist", "node_modules", ".git"} & set(p.parts):
                 continue
