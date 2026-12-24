@@ -30,4 +30,4 @@ No false alarm in 500 made-up cases gives an upper limit of 0.8% **for cases lik
 | An Open Badges validator site | Checked against the official schema, not on a site |
 | Screen reader with a person; lawyer's review | Not done |
 
-Versions rc.2 to rc.4 and the 1.0.0 candidate were audited from outside. The last audit found no calculation error, seven defects that blocked publication and nine common ones. All sixteen were fixed and turned into tests; **outside confirmation of the fixes is still pending**.
+Versions rc.2 to rc.4 and the 1.0.0 candidate were audited from outside. The last audit found no calculation error, seven defects that blocked publication and nine common ones. All sixteen were fixed and turned into tests; the outside auditor **confirmed every one of them** on commit `6e90ada`, on 24 December 2026, and found no new blocking defect. It did not run Windows, macOS or the apps.

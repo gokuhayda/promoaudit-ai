@@ -21,7 +21,7 @@
     "com.openai": {
       "interface": {
         "displayName": "PromoAudit AI",
-        "shortDescription": "Confira sorteios, cupons e preços",
+        "shortDescription": "Confira sorteios e descontos",
         "longDescription": "Audite sorteios, cupons, descontos e preços no Brasil com a sua IA: pesquisa adaptativa, cálculo exato e canais oficiais.",
         "developerName": "Éric G. R. Sena",
         "category": "Research",

@@ -19,6 +19,7 @@
 
 - Políticas, resumo dos testes e lista de comandos em inglês.
 - Site: cabeçalho menor no celular e a Quest na chamada inicial.
+- Frase curta do pacote do ChatGPT dentro do limite de 30 caracteres do diretório.
 - O pacote do ChatGPT declara o ícone, exigido pelo portal, e ganhou o passo a passo para testar no aplicativo antes de publicar.
 - Windows: arquivos saem do Git byte a byte iguais, e a mensagem de PDF com páginas demais aparece com o acento certo.
 - Achados ao rodar em Windows e macOS: a chance de ninguém ter número numa faixa variava na nona casa entre sistemas e agora é igual à fração exata; o programa de reprodução do dossiê saía com acento trocado no Windows; foto, PDF ou áudio estragado dava falha interna em vez de aviso.
