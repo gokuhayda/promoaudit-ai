@@ -110,7 +110,7 @@ class Federal(unittest.TestCase):
         self.assertEqual(F.chance(r, {"1": 5, "2": 7}, {"cupom": 67})[0], 0)
 
     def test_recusas(self):
-        for n in (0, 100001, "x", None):
+        for n in (0, 100001, "x", None, "90000", ["90000"], [90000, "x"], True, 1.5):
             with self.assertRaises(F.ErroFederal):
                 F.distribuicao(REGRA, n)
         with self.assertRaises(F.ErroFederal):
