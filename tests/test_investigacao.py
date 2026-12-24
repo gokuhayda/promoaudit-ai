@@ -104,10 +104,10 @@ class Evidencia(unittest.TestCase):
     def test_manifesto_detecta_mudanca(self):
         with tempfile.TemporaryDirectory() as t:
             f = Path(t, "a.txt")
-            f.write_text("a")
+            f.write_text("a", encoding="utf-8")
             m = evidencias.criar_manifesto([f])
             self.assertTrue(evidencias.verificar_manifesto(m, t)["integro"])
-            f.write_text("b")
+            f.write_text("b", encoding="utf-8")
             self.assertEqual(evidencias.verificar_manifesto(m, t)["itens"][0]["estado"], "alterado")
             f.unlink()
             self.assertEqual(evidencias.verificar_manifesto(m, t)["itens"][0]["estado"], "ausente")
@@ -145,17 +145,17 @@ class Evidencia(unittest.TestCase):
         self.addCleanup(s.shutdown)
         with tempfile.TemporaryDirectory() as t:
             f = Path(t, "a.txt")
-            f.write_text("conteúdo reservado")
+            f.write_text("conteúdo reservado", encoding="utf-8")
             r = evidencias.carimbar(f, [f"http://127.0.0.1:{s.server_port}"])
             self.assertEqual(r["estado"], "PENDING", r)
             self.assertNotIn(hashlib.sha256(f.read_bytes()).digest(), recebidos, "o hash do arquivo não pode sair sem nonce")
             self.assertEqual(evidencias.verificar_prova(f, str(f) + ".ots")["estado"], "PENDING")
-            f.write_text("outro")
+            f.write_text("outro", encoding="utf-8")
             self.assertEqual(evidencias.verificar_prova(f, str(f) + ".ots")["estado"], "INVALID")
             Path(str(f) + ".ots").write_bytes(b"lixo")
             self.assertEqual(evidencias.verificar_prova(f, str(f) + ".ots")["estado"], "INVALID")
             g = Path(t, "b.txt")
-            g.write_text("x")
+            g.write_text("x", encoding="utf-8")
             self.assertEqual(evidencias.carimbar(g, ["http://127.0.0.1:1"])["estado"], "CALENDAR_UNAVAILABLE")
 
     def test_dossie_local(self):

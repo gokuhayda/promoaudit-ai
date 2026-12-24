@@ -4,7 +4,7 @@
   python scripts/gate_publicacao.py --modo release --embargo ARQ     exige a lista privada, histórico Git e árvore limpa
   python scripts/gate_publicacao.py --modo release --embargo ARQ dist/x.zip ...   inspeciona também artefatos
 
-A lista privada tem um termo por linha e fica FORA do repositório. O gate nunca imprime o termo achado, só o número da linha.
+A lista privada tem um termo por linha e fica FORA do repositório. Linha começada por "+" libera um texto exato que o titular aprovou, e só ele. O gate nunca imprime o termo achado, só o número da linha.
 """
 import argparse
 import base64
@@ -60,11 +60,24 @@ def legivel(b):
     return None
 
 
+class Termos(list):
+    """Termos embargados e, à parte, os textos exatos que o titular liberou."""
+    liberados = ()
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.liberados = []
+
+
 def carregar_termos(arq):
-    ts = []
+    ts = Termos()
     for i, l in enumerate(Path(arq).read_text(encoding="utf-8").splitlines(), 1):
         t = l.split("#")[0].strip()
-        if t:
+        if t.startswith("+"):
+            if len(t) < 13:
+                raise ValueError(f"linha {i}: liberação curta demais")
+            ts.liberados.append(t[1:].strip())
+        elif t:
             n = normal(t)
             if len(n) < 4:
                 raise ValueError(f"linha {i}: termo curto demais, geraria alarme falso")
@@ -91,7 +104,10 @@ class Gate:
             if v in vistos:
                 continue
             vistos.add(v)
-            nv = normal(v)
+            s = v
+            for x in getattr(self.termos, "liberados", ()):
+                s = re.sub(re.escape(x) + r"(?![\w/-])", "\n", s)
+            nv = normal(s)
             for linha, termo in self.termos:
                 if termo in nv or termo in nv[::-1]:
                     self.erro(onde, f"termo embargado (linha {linha} da lista privada)")

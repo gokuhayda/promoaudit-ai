@@ -41,8 +41,8 @@ class Gate(unittest.TestCase):
         self.d = Path(t.name)
         self.r = self.d / "repo"
         self.r.mkdir()
-        (self.r / "pyproject.toml").write_text('[project]\ndependencies = []\n')
-        (self.r / "a.md").write_text("texto limpo\n")
+        (self.r / "pyproject.toml").write_text('[project]\ndependencies = []\n', encoding="utf-8")
+        (self.r / "a.md").write_text("texto limpo\n", encoding="utf-8")
         self.e = self.d / "embargo.txt"
         self.e.write_text(T + "\n12.345.678/0001\n", encoding="utf-8")
 
@@ -93,6 +93,16 @@ class Gate(unittest.TestCase):
         self.git("commit", "-qm", "dois")
         self.assertEqual(self.rodar("--modo", "ci", "--embargo", str(self.e))[0], 1)
 
+    def test_texto_exato_liberado_pelo_titular(self):
+        """Uma linha "+texto" libera aquele endereço inteiro, e mais nada com o mesmo termo."""
+        end = f"exemplo.test/in/{T}"
+        for libera, texto, c in ((False, f"https://{end}", 1), (True, f"https://{end}).", 0), (True, f"https://{end} e {T}", 1), (True, f"https://{end}-outro", 1), (True, f"https://{end}/x", 1), (True, f"exemplo.test/{T}", 1)):
+            self.e.write_text(T + "\n" + f"+{end}\n" * libera, encoding="utf-8")
+            (self.r / "a.md").write_text(texto, encoding="utf-8")
+            self.assertEqual(self.rodar("--modo", "ci", "--embargo", str(self.e))[0], c, texto)
+        self.e.write_text(T + "\n+curto\n", encoding="utf-8")
+        self.assertNotEqual(self.rodar("--modo", "ci", "--embargo", str(self.e))[0], 0)
+
     def test_mensagem_de_commit(self):
         self.git("init", "-q")
         self.git("add", "-A")
@@ -114,7 +124,7 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.rodar("--modo", "release", "--embargo", str(self.e), str(art))[0], 1)
         art.write_bytes(b"PK\3\4lixo")
         self.assertEqual(self.rodar("--modo", "release", "--embargo", str(self.e), str(art))[0], 1)
-        (self.r / "novo").write_text("x")
+        (self.r / "novo").write_text("x", encoding="utf-8")
         art.write_bytes(zipar("a", b"limpo"))
         self.assertEqual(self.rodar("--modo", "release", "--embargo", str(self.e), str(art))[0], 1, "árvore suja")
         dentro = self.r / "e.txt"
@@ -123,7 +133,7 @@ class Gate(unittest.TestCase):
 
     def test_lista_vazia_ou_curta_bloqueia(self):
         for c in ("", "# só comentário\n", "ab\n"):
-            self.e.write_text(c)
+            self.e.write_text(c, encoding="utf-8")
             self.assertEqual(self.rodar("--modo", "ci", "--embargo", str(self.e))[0], 2)
 
 
@@ -141,7 +151,7 @@ class Gate(unittest.TestCase):
             c, o = self.rodar("--modo", "ci", "--embargo", str(self.e))
             self.assertEqual(c, 1, n)
             self.assertIn("embargado", o, n)
-        (self.r / "a.md").write_text("limpo")
+        (self.r / "a.md").write_text("limpo", encoding="utf-8")
         (self.r / "x.png").write_bytes(png(struct.pack(">I", 4) + b"prVt" + b"abcd" + struct.pack(">I", zlib.crc32(b"prVtabcd"))))
         self.assertEqual(self.rodar("--modo", "ci", "--embargo", str(self.e))[0], 1)
         (self.r / "x.png").unlink()
@@ -158,12 +168,12 @@ class Gate(unittest.TestCase):
 
     def test_auditoria_isencao_por_caminho_vale_no_historico(self):
         (self.r / "tests").mkdir()
-        (self.r / "tests/t.py").write_text("# houve fraude\n")
+        (self.r / "tests/t.py").write_text("# houve fraude\n", encoding="utf-8")
         self.git("init", "-q")
         self.git("add", ".")
         self.git("commit", "-qm", "um")
         self.assertEqual(self.rodar("--modo", "ci", "--embargo", str(self.e))[0], 0)
-        (self.r / "b.md").write_text("houve fraude\n")
+        (self.r / "b.md").write_text("houve fraude\n", encoding="utf-8")
         self.git("add", ".")
         self.git("commit", "-qm", "dois")
         (self.r / "b.md").unlink()

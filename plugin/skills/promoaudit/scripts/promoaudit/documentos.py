@@ -62,7 +62,7 @@ def _pdf(caminho):
         "from pypdf import PdfReader\n"
         "r=PdfReader(sys.argv[1])\n"
         "if r.is_encrypted and not r.decrypt(''): sys.exit('pdf protegido por senha')\n"
-        f"n=len(r.pages)\nif n>{LIMITE_PAGINAS}: sys.exit('páginas demais')\n"
+        f"n=len(r.pages)\nif n>{LIMITE_PAGINAS}: sys.exit('paginas demais')\n"
         "sys.stdout.buffer.write(json.dumps([p.extract_text() or '' for p in r.pages]).encode())\n")
     try:
         r = subprocess.run([sys.executable, "-I", "-c", codigo, str(caminho)], capture_output=True, timeout=PRAZO)
@@ -72,7 +72,7 @@ def _pdf(caminho):
         msg = r.stderr.decode(errors="replace").strip().splitlines()[-1:] or ["erro"]
         if "No module named 'pypdf'" in msg[0]:
             raise ErroDocumento("para ler PDF, instale o extra: pip install 'promoaudit-ai[pdf]'")
-        raise ErroDocumento(f"PDF recusado: {msg[0][:160]}")
+        raise ErroDocumento(f"PDF recusado: {msg[0][:160]}".replace("paginas", "páginas"))  # o texto do outro processo vai sem acento: no Windows a codificação difere
     return json.loads(r.stdout)
 
 

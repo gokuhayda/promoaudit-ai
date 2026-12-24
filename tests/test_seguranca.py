@@ -158,7 +158,7 @@ class Caminhos(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             c = Contexto(pasta=Path(t), restrito=True)
             (Path(t) / "trabalho").mkdir()
-            (Path(t) / "segredo.txt").write_text("x")
+            (Path(t) / "segredo.txt").write_text("x", encoding="utf-8")
             for n in ("../segredo.txt", "/etc/passwd", str(Path(t) / "segredo.txt"), "a/../../segredo.txt"):
                 with self.assertRaises(ValueError, msg=n):
                     executar("regulamento", {"arquivo": n}, c)
@@ -174,10 +174,10 @@ class Caminhos(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             c = Contexto(pasta=Path(t))
             f = Path(t, "a.txt")
-            f.write_text("x")
+            f.write_text("x", encoding="utf-8")
             with self.assertRaises(ValueError):
                 executar("evidencias", {"arquivos": [str(f)], "saida": str(f)}, c)
-            self.assertEqual(f.read_text(), "x")
+            self.assertEqual(f.read_text(encoding="utf-8"), "x")
 
 
 if __name__ == "__main__":

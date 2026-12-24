@@ -301,7 +301,7 @@ class MidiaFina(ComPasta):
         def roda(c, e=None):
             cmds.append([str(x) for x in c])
             if c[0] == "whisper-cli":
-                Path(str(c[c.index("-of") + 1]) + ".json").write_text(json.dumps({"transcription": [{"offsets": {"from": 1500, "to": 2000}, "text": " série "}]}))
+                Path(str(c[c.index("-of") + 1]) + ".json").write_text(json.dumps({"transcription": [{"offsets": {"from": 1500, "to": 2000}, "text": " série "}]}), encoding="utf-8")
             return b""
         with mock.patch.object(MI, "_rodar", side_effect=roda):
             r = MI.transcrever(self._arquivo("a.ogg"), "m/x.bin")

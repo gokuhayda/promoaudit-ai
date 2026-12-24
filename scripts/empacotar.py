@@ -145,7 +145,7 @@ def main():
     (candidatos / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(candidatos.iterdir()) if p.name != "SHA256SUMS"))
     sbom(saida)
     linhas = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in sorted(saida.iterdir())]
-    (saida / "SHA256SUMS").write_text("\n".join(linhas) + "\n")
+    (saida / "SHA256SUMS").write_bytes(("\n".join(linhas) + "\n").encode())
     print("\n".join(linhas))
 
 

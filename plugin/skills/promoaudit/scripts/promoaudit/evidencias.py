@@ -104,7 +104,7 @@ def _ots():
 
 def _rodar(args, prazo=120):
     try:
-        r = subprocess.run([_ots(), *args], capture_output=True, text=True, timeout=prazo)
+        r = subprocess.run([_ots(), *args], capture_output=True, text=True, errors="replace", timeout=prazo)
     except subprocess.TimeoutExpired as e:
         raise ValueError("o serviço de carimbo não respondeu a tempo") from e
     return r.returncode, (r.stdout + r.stderr).strip()

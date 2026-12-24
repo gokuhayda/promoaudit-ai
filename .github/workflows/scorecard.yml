@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   medir:
+    if: ${{ !github.event.repository.private }}  # só existe de graça em repositório público
     runs-on: ubuntu-latest
     permissions:
       contents: read

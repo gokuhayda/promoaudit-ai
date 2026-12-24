@@ -81,7 +81,7 @@ class Investigacao(unittest.TestCase):
             executar("fuzz-cupons", {"politica": pol, "saida": str(f), "casos": 300}, c)
             v = json.loads(f.read_text(encoding="utf-8"))
             certo = [{"id": x["id"], "total": x["esperado"]["total"], "aplicados": x["esperado"]["aplicados"]} for x in v["vetores"]]
-            g.write_text(json.dumps(certo))
+            g.write_text(json.dumps(certo), encoding="utf-8")
             self.assertEqual(executar("fuzz-cupons", {"vetores": str(f), "resultados": str(g)}, c)["divergentes"], 0)
             sem_validade = lc.politica({"cupons": [cup("A", minimo="50"), cup("B", "valor", "20", minimo="100")]})
             g.write_text(json.dumps([{"id": x["id"], "total": f"{(r := lc.simular(sem_validade, lc.cenario(x['entrada'])))['total'] / 100:.2f}", "aplicados": r["aplicados"]} for x in v["vetores"]]))

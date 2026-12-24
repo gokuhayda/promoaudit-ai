@@ -26,7 +26,7 @@ def construir(destino):
     for a in [*(RAIZ / "marca").glob("*-??-claro.svg"), *(RAIZ / "marca").glob("*-??-escuro.svg"), *(RAIZ / "marca/demo").glob("*.webm"), *(RAIZ / "marca/demo").glob("demo-??.png")]:
         shutil.copyfile(a, destino / "img" / a.name)
     shutil.copytree(RAIZ / "marca/quest", destino / "img/quest", ignore=shutil.ignore_patterns("*.png"))
-    (destino / ".nojekyll").write_text("")
+    (destino / ".nojekyll").write_bytes(b"")
     return destino
 
 

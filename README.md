@@ -107,7 +107,7 @@ promoaudit quest
 
 Para usar, não precisa de fork. Para contribuir, faça um fork, teste uma ideia em [`lab/`](lab/LEIA.md) e abra um pedido de mudança. As regras estão em [CONTRIBUTING.md](CONTRIBUTING.md). Os limites e o que falta estão em [ROADMAP.md](ROADMAP.md).
 
-Criado e mantido por Éric G. R. Sena ([GitHub](https://github.com/gokuhayda)). Código e textos próprios sob licença MIT. Marcas e regulamentos são dos seus donos.
+Criado e mantido por Éric G. R. Sena ([GitHub](https://github.com/gokuhayda) · [LinkedIn](https://www.linkedin.com/in/eric-araya)). Código e textos próprios sob licença MIT. Marcas e regulamentos são dos seus donos.
 
 O PromoAudit AI pode cometer erros. Verifique os resultados em fontes oficiais.
 
