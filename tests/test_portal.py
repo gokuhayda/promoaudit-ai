@@ -67,7 +67,10 @@ class Portal(unittest.TestCase):
         import sys
         with tempfile.TemporaryDirectory() as t:
             subprocess.run([sys.executable, str(RAIZ / "scripts/construir_portal.py"), f"{t}/p"], check=True, capture_output=True)
-            self.assertLess(sum(p.stat().st_size for p in Path(t, "p").rglob("*") if p.is_file()), 400_000)
+            self.assertLess(sum(p.stat().st_size for p in Path(t, "p").rglob("*") if p.is_file() and p.suffix != ".webm"), 520_000)
+            videos = list(Path(t, "p").rglob("*.webm"))  # só descem quando a pessoa aperta o play
+            self.assertTrue(len(videos) == 2 and all(v.stat().st_size < 400_000 for v in videos))
+            self.assertRegex(Path(t, "p/index.html").read_text(encoding="utf-8"), r'<video id="demo"[^>]*preload="none"')
             self.assertLess(sum(p.stat().st_size for p in Path(t, "p").rglob("*.js")), 150_000)
             for a in ("juridico", "minutas", "avisos", "desafios"):
                 json.loads(Path(t, "p", "dados", f"{a}.json").read_text(encoding="utf-8"))

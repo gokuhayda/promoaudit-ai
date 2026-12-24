@@ -124,6 +124,7 @@ def _phi(z):
     return (1 + erf(z / sqrt(2))) / 2
 
 
+# OVO-03: com proporção de 50% e confiança de 95%, qual é o menor n em que o intervalo de Wilson tem margem de até um ponto?
 def efeito_minimo(n, p0, alfa=.05, poder=.8):
     """Menor desvio acima de p0 que o teste enxerga com o poder pedido. Exato, pela binomial."""
     n, p0, alfa, poder = _int(n, "n", 1, 20000), _prob(p0, "p0"), _prob(alfa, "alfa"), _prob(poder, "poder")

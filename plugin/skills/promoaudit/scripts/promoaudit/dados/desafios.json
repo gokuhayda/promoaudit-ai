@@ -117,9 +117,9 @@
    "texto": "Empresa inventada.\n1. São 100.000 números, de 00000 a 99999, e o número usa os cinco algarismos finais do 1º prêmio.\n2. A extração usada tinha 92.000 bilhetes, de 00001 a 92000.\n3. Não há aproximação: se o número não foi entregue, o prêmio não sai.\nA rede escreveu na página: 'todos os 100.000 números têm a mesma chance'.\nA frase está de acordo com a regra? Dê a conclusão e quantos números nunca podem sair.",
    "pede_numero": true,
    "bloco": {
-    "sal": "338956f1b283fd600d187ee4041795a3",
-    "texto": "zLk94V5qXEs7MwQ65nISr81eBfCXw8bvtbFQVVxL/TfDBF/Jra5nhwy0uyIZtoZTRyE1Tcl0vJTobSC1JiacYXtnW5gl1L1iYYvBouG/kquIDQmlzz+3YZhiZWnvXcYq0IMQ4zrZmY7J2jihwv4t2T4xDFZy3Jmtt+oC0ZfsOGPcmjFFA2uRhzgKMfgpn1bghTFhK2T6",
-    "confere": "d99c3a892904347b25e0f85d347c111e55cf5423e0dc90a51d8c88845b9078cf"
+    "sal": "751ef3cedfbe6ff9d33b54317b7a40c1",
+    "texto": "gbf5zz3HCsyOCtR6v7dIRZWaSwKfQs5NmpiXvkXiqwdnwKb1NGUZo5e18kMHF4xUiQFhQj/3K10ly+PCXHX5XMlo/Ou3KCQTkwsW1UNDccaJdHT2tELN1PgfEQKwcDwWZZNFC7Tx7H2PZI7OtG0sVA0dATVTLjIXp9Dc34U7+NCmw4GtX91cE3/La1v2/Bo/PrqlQXQC",
+    "confere": "cf6df18633534ac8c35d97d5343f58185883a76c86b8c4aa1061b6d4158736a0"
    }
   },
   {
@@ -128,9 +128,9 @@
    "texto": "Empresa inventada.\n1. São 60 séries, de 00 a 59.\n2. A série usa a dezena e a unidade do 1º prêmio. Se passar de 59, subtrai-se 60 até caber.\n3. Suponha que os cem finais, de 00 a 99, têm a mesma chance.\nA editora afirma que toda série tem a mesma chance.\nDê a conclusão e quantas séries têm o dobro da chance das outras.",
    "pede_numero": true,
    "bloco": {
-    "sal": "7f5443d39109da76a8853fa42a446a16",
-    "texto": "g4vHFPOa5AT5UqGKHZ+u7cSoNDy06cFa4d1Js9mhQuzGp6reV94ebkYrHKcwKjYRQOQ2eO80+W2+hwlP5CTTLWy5P2agur17HaDZgCpfLvgFiR6z27fT7oJXTqLQNs4qjpYACeLxmb5Iee4=",
-    "confere": "d2abf033d89707bf536739e0262c2bc220b94579683cb0da96afe7281daa839d"
+    "sal": "889d884cba69441fa95ff42119cec2c9",
+    "texto": "pj7/4XRnx9sS5o3beeJ8oej96bRFrKdci/YxF2/oDCoY/pxRvyVfjXNOGadFzR5pqRtsOgvstx4nmeID/YBMsj+mJeVjseZitlJJB4+woMuBdXmf/b5/KLYDXwsDCARTwm9U5CGuuoYjmy0=",
+    "confere": "550396141ce99fbcd27db8d0aff987fa0cd52c3d53890c2337556a632eef338d"
    }
   },
   {
@@ -139,9 +139,9 @@
    "texto": "Empresa inventada.\nSão 200 lojas, e cada uma tem a mesma chance em cada sorteio. Em 50 sorteios independentes, uma loja saiu duas vezes.\nUm cliente escreveu: 'a mesma loja sair duas vezes é impossível'.\nO resultado combina com sorteios normais? Dê a conclusão sobre o sorteio e a chance, em %, com uma casa, de alguma loja se repetir em 50 sorteios.",
    "pede_numero": true,
    "bloco": {
-    "sal": "21f1bf56a67bdfe9f16065ff3a78494b",
-    "texto": "LYQuCggN41dv+Y8aBuZ8G2bQUQj5o3if/uihGgzGKXPa7qTDtIlcqlIyRP4ZCgkaRY5tpVKlAP0y6bB2Juih5pLj8RdLdX/VO0eoNs+qdTMcgQezFfwLj+eS8HiBUnaB/nzp",
-    "confere": "e2762298dd32557add3e7cebefbf64ee2c1dc111ed3c46d8075fcfa78c7e6d2f"
+    "sal": "76763aca53b3001fbbe47e72b7960959",
+    "texto": "64npST5kwXHMSXFE9S103myT5a9APNUsCFeqitnFuJ9fS7WXOTa9BW4KQlw5hKjHED2vyK6+GqsHzu96G2CvAYgo4DF/rgd9zsH96CTRjlAuV77MxJ4Q/Eock998qBLrN2Ea",
+    "confere": "bdca3bccc3b11bf9808780cce6bac8b7d24e1e8624ce41e6f1f5e2ed4cd7f86d"
    }
   },
   {
@@ -150,9 +150,9 @@
    "texto": "Empresa inventada.\nEm dez sorteios mensais, a mesma pessoa ganhou três. O posto entrega um número a cada abastecimento e não divulga quantos números cada pessoa tinha.\nO regulamento permite ganhar mais de uma vez.\nQual é a conclusão?",
    "pede_numero": false,
    "bloco": {
-    "sal": "98471f599635d852116110fd955ee0b4",
-    "texto": "+4OgkbdlFhNoP65IiKHIH03+CFWr13boEiVOmlLEMP3PhqvoHph1TXuPw/LypX5JAlWLEL2QVCRGmhsgCLm/Kg/u3jfv6iBzjU48flXvN89vSyfegtCb/+HQkFY42hF37FkUZjsX3QY3bSE6/t7tes2JJKtBDwCvgSP8lCk4NFohT7x9bp8D02PIOchhPjeAuUzxBQE86HZhy7uc83Hr46p/Olo3nFq5AKKzdUHtvgU7wy+gPnHlABMNEpgC3lCAjZyNQWTKy95JaMAmC/dsWs5q/pU=",
-    "confere": "7a624e5b99d62a19d59666e7f49d8b22d0c99a36fe1a4ba3e0bd98e59cda3048"
+    "sal": "bd16f91f3b1870c87d8f485823fba80f",
+    "texto": "tbaJSwXGacTXGQkAPs7rQWgvtlshuiGU91RICukmLqUj9QAS3w0PBYfKgMCzxo0RbK9S+sQ3Qhvfk4bKfYlLkn5JgUeK3sQAM45WWNwcdA+C397JiLzEzs5xpxOGLtwyhELzJ2W6ut+zsiGARiF8wKu6/9/whGDgTGs13P8sK4S5eiJ1BOLuYRORjqRHRRV6SYOvANE2PRyE+snyneY5z6kJUERrmByMFsPim0q/RLvv473XvZ0G62wv7n04fNZUNAF43tepIOf2VjqCepoZru57pX4=",
+    "confere": "a8c6b4112946a69a22fdca2d78edeaceea72067023bcbe22a5d940526165dfa9"
    }
   },
   {
@@ -161,9 +161,9 @@
    "texto": "Empresa inventada.\nAnúncio de novembro: 'de R$ 512,00 por R$ 256,00, metade do preço'.\nPreços anotados nos 60 dias anteriores, na mesma loja, sem frete: R$ 320,00 em todos os dias.\nO desconto anunciado é o que a pessoa teria? Dê a conclusão e o desconto real sobre o preço praticado, em %.",
    "pede_numero": true,
    "bloco": {
-    "sal": "98b0ca5d66a4dee8580769c2c9a6ad78",
-    "texto": "tAWXFZEOE0pEpHha+mDy+IhZA/yThfRQGza8sqKIPSnNRmWG0Csk5LsTpLptR3LOUyVib94cPlQqXhXxQy3B5rcz2oWqC3S5PWqlE1Zc9DwjJMw/D4jxwGHDZkzng+Kr/cbeQra5sfm5pBtaokb6fv/aCQsr1s1reRNLNHIqbeq0mpiYEaX+mV5FmB1MQQ+2aU3oRcqvMNAZxNxq4feWqYXqQp7wrPsJrPuH",
-    "confere": "79ddee4a227547388a568b52a06e2130032549ad31a0f29afddeaabf210acd57"
+    "sal": "ac5a29eeeee1f433e0637081b9feaa61",
+    "texto": "gJaQIfP0OM36uXrXUNfQR3arwd8eIsCGo99rx4ekynNDDuP8nYDwQu048INV3pJoYLigJEY840kAAtZF4ROJwS3rwQdUaZs5Tv/mvSEF006BLaxa84TThBOtedbvqBkuhUQqI9KEChx4rDuCkJqTfAk6IEvPhklizBf1Fg7H959ggrqjFtvy5aVFtmFGSgHOj4vaKxTkgVXm8T6dorq3G1KP9Bu5tSGP9S8U",
+    "confere": "00c2bb30c3d8acc7205279b37288c221d55c47d56e6d8e902a0e6fcaef86d936"
    }
   },
   {
@@ -172,9 +172,9 @@
    "texto": "Empresa inventada.\nCupom de 10% sobre os produtos, limitado a R$ 8,00. O frete não entra no desconto.\nCarrinho: três itens de R$ 33,30. Frete: R$ 12,00.\nA loja cobrou R$ 103,90.\nA cobrança segue a regra? Dê a conclusão e o valor do desconto aplicado, em reais.",
    "pede_numero": true,
    "bloco": {
-    "sal": "ddc24b03a6b249b18d98fda9aee67438",
-    "texto": "0FZUEg9hAHuFkQAea+e+QfkXX7V/JCA6a/gBbws+/YeMI1MtgKBisft7u2k5/zCq8S+DSO02oGq7rIZ+FeCPOJs9LiISS8CYQrEOvtPo2CFJXGOR1w==",
-    "confere": "8d91b7defc7444198b7aa928efb4107f4992826d9bd3e403886b958a1c3a402c"
+    "sal": "b3f35629ce5ee4968ec6c1c65f4a86a5",
+    "texto": "HXvuf9vM5FD/fcsX6ACgge/4d2WoBkQgv8lYBs5YGcFTTcqAe9E/LKseIkAvLSXvN2x+4sXzGUUv8D86o/eChcYXcsjw2T342ZXNLclpb/xlfskW0w==",
+    "confere": "2b44dbe03909f06d3ad1c9356b66e4ef70ea27d73ed2427400bf908153bb687e"
    }
   },
   {
@@ -183,9 +183,9 @@
    "texto": "Empresa inventada.\n1. São números de 00 a 99.\n2. O número usa a dezena e a unidade do 1º prêmio.\n3. Se ninguém tiver o número, ganha 'o número mais próximo'.\nBilhete do 1º prêmio: 071450. Números entregues: 47, 53 e 90.\nO clube premiou o 53.\nQual é a conclusão?",
    "pede_numero": false,
    "bloco": {
-    "sal": "a445caf39d7c71ef9bdd20827c35381b",
-    "texto": "Yw1+ul2FoU05wAWL6oA2mdKjMWSHdqlJr7MuGLw7Tg8pnD7aqJWzY+Ep3UYK9c86BSfL+ZiGAmRFalrfauQ54SilG8uLYV3Fr5Iah0KY74i+YhPxkC7wfHL6EOsKQJEUTKHvvOCAMHr7NO2iFN5B6+AgL9P5Wq/5BmEATBVQ9eOauWJherW5Bq/HS77nlP7IrTGj7+mf8Qg7KjVBqxlF/KKpZe8FqAa7ig==",
-    "confere": "cddbce0592be8959501ba29968b74b61e7e2c7dff6a986e76221942af2846731"
+    "sal": "145d19b569c3fa1513bd3bf25f0febbc",
+    "texto": "/P4WEVOIyA3t5SMEQNz77HIBWztuXyGDyCut49PyRBl098BTXQHQmi0BAClkkdd+LschklvbRyaW9oyuwvfUfsZ/X4FhZn/yeuiMrcpUtcuGZ8b/tqUiNzrGnF5uyGYf5PWPwD0HWzDKsHxri52kPPpHmKTOf9HjrccjxSw3aIeMee+aCjwM+FnANp8FaIrij/r4sl4Gr9BxW81DCZnHkR297XlT8nTdng==",
+    "confere": "3ba303f95742a4010ebbea52e99f849418648ff457cd92fa1b1659ea4fe082fa"
    }
   },
   {
@@ -194,9 +194,9 @@
    "texto": "Empresa inventada.\nEm 60 sorteios, os prêmios caíram assim por região: 8, 12, 9, 11, 10 e 10. Cada região tinha a mesma quantidade de números.\nUm leitor achou estranho a segunda região ter 50% mais prêmios que a primeira.\nIsso combina com sorteio normal? Dê a conclusão e o valor da soma de (observado - esperado)² / esperado.",
    "pede_numero": true,
    "bloco": {
-    "sal": "b3474f4939f26450cf5ff03be4d87017",
-    "texto": "Tmk8mNPnU++BIBLutcWpDJMCRzlR0ob3azau/DsCYVUr7++2GkgIAcIXBytWy4JLIT8qPcRBA9Vd72G6BklT3lYKzOFCNSuFip1HhF/Uy0Kv5IHffzMLZ578PPmO7ElOPbFcqn1Acphpvi+ddsHZZAf6Rkm5fzYqyA==",
-    "confere": "0f1c6cde7f04155b719826bbd0802536e2e96eef46a3bc9068770a1e115d91a7"
+    "sal": "cd4a6c311c82cd78332971cad613fd88",
+    "texto": "y59CdfO0wEnK1fxrhvxd1BGVhPdRGJg04Kr1Wuhy1kgSWJQ2wyVVvMU7so40/bJ7vfDDLaeGbC9kRCjI0/YyEHEhw2D+80OqikMnYSYtJYQsXGdS0x3TAP/iHndBerYdS2/p9L3vjVGKmM6VzIWqtTSBxOyYqTP44Q==",
+    "confere": "beba154f79785e3f3011fa57dd7c94679c4fb3c93cdb83e7c975954fff84e610"
    }
   }
  ]

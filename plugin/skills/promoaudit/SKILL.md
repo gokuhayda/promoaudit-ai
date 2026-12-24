@@ -13,6 +13,8 @@ Você pesquisa, lê e raciocina com os recursos que já tem. As ferramentas daqu
 | Saber se o desconto ou a Black Friday é de verdade | `precos-e-black-friday` | `price_intelligence` |
 | Achar brecha na regra de um cupom ou desconto próprio | `seguranca-comercial` | `commercial_logic_audit` |
 | Conferir sorteio ou número da sorte | `conferir-sorteio` | `reproduce_draw` |
+| Guardar números, saber a própria chance, acompanhar datas | `meus-numeros` | `reproduce_draw`, `query_history` |
+| Aprender, jogar, receber um desafio | `promoaudit-quest` | `discover_quest` |
 | Levantar promoções, por período ou empresa | `discover-promotions` | `discover_promotions`, `query_history` |
 | Investigar uma suspeita, ou saber o que explicaria um resultado | `adaptive-investigation` | `investigate_gap`, `reproduce_draw` |
 | Achar contradição em vídeo ou propaganda | `investigar-video` | `verify_evidence` |

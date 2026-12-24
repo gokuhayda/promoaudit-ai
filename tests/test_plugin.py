@@ -48,7 +48,7 @@ class Plugin(unittest.TestCase):
         nomes = {p.parent.name for p in SKILLS} | mcp | set(COMANDOS)
         for p in SKILLS:
             for x in re.findall(r"`([a-z]+(?:[-_][a-z]+)+)`", p.read_text(encoding="utf-8")):
-                self.assertIn(x, nomes | {o for c in COMANDOS.values() for x in c.params.values() for o in x["opcoes"] or ()} | set(COMANDOS["correspondencia"].params) | {"evidencia_minima", "meus_numeros", "fonte_bilhetes", "comparar_com", "so_metadados", "por_parte", "dossie_em", "conferir_texto"}, p)
+                self.assertIn(x, nomes | {o for c in COMANDOS.values() for x in c.params.values() for o in x["opcoes"] or ()} | set(COMANDOS["correspondencia"].params) | {"evidencia_minima", "bilhetes_emitidos", "meus_numeros", "fonte_bilhetes", "comparar_com", "so_metadados", "por_parte", "dossie_em", "conferir_texto"}, p)
 
     def test_exemplos_das_skills_funcionam(self):
         blocos = {p.parent.name: json.loads(b) for p in SKILLS for b in re.findall(r"```json\n(.+?)```", p.read_text(encoding="utf-8"), re.S)}

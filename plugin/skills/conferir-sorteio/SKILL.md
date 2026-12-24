@@ -19,6 +19,7 @@ description: "Refaz a apuração de promoção pela Loteria Federal e confere n�
 
 3. **Bilhetes.** Os cinco, em ordem, com os zeros, tirados da CAIXA. Se vierem de portal de notícias, passe o endereço em `fonte_bilhetes` e compare com outra fonte: portal erra algarismo. Mostre à pessoa o que transcreveu.
 4. **Conta.** `reproduce_draw`. Para os números da pessoa, passe `meus_numeros`: eles não são guardados.
+   A regra usa vários algarismos do mesmo bilhete? Rode também `analise: emissao` com `bilhetes_emitidos`: a extração vai de 00001 até a quantidade emitida, que muda conforme o dia, e parte dos números pode nunca sair. Confira a emissão no plano da CAIXA; não suponha 100 mil. Algarismo ilegível vira `?`.
 5. **Leitura.** Diferente não quer dizer errado. `por_parte` mostra que parte do número difere. O número de referência pode não ter sido distribuído ou ter sido desclassificado. Sem ata ou lista, a resposta é "falta documento", e o próximo passo é perguntar à empresa.
 
 Duas leituras defensáveis? Calcule as duas e mostre as duas.

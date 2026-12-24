@@ -6,7 +6,7 @@ Dá ao seu agente de IA o método e a calculadora para conferir promoções no B
 
 ## Use
 
-Peça em linguagem comum: "confira se este sorteio seguiu o regulamento", "essa Black Friday é de verdade?", "onde posso reclamar?". São 10 skills e 14 ferramentas.
+Peça em linguagem comum: "confira se este sorteio seguiu o regulamento", "essa Black Friday é de verdade?", "onde posso reclamar?". São 12 skills e 14 ferramentas.
 
 ## Instale no Claude Code
 

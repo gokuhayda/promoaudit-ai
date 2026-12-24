@@ -10,6 +10,17 @@
 6. Classifique e escreva fatos, cálculo, hipóteses e lacunas em separado.
 7. Pergunte à empresa e registre a resposta.
 
+## Seis hábitos
+
+- Duvide primeiro da sua conta: refaça por outro caminho.
+- Use o documento da data certa, não o mais recente.
+- Verifique a fonte original antes da notícia sobre ela.
+- Informe o que falta, com o mesmo destaque do que achou.
+- Descarte a hipótese só com evidência, não com cansaço.
+- Explique de um jeito que outra pessoa consiga refazer.
+
+Todo método tem algo que se lê na vertical. OVO-04 espera uma palavra.
+
 ## Estudo cego
 
 Serve para comparar pessoas ou modelos no mesmo caso. Cada um responde sem ver o resultado divulgado, publica o hash da resposta com sal e só revela no prazo combinado. Concordar com a maioria não vale ponto.

@@ -13,7 +13,7 @@ Versão 1.0.0-rc.4, em 23/12/2026, Linux. Para refazer, use os comandos de cada 
 | Investigação adaptativa | Ver abaixo | `python -m harness.investigacao` |
 | Site em navegador real | 1.826 verificações, 9 páginas, 2 idiomas, sem violação automática de acessibilidade | `python scripts/testar_portal.py --axe ...` |
 | Instalação limpa | Pacote e código-fonte instalam sem outra biblioteca; a bateria roda a partir do pacote-fonte | `python scripts/testar_artefatos.py` |
-| Clientes reais | Claude Code, Codex e Gemini CLI instalam, listam 10 skills, conectam e desinstalam | `python scripts/testar_clientes.py` |
+| Clientes reais | Claude Code, Codex e Gemini CLI instalam, listam 12 skills, conectam e desinstalam | `python scripts/testar_clientes.py` |
 | Correspondência | Rascunho, aprovação em cliente MCP real, envio SMTP a um servidor deste computador, leitura de volta e registro | `tests/test_correspondencia.py` |
 | Benchmark V1, 120 casos, por auditoria externa | 118 acertos sem o plugin, 120 com ele; p = 0,50. **Meta não atingida** | [protocolo](../specs/BENCHMARK.md) |
 | Benchmark V2, 240 casos, três condições | Gabarito conferido pelo motor em 660 sorteios. **Não executado** | [protocolo](../specs/BENCHMARK_V2.md) |

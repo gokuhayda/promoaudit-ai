@@ -1,6 +1,6 @@
 # Comandos
 
-São 100, em português e inglês. No agente, você não precisa deles: peça com as suas palavras. No terminal: `python3 -m promoaudit COMANDO --help`.
+São 112, em português e inglês. No agente, você não precisa deles: peça com as suas palavras. No terminal: `python3 -m promoaudit COMANDO --help`.
 
 Este arquivo é gerado por `scripts/gerar_docs.py`.
 
@@ -15,6 +15,8 @@ Este arquivo é gerado por `scripts/gerar_docs.py`.
 | `monitorar` | `monitor` | Consulta de novo a fonte e mostra só o que mudou. Roda quando você pede |
 | `aditamentos` | `amendments` | Mudanças observadas no cadastro de uma promoção |
 | `tendencias` | `trends` | Evolução por ano, com teste de tendência quando há períodos suficientes |
+| `carteira` | `watchlist` | Promoções que você acompanha: datas próximas, mudança no cadastro e dia sem extração regular |
+| `proximos-sorteios` | `upcoming-draws` | Apurações que ainda vão acontecer, da mais próxima para a mais distante |
 | `anomalias` | `anomalies` | Incoerências exatas no próprio cadastro, como soma e data |
 | `dataset` | `export-data` | Exporta a base local filtrada |
 | `mapa` | `map` | Quantas promoções alcançam cada estado |
@@ -30,11 +32,18 @@ Este arquivo é gerado por `scripts/gerar_docs.py`.
 | `cronologia` | `timeline` | Ordena as datas da promoção e aponta sequência que não fecha |
 | `calcular` | `calculate` | Calcula o número de referência com a regra declarada |
 | `conferir-numeros` | `check-my-numbers` | Confere os seus números da sorte. Não guarda nada |
+| `meus-numeros` | `my-numbers` | Cofre local: guarda seus números e notas, confere e calcula a sua chance. Nada sai deste computador |
+| `midia` | `media` | Lê foto, PDF escaneado, áudio e vídeo com programas do seu computador; nada é enviado |
 | `contradicoes` | `contradictions` | Confronta o que vídeo, anúncio, regulamento e carrinho dizem sobre o mesmo ponto |
 | `condicoes-necessarias` | `necessary-conditions` | O que teria de ser verdade para a regra levar ao número divulgado, e quais documentos mostram isso |
 | `cenarios` | `scenarios` | Matriz de hipóteses que coexistem, com condição, contraevidência e documento que decide |
 | `documentos-necessarios` | `needed-documents` | O que pedir, do mais barato ao mais caro, e o que cada documento decide |
 | `equidade` | `fairness` | Chance de cada número numa distribuição informada: regiões de atração, concentração, Gini, entropia |
+| `emissao` | `ticket-count` | O que a quantidade de bilhetes da extração faz com a regra: números que nunca saem e chances desiguais, em conta exata |
+| `hipoteses-rivais` | `rival-hypotheses` | Põe hipóteses lado a lado: o que cada evidência separa, quanto a conclusão muda com o que se supõe e de qual evidência ela depende |
+| `proximo-documento` | `next-document` | Qual documento pedir primeiro: informação esperada, em bits, por custo |
+| `regra-provavel` | `infer-rule` | Procura, entre leituras vizinhas da regra, as que reproduzem os resultados de várias extrações |
+| `laboratorio` | `lab` | Testes, intervalos, simulação, poder e limites sem o dado que falta: binomial, fisher, mcnemar, permutacao, bootstrap, efeito_minimo, tamanho_pareado, calibracao, dispersao, limites_media, limites_da_chance |
 | `sensibilidade` | `sensitivity` | Como a concentração muda com a quantidade distribuída em sequência |
 | `contraevidencias` | `counter-evidence` | O que o cadastro oficial guardado mostra em sentido contrário a uma suspeita |
 | `estatistica` | `stats` | Testes com hipóteses explícitas |
@@ -102,6 +111,7 @@ Este arquivo é gerado por `scripts/gerar_docs.py`.
 | `desconto-real` | `real-discount` | Compara o desconto anunciado com a economia de verdade |
 | `blackfriday` | `black-friday` | Compara a oferta do evento com o preço de antes dele |
 | `fake-promocao` | `check-ad-claim` | Diz o que reunir e como conferir cada tipo de alegação de anúncio |
+| `padroes-comerciais` | `dark-patterns` | Lê páginas que você salvou e aponta opção já marcada, custo que só surge no fim, urgência e escassez repetidas |
 | `fake-urgencia` | `check-urgency` | Vê se o contador da oferta recomeça |
 | `fake-estoque` | `check-stock-claim` | Vê se a alegação de últimas unidades muda com o tempo |
 | `monitorar-preco` | `watch-price` | Registra o preço de hoje e compara com o anterior e com o seu alvo. Roda quando você pede |
@@ -148,6 +158,8 @@ Este arquivo é gerado por `scripts/gerar_docs.py`.
 | `descoberta` | `discovery` | Diz se um achado é inédito, reprodução independente ou refutação, e registra só neste computador |
 | `desafio` | `challenge` | Desafios com promoções inventadas |
 | `conquistas` | `badges` | Seu progresso, guardado só neste computador |
+| `quest` | `game` | PromoAudit Quest: trilha, ovos, medalhas, certificado e mural voluntário. Tudo guardado só aqui |
+| `aprender` | `learn` | Academia em cinco níveis: ler, comparar, calcular, concluir e refutar |
 | `benchmark` | `eval` | Gera casos novos para medir uma IA, ou corrige as respostas dela |
 | `contribuir` | `contribute` | Confere uma resposta antes de você enviar ao projeto |
 | `explorar` | `explore` | Novos usos possíveis, com benefício, custo, risco e teste |

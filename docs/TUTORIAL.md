@@ -1,5 +1,7 @@
 # Tutorial: sua primeira auditoria
 
+Prefere ver com imagens? [Guia ilustrado](guias/4-primeira-auditoria.md). Quer aprender aos poucos? [Academia](academia/LEIA.md).
+
 Usa a promoção inventada Lúmen, em `examples/ficticio-lumen`. Leva uns dez minutos.
 
 ## Com a sua IA

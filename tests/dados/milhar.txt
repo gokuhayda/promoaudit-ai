@@ -1,0 +1,8 @@
+# Quantos bilhetes terminam em cada grupo de quatro algarismos, numa extração de 84.000. Usado em tests/test_rc5_motor.py.
+# OVO-05: quantos finais aparecem nove vezes, e não oito? promoaudit quest OVO-05 RESPOSTA
+0000 8
+0001 9
+3999 9
+4000 9
+4001 8
+9999 8

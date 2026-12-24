@@ -4,12 +4,12 @@ O plugin fica na pasta `plugin/`. O resto do repositório (testes, site, laborat
 
 | Agente | O que instala | Situação do teste |
 |---|---|---|
-| Claude Code 2.1.357 | Plugin: 10 skills e 14 ferramentas | Instalado, servidor conectado e ferramentas listadas pelo próprio Claude Code |
-| Codex CLI 0.179.0 | Plugin: 10 skills e 14 ferramentas | Instalado e ferramenta chamada pelo próprio Codex |
-| Gemini CLI 0.74.1 | Extensão: 10 skills e 14 ferramentas | Instalada e servidor conectado |
+| Claude Code 2.1.357 | Plugin: 12 skills e 14 ferramentas | Instalado, servidor conectado e ferramentas listadas pelo próprio Claude Code |
+| Codex CLI 0.179.0 | Plugin: 12 skills e 14 ferramentas | Instalado e ferramenta chamada pelo próprio Codex |
+| Gemini CLI 0.74.1 | Extensão: 12 skills e 14 ferramentas | Instalada e servidor conectado |
 | Claude no navegador e no celular | Plugin, pelo zip ou por marketplace: carrega as skills, não o servidor | O motor vai dentro da skill `promoaudit` e foi testado isolado, só com essa pasta. Não testado no aplicativo |
 | ChatGPT | Skill em `.zip` ou instruções | Não testado |
-| Antigravity | Plugin: 10 skills, 14 ferramentas e uma regra | **Não homologado.** Segue a documentação oficial de dezembro de 2026; ninguém confirmou no aplicativo |
+| Antigravity | Plugin: 12 skills, 14 ferramentas e uma regra | **Não homologado.** Segue a documentação oficial de dezembro de 2026; ninguém confirmou no aplicativo |
 | Cursor, VS Code | Servidor MCP | Não testado no aplicativo; o servidor passa com o cliente oficial do protocolo |
 | Modelos locais (Ollama e outros) | Instruções e terminal | Não testado |
 

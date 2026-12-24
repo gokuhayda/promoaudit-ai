@@ -1,6 +1,9 @@
 # PromoAudit AI
 
-![PromoAudit AI. Descubra. Cruze. Verifique. Sorteios, cupons, descontos e preços.](marca/banner.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="marca/banner-pt-escuro.svg">
+  <img src="marca/banner-pt-claro.svg" width="100%" alt="PromoAudit AI. Descubra. Cruze. Verifique. Sorteios, cupons, descontos e preços.">
+</picture>
 
 *Question everything. Verify independently.*
 
@@ -8,19 +11,29 @@
 
 A IA que você já usa pesquisa, lê e conversa. O PromoAudit acrescenta roteiros de investigação, contas exatas, controle de evidências e os canais oficiais. Não há servidor, conta nem rastreamento.
 
-[English](README.en.md) · [Instalar em cada IA](docs/INSTALAR.md) · [Tutorial](docs/TUTORIAL.md) · [Comandos](docs/COMANDOS.md) · [O que foi testado](docs/TESTES.md)
+[English](README.en.md) · [Instalar em cada IA](docs/INSTALAR.md) · [Guias ilustrados](docs/guias/LEIA.md) · [Academia](docs/academia/LEIA.md) · [Quest](quest/LEIA.md) · [Comandos](docs/COMANDOS.md) · [O que foi testado](docs/TESTES.md)
+
+<details open>
+<summary>Veja rodando, em 33 segundos (recolha para parar a animação)</summary>
+
+![O programa refaz a conta de um sorteio inventado, mostra números que nunca saem, lista explicações para a diferença, barra uma acusação e abre a Quest.](marca/demo/demo-pt.gif)
+
+Gravação real, com promoção inventada. Passo a passo com imagens paradas: [primeira auditoria](docs/guias/4-primeira-auditoria.md).
+</details>
 
 ## Peça assim
 
 | Você diz | O que acontece |
 |---|---|
 | "Confira se este sorteio está correto" | A IA lê a regra, o motor refaz a conta e compara com o divulgado |
-| "Confira meus números da sorte" | Compara os seus números sem guardar nenhum |
+| "Confira meus números da sorte" | Compara os seus números sem guardar nenhum, ou usa o cofre que fica só no seu computador |
+| "Qual é a minha chance de verdade?" | Conta exata com a emissão da extração, e um intervalo quando falta o dado |
 | "O que teria de ser verdade para sair esse número?" | Deduz a condição exata, mostra as hipóteses que coexistem e o documento que decide |
 | "Investigue as promoções dessa empresa nos últimos cinco anos" | Consulta o cadastro oficial e mostra o histórico |
 | "Essa Black Friday é falsa?" | Compara a oferta com preços datados de antes |
 | "Encontre cupons dessa pizzaria" | Procura cupons públicos e confere as condições |
 | "Descubra falhas neste desconto" | Simula a regra do cupom, sem tocar na loja |
+| "Leia esta foto do regulamento" | Lê no seu computador, oculta CPF e pede que você confira cada algarismo |
 | "Esse vídeo se contradiz?" | Marca os números e datas da transcrição e compara cada afirmação com o regulamento e o carrinho |
 | "Qual é o mínimo que preciso pedir à empresa?" | Aponta o dado mais barato que decide, muitas vezes um total, sem a lista |
 | "Escreva para a empresa e acompanhe" | Confere o endereço, mostra a prévia e só segue com a sua aprovação; depois controla prazo e resposta |
@@ -61,7 +74,10 @@ promoaudit desafio
 
 ## Como funciona
 
-![Fontes públicas, leitura, cálculo, refutação e relatório. Se a refutação acha erro na leitura, volta e refaz.](marca/fluxo.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="marca/fluxo-pt-escuro.svg">
+  <img src="marca/fluxo-pt-claro.svg" width="100%" alt="Fontes públicas, leitura, cálculo, refutação, relatório e, por último, você decide. Se a refutação acha erro na leitura, volta e refaz.">
+</picture>
 
 A IA pode errar a leitura, então cada decisão cita o item do regulamento. A conta é feita por código, que não erra a soma e não conhece empresa nenhuma. Antes de apontar uma diferença, o método manda procurar aditamento, desclassificação e erro próprio.
 
@@ -79,7 +95,13 @@ Leia a [política de divulgação responsável](docs/politicas/RESPONSIBLE_DISCL
 
 ## Aprenda jogando
 
-`promoaudit desafio` abre dez promoções inventadas. Metade está certa, e descobrir isso vale o mesmo. Há também uma trilha de enigmas em [quest/LEIA.md](quest/LEIA.md).
+![Medalhas, troféus e figurinhas da PromoAudit Quest](marca/quest/colecao.png)
+
+A [PromoAudit Quest](quest/LEIA.md) tem 18 promoções inventadas, uma [academia de cinco níveis](docs/academia/LEIA.md), uma trilha de enigmas e doze ovos escondidos. Há medalhas, figurinhas, troféus e um certificado que você mesmo emite e qualquer um confere. Descobrir que a promoção estava certa vale o mesmo que achar uma diferença; suspeita não vale ponto.
+
+```bash
+promoaudit quest
+```
 
 ## Participe
 
@@ -90,3 +112,4 @@ Criado e mantido por Éric G. R. Sena ([GitHub](https://github.com/gokuhayda)). 
 O PromoAudit AI pode cometer erros. Verifique os resultados em fontes oficiais.
 
 <!-- Toda urna precisa girar antes de falar. O programa também: experimente "promoaudit girar". Boa caçada. -->
+<!-- OVO-01. Quarenta grupos de mil números, e você tem oito. Uma chance em quantas? promoaudit quest OVO-01 RESPOSTA -->

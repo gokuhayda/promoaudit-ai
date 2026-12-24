@@ -1,6 +1,9 @@
 # PromoAudit AI
 
-![PromoAudit AI. Discover. Cross-check. Verify. Prize draws, coupons, discounts and prices.](marca/card-en.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="marca/banner-en-escuro.svg">
+  <img src="marca/banner-en-claro.svg" width="100%" alt="PromoAudit AI. Discover. Cross-check. Verify. Prize draws, coupons, discounts and prices.">
+</picture>
 
 *Question everything. Verify independently.*
 
@@ -8,7 +11,15 @@
 
 The AI you already use does the searching, reading and talking. PromoAudit adds investigation playbooks, exact arithmetic, evidence control and the official complaint channels. There is no server, account or tracking.
 
-[Português](README.md) · [Install guide](docs/INSTALAR.md) · [Tutorial](docs/TUTORIAL.md) · [What was tested](docs/TESTES.md) (guides in Portuguese)
+[Português](README.md) · [Install guide](docs/INSTALAR.md) · [Tutorial](docs/TUTORIAL.md) · [What was tested](docs/TESTES.md) (in Portuguese) · [Illustrated guides](docs/guias/README.en.md) · [Academy](docs/academia/README.en.md) · [Quest](quest/README.en.md)
+
+<details open>
+<summary>See it run in 33 seconds (collapse to stop the animation)</summary>
+
+![The program redoes a made-up draw, shows numbers that never come up, lists explanations for the gap, blocks an accusation and opens the Quest.](marca/demo/demo-en.gif)
+
+Real recording, made-up promotion; the program prints in Portuguese. Still images: [first audit](docs/guias/4-primeira-auditoria.en.md).
+</details>
 
 ## Ask things like
 
@@ -59,6 +70,11 @@ promoaudit help
 
 ## How it works
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="marca/fluxo-en-escuro.svg">
+  <img src="marca/fluxo-en-claro.svg" width="100%" alt="Public sources, reading, maths, refutation, report and, last, you decide. If refutation finds a reading mistake, go back and redo.">
+</picture>
+
 The AI can misread, so every decision cites a clause. Code does the maths; it knows no company. Before reporting a difference, the method requires looking for amendments, disqualifications and your own mistakes. One explained problem does not hide another: contradictory dates are reported even when the number is right.
 
 A difference does not prove wrongdoing, and a match does not prove everything went well.
@@ -75,7 +91,9 @@ Read the [responsible disclosure policy](docs/politicas/RESPONSIBLE_DISCLOSURE_P
 
 ## Learn by playing
 
-`promoaudit desafio` opens ten made-up promotions. Half are fine, and finding that out scores the same.
+![PromoAudit Quest medals, trophies and stickers](marca/quest/colecao.png)
+
+[PromoAudit Quest](quest/README.en.md) has 18 made-up promotions, a [five-level academy](docs/academia/README.en.md), a riddle trail and twelve hidden eggs. You collect medals, stickers and trophies, and issue your own certificate that anyone can check. Finding that a promotion was right pays as much as finding a difference; suspicion pays nothing.
 
 ## Take part
 
@@ -86,3 +104,6 @@ Most documentation is in Portuguese, like the source documents. The website work
 Created and maintained by Éric G. R. Sena ([GitHub](https://github.com/gokuhayda)). MIT licence for code and original text.
 
 PromoAudit AI can make mistakes. Check the results against official sources.
+
+<!-- Every drum must spin before it speaks. So must the program: try "promoaudit girar". Happy hunting. -->
+<!-- OVO-01. Forty groups of a thousand numbers, and you hold eight. One chance in how many? promoaudit quest OVO-01 ANSWER -->

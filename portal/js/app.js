@@ -20,12 +20,13 @@
     en = v; document.documentElement.lang = en ? "en" : "pt-BR"; document.title = en ? TITULO[1] : TITULO[0];
     estat.forEach((pt, e) => { e.textContent = en ? e.dataset.en : pt; });
     const b = $("#idioma"); b.textContent = en ? "Português" : "English"; b.lang = en ? "pt-BR" : "en";
-    guardar.por("idioma", en ? "en" : "pt"); $("nav").setAttribute("aria-label", t("Principal", "Main")); rotuloTema(); redesenhar.forEach(f => f());
+    guardar.por("idioma", en ? "en" : "pt"); $("nav").setAttribute("aria-label", t("Principal", "Main")); rotuloTema(); figuras(); redesenhar.forEach(f => f());
   }
   const escuro = () => document.documentElement.dataset.tema ? document.documentElement.dataset.tema === "escuro" : matchMedia("(prefers-color-scheme:dark)").matches;
   function rotuloTema() { $("#tema").textContent = escuro() ? t("Tema claro", "Light theme") : t("Tema escuro", "Dark theme"); }
+  function figuras() { const l = en ? "en" : "pt", c = escuro() ? "escuro" : "claro"; $$("img[data-fig]").forEach(i => { i.src = `img/${i.dataset.fig}-${l}-${c}.svg`; i.alt = en ? i.dataset.altEn : i.dataset.alt; }); const v = $("#demo"); if (v && v.dataset.l !== l) { v.dataset.l = l; v.poster = `img/demo-${l}.png`; v.src = `img/demo-${l}.webm`; v.setAttribute("aria-label", t("Demonstração gravada do programa rodando, sem som", "Recorded demo of the program running, no sound")); } }
   $("#idioma").onclick = () => idioma(!en);
-  $("#tema").onclick = () => { document.documentElement.dataset.tema = escuro() ? "claro" : "escuro"; guardar.por("tema", document.documentElement.dataset.tema); rotuloTema(); };
+  $("#tema").onclick = () => { document.documentElement.dataset.tema = escuro() ? "claro" : "escuro"; guardar.por("tema", document.documentElement.dataset.tema); rotuloTema(); figuras(); };
   if (["claro", "escuro"].includes(guardar.ler("tema"))) document.documentElement.dataset.tema = guardar.ler("tema");
   function ir(foco) {
     const id = $$("main>section").some(s => "#" + s.id === location.hash) ? location.hash.slice(1) : "inicio";
@@ -143,8 +144,7 @@
 
   /* desafios */
   const CONC = { regular: ["Está certo", "It is right"], divergente: ["Está errado, e dá para mostrar", "It is wrong, and it can be shown"], ambiguo: ["O texto permite mais de uma leitura", "The text allows more than one reading"], sem_dados: ["Falta dado para concluir", "Not enough data to conclude"] };
-  let D = null, feitos = new Set();
-  try { feitos = new Set(JSON.parse(guardar.ler("desafios") || "[]")); } catch { /* recomeça */ }
+  let D = null;
   const hex = s => Uint8Array.from(s.match(/../g), x => parseInt(x, 16)), norm = s => String(s).normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   async function abrir(b, resp) {
     const S = crypto.subtle, e = new TextEncoder(), k0 = await S.importKey("raw", e.encode(norm(resp)), "PBKDF2", false, ["deriveBits"]);
@@ -155,22 +155,23 @@
     return new TextDecoder().decode(c);
   }
   function festa() { if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; const cores = ["#38bdf8", "#4ade80", "#fbbf24", "#f472b6"]; por("#festa", ...Array.from({ length: 40 }, (_, i) => { const x = el("i"); x.style.left = Math.random() * 100 + "vw"; x.style.background = cores[i % 4]; x.style.animationDelay = Math.random() * .6 + "s"; return x; })); setTimeout(() => $("#festa").replaceChildren(), 3500); }
-  function placar() { $("#placar").textContent = t(`Resolvidos neste navegador: ${feitos.size} de ${D ? D.length : 10}. Pontos: ${feitos.size * 100}.`, `Solved in this browser: ${feitos.size} of ${D ? D.length : 10}. Points: ${feitos.size * 100}.`); }
+  const Q = Quest.tela({ $, t, el, por, caixa, abrir, festa });
+  function placar() { const n = Q.feitos().size; $("#placar").textContent = t(`Resolvidos neste navegador: ${n} de ${D ? D.length : 18}.`, `Solved in this browser: ${n} of ${D ? D.length : 18}.`); }
   function desafios() {
-    if (!D) return; placar();
+    if (!D) return; placar(); const feitos = Q.feitos();
     const antes = new Map($$("#lista-desafios details").map(x => [x.dataset.id, { aberto: x.open, valores: [...x.querySelectorAll("select,input")].map(c => c.value) }]));
     por("#lista-desafios", ...D.map(d => {
       const x = el("details"), s = el("summary"), f = el("form"), out = el("div", null, { class: "saida", role: "status" }); s.append(`${d.id}. `, el("span", d.titulo, { lang: "pt-BR" }), feitos.has(d.id) ? t(" (resolvido)", " (solved)") : "");
       const l = el("label", t("Sua conclusão", "Your conclusion")), sel = el("select"); Object.entries(CONC).forEach(([k, v]) => sel.append(new Option(t(...v), k))); l.append(sel); f.append(l); let inp = null;
       if (d.pede_numero) { const l2 = el("label", t("Número", "Number")); inp = el("input", null, { autocomplete: "off", required: "" }); l2.append(inp); f.append(l2); }
       const b = el("button", t("Conferir", "Check"), { class: "botao" }); f.append(b);
-      f.onsubmit = async ev => { ev.preventDefault(); b.disabled = true; try { const r = await abrir(d.bloco, sel.value + (inp ? inp.value : "")); if (r) { const nova = !feitos.has(d.id); feitos.add(d.id); guardar.por("desafios", JSON.stringify([...feitos])); placar(); out.replaceChildren(caixa("ok", el("p", t("Certo! 100 pontos.", "Right! 100 points."), { class: "grande" }), el("p", r, { lang: "pt-BR" }))); if (nova) festa(); } else out.replaceChildren(caixa("alerta", el("p", t("Ainda não. Releia o regulamento e tente derrubar a sua conclusão.", "Not yet. Read the rules again and try to prove yourself wrong.")))); } finally { b.disabled = false; } };
+      f.onsubmit = async ev => { ev.preventDefault(); b.disabled = true; try { const r = await abrir(d.bloco, sel.value + (inp ? inp.value : "")); if (r) { const nova = !Q.feitos().has(d.id), g = await Q.marcarDesafio(d.id, sel.value); placar(); out.replaceChildren(caixa("ok", el("p", t("Certo! 100 pontos.", "Right! 100 points."), { class: "grande" }), el("p", r, { lang: "pt-BR" }), Q.aviso(g))); if (nova) festa(); } else { await Q.errou(d.id); out.replaceChildren(caixa("alerta", el("p", t("Ainda não. Releia o regulamento e tente derrubar a sua conclusão.", "Not yet. Read the rules again and try to prove yourself wrong.")))); } } finally { b.disabled = false; } };
       x.append(s, el("pre", d.texto, { lang: "pt-BR" }), f, out); x.dataset.id = d.id;
       const a = antes.get(String(d.id)); if (a) { x.open = a.aberto; f.querySelectorAll("select,input").forEach((c, i) => { if (a.valores[i] != null) c.value = a.valores[i]; }); }
       return x;
     }));
   }
-  $("#apagar").onclick = () => { feitos.clear(); guardar.por("desafios", "[]"); desafios(); $("#apagar").textContent = t("Progresso apagado", "Progress deleted"); };
+  $("#apagar").onclick = () => { Q.apagar(); desafios(); $("#apagar").textContent = t("Progresso apagado", "Progress deleted"); };
 
   /* arquivo */
   async function arquivo() {
@@ -182,8 +183,8 @@
 
   redesenhar.push(() => { if ($("#s-sorteio").firstChild) sorteio(); if ($("#s-desconto").firstChild) desconto(); radar();
     const tipo = $("#f-minuta").elements.tipo.value, tinha = $("#s-minuta").firstChild; direitos(); if (tinha) { $("#f-minuta").elements.tipo.value = tipo; $("#f-minuta").requestSubmit(); }
-    desafios(); arquivo(); if (AV) { por("#avisos", ...(en ? AV.en : AV.pt).map(x => el("li", x))); } });
+    desafios(); Q.redesenhar(); arquivo(); if (AV) { por("#avisos", ...(en ? AV.en : AV.pt).map(x => el("li", x))); } });
   idioma(guardar.ler("idioma") === "en"); ir(false);
-  Promise.all(["juridico", "minutas", "avisos", "desafios", "linguagem"].map(n => fetch(`dados/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }))).then(([a, b, c, d, l]) => { Linguagem.carregar(l); J = a; MIN = b; AV = c; D = d.desafios; redesenhar.forEach(f => f()); })
-    .catch(() => { ["#s-canal", "#lista-desafios"].forEach(s => por(s, caixa("erro", el("p", t("Não consegui carregar esta parte. Recarregue a página.", "This part did not load. Please reload the page."))))); });
+  Promise.all(["juridico", "minutas", "avisos", "desafios", "linguagem", "quest"].map(n => fetch(`dados/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }))).then(async ([a, b, c, d, l, q]) => { Linguagem.carregar(l); J = a; MIN = b; AV = c; D = d.desafios; await Q.iniciar(q); redesenhar.forEach(f => f()); })
+    .catch(() => { ["#s-canal", "#lista-desafios", "#painel"].forEach(s => por(s, caixa("erro", el("p", t("Não consegui carregar esta parte. Recarregue a página.", "This part did not load. Please reload the page."))))); });
 })();

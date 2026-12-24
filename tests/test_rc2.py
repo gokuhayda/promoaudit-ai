@@ -30,7 +30,7 @@ class PluginIsolado(unittest.TestCase):
         self.assertEqual({p.name for p in PLUGIN.iterdir() if p.suffix != ".egg-info"} - {"__pycache__"}, set(re.findall(r'"([^"]+)"', lista)))
         nomes = [p.relative_to(PLUGIN).as_posix() for p in PLUGIN.rglob("*") if p.is_file()]
         self.assertFalse([n for n in nomes if n.split("/")[0] in ("lab", "tests", "scripts", "portal", "harness")])
-        self.assertEqual(len(list((PLUGIN / "skills").glob("*/SKILL.md"))), 10)
+        self.assertEqual(len(list((PLUGIN / "skills").glob("*/SKILL.md"))), 12)
         fonte = json.loads((RAIZ / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"][0]["source"]
         self.assertEqual(fonte, "./plugin")
 

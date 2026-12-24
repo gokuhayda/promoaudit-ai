@@ -2,6 +2,8 @@
 
 Os números de 5 algarismos não são todos possíveis: a extração vai de 00001 até a quantidade emitida, e a emissão muda conforme o
 dia. Uma regra que supõe 00000 a 99999 pode criar números que nunca saem e outros que saem mais. Aqui a conta é exata, sem simulação.
+
+OVO-02: numa quarta-feira com 92.000 bilhetes, quantos números de cinco algarismos nunca saem? promoaudit quest OVO-02 RESPOSTA
 """
 import json
 from collections import Counter
