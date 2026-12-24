@@ -18,7 +18,7 @@ dynamic = ["version"]
 [project.optional-dependencies]
 pdf = ["pypdf>=7.3,<8"]
 mcp = ["mcp>=2.4,<3; python_version >= '3.11'"]
-ots = ["opentimestamps-client>=0.8,<1"]
+ots = ["opentimestamps-client>=0.8,<1; python_version >= '3.11'"]
 tudo = ["promoaudit-ai[pdf,mcp]"]
 
 [project.scripts]

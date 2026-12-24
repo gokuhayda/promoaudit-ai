@@ -53,11 +53,13 @@ class Anexos(unittest.TestCase):
             self.assertIn("CPF", str(self.um(n, f(CPF)).get("recusado")), n)
             self.assertNotIn("recusado", self.um(n, f("regra do item 4")), n)
 
-    def test_acusacao_so_avisa_e_embargo_recusa(self):
+    def test_acusacao_e_embargo_recusam(self):
+        """Até a rc.4 a acusação em anexo só gerava aviso, e a mensagem saía."""
         for n, f in FORMATOS.items():
-            r = self.um(n, f("a loja cometeu fraude"))
-            self.assertIn("acusatória", str(r.get("conferir")), n)
+            self.assertIn("acusa", str(self.um(n, f("a loja cometeu fraude")).get("recusado")), n)
+            r = anexos.conferir([self.t / n], [n])[0][0]  # a pessoa declarou: é documento de outro
             self.assertNotIn("recusado", r, n)
+            self.assertIn("documento de terceiro", str(r["conferir"]), n)
         lista = self.t / "lista"
         lista.write_text("Festa Zeta\n", encoding="utf-8")
         with mock.patch.dict(os.environ, {"PROMOAUDIT_EMBARGO": str(lista)}):
@@ -66,17 +68,20 @@ class Anexos(unittest.TestCase):
             self.assertIn("embargo", str(self.um("festa-zeta.png", b"\x89PNG\0").get("recusado")))
 
     def test_o_que_nao_da_para_ler_e_dito(self):
-        for n, b in {"foto.png": b"\x89PNG\r\n\x1a\n\0\0", "a.exe": b"MZ\0\0", "quebrado.zip": b"PK\x03\x04xxxx", "x.zip": zipa(a_x_exe="MZ"), "ruim.pdf": b"%PDF-1.4 nada"}.items():
-            self.assertTrue(self.um(n, b).get("conferir"), n)
+        for n, b in {"a.exe": b"MZ\0\0", "quebrado.zip": b"PK\x03\x04xxxx", "x.zip": zipa(a_x_exe="MZ\0\0"), "falso.pdf": b"nada"}.items():
+            self.assertTrue(self.um(n, b).get("recusado"), n)
+        r = self.um("foto.png", b"\x89PNG\r\n\x1a\n\0\0")
+        self.assertNotIn("recusado", r)
+        self.assertIn("é foto", str(r["conferir"]))
 
     def test_compactado_hostil(self):
         bomba = zipa(a_x_txt="0" * (60 << 20))
-        self.assertIn("suspeita", str(self.um("b.zip", bomba)["conferir"]))
-        self.assertIn("2000 itens", str(self.um("m.zip", zipa(**{f"f{i}": "" for i in range(2001)}))["conferir"]))
+        self.assertIn("suspeita", str(self.um("b.zip", bomba)["recusado"]))
+        self.assertIn("2000 itens", str(self.um("m.zip", zipa(**{f"f{i}": "" for i in range(2001)}))["recusado"]))
         z = zipa(a_x_txt=CPF)
         for _ in range(6):
             z = zipa(a_x_zip=z)
-        self.assertIn("excesso", str(self.um("f.zip", z)["conferir"]))
+        self.assertIn("excesso", str(self.um("f.zip", z)["recusado"]))
         self.assertEqual([x.name for x in self.t.iterdir() if x.suffix != ".zip"], [])  # nada é extraído
 
     def test_cpf_depois_do_limite_de_uma_leitura(self):

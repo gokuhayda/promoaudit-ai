@@ -28,16 +28,27 @@
   let D = null, R = null;
   function carregar(d) {
     D = d; const g = (p, f) => new RegExp(p, f || "");
-    R = { ac: g(d.acusacao), ino: g(d.inocentes, "g"), norma: g(d.norma, "g"), contra: g(d.contradiz), prat: g(d.praticou), inst: g(d.institucional), usei: g(d.usei, "g"), fortes: g(d.fortes), inteira: g(`^(?:${d.fortes})$`), dep: g(d.minusculo_depois, "g"), ant: g(d.minusculo_antes, "g"), sob: g(d.sobrenome_depois, "g"), tema: g(d.tema, "g"), quem: g(d.quem_fez), avesso: g(`^(?:${d.avesso})$`), extenso: g(d.cpf_extenso), nao: new Set(d.nao_e_nome), pre: new Set(d.prenomes.split(" ")) };
+    R = { ac: g(d.acusacao), ino: g(d.inocentes, "g"), norma: g(d.norma, "g"), contra: g(d.contradiz), prat: g(d.praticou), inst: g(d.institucional), usei: g(d.usei, "g"), longe: d.longe.map((p, k) => g(p, k < 2 ? "g" : "")), paginas: new Set(d.paginas), fortes: g(d.fortes), inteira: g(`^(?:${d.fortes})$`), dep: g(d.minusculo_depois, "g"), ant: g(d.minusculo_antes, "g"), sob: g(d.sobrenome_depois, "g"), tema: g(d.tema, "g"), quem: g(d.quem_fez), avesso: g(`^(?:${d.avesso})$`), extenso: g(d.cpf_extenso), nao: new Set(d.nao_e_nome), pre: new Set(d.prenomes.split(" ")) };
   }
   const troca = (t, m) => { let r = ""; for (const c of t) r += Object.hasOwn(m, c) ? m[c] : c; return r; };
   const semInvisivel = t => t.replace(/[\p{Cf}\p{Co}]|(?![\n\t\r])\p{Cc}/gu, "");
   const plano = t => troca(troca(troca(semInvisivel(String(t)), D.parecidas).toLowerCase(), D.parecidas).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase(), D.parecidas);
-  const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", commat: "@", period: ".", hyphen: "-", sol: "/", num: "#", percnt: "%", lowbar: "_", colon: ":", shy: "", zwnj: "", zwj: "", ZeroWidthSpace: "" };
-  const W1252 = () => new TextDecoder("windows-1252");
+  /* Mesmo algoritmo de html.unescape, com a tabela HTML5 inteira: entidade sem ponto e vírgula também vale. */
+  const C1 = { 0: "\ufffd", 13: "\r", 128: "€", 129: "\x81", 130: "‚", 131: "ƒ", 132: "„", 133: "…", 134: "†", 135: "‡", 136: "ˆ", 137: "‰", 138: "Š", 139: "‹", 140: "Œ", 141: "\x8d", 142: "Ž", 143: "\x8f", 144: "\x90", 145: "‘", 146: "’", 147: "“", 148: "”", 149: "•", 150: "–", 151: "—", 152: "˜", 153: "™", 154: "š", 155: "›", 156: "œ", 157: "\x9d", 158: "ž", 159: "Ÿ" };
+  const invalido = n => (n >= 1 && n <= 8) || n === 11 || (n >= 14 && n <= 31) || (n >= 127 && n <= 159) || (n >= 0xfdd0 && n <= 0xfdef) || (n & 0xfffe) === 0xfffe;
+  function entidade(m, s) {
+    if (s[0] === "#") {
+      const n = /^#x/i.test(s) ? parseInt(s.slice(2).replace(";", ""), 16) : parseInt(s.slice(1).replace(";", ""), 10);
+      if (Object.hasOwn(C1, n)) return C1[n];
+      return n >= 0xd800 && n <= 0xdfff || n > 0x10ffff ? "\ufffd" : invalido(n) ? "" : String.fromCodePoint(n);
+    }
+    if (Object.hasOwn(D.entidades, s)) return D.entidades[s];
+    for (let k = s.length - 1; k > 1; k--) if (Object.hasOwn(D.entidades, s.slice(0, k))) return D.entidades[s.slice(0, k)] + s.slice(k);
+    return m;
+  }
   function decodificar(t) {
     t = t.replace(/(?:%[0-9a-f]{2})+/gi, m => new TextDecoder().decode(Uint8Array.from(m.slice(1).split("%"), h => parseInt(h, 16))));
-    return t.replace(/&#x([0-9a-f]{1,6});?|&#(\d{1,7});?|&([a-z]+);/gi, (m, h, n, e) => { const c = h ? parseInt(h, 16) : n ? Number(n) : null; if (c != null) return c >= 128 && c < 160 ? W1252().decode(Uint8Array.of(c)) : c > 0 && c < 0x110000 && !(c >= 0xd800 && c < 0xe000) ? String.fromCodePoint(c) : ""; return ENT[e] ?? m; });
+    return t.replace(/&(#[0-9]+;?|#[xX][0-9a-fA-F]+;?|[^\t\n\f <&#;]{1,32};?)/g, entidade);
   }
   const lim = t => troca(semInvisivel(t).normalize("NFKC"), D.digitos);
   function abrir(t) {
@@ -71,7 +82,8 @@
   function soOCaminho(m) {
     if (!oficial(m)) return m;
     const c = plano(abreUrl(abreUrl(m.replace(/^(?:https?:\/\/)?[^/?#]*/i, "")))).replace(/[-_/+.?=&#%]+/g, " ");
-    return " . " + (R.quem.test(c) ? c : c.replace(R.tema, " ")) + " . ";
+    const limpo = c.replace(R.tema, " "), sobra = (limpo.match(/[\p{L}\p{N}]+/gu) || []).some(p => !R.paginas.has(p) && !/^\d{1,8}$/.test(p));
+    return " . " + (sobra || R.quem.test(c) ? c : limpo) + " . ";
   }
   function acusacao(texto) {
     texto = String(texto); const f = FALSO_OFICIAL.exec(texto); if (f) return f[1];
@@ -86,7 +98,24 @@
     }
     return null;
   }
-  const institucional = t => leituras(t).some(v => v.split(/[\n\r]/).some(l => /promo.{0,3}audit/.test(l) && R.inst.test(l.replace(/[*_`|"“”#>~]+/g, " ").replace(/\s+/g, " ").replace(R.usei, " . "))));
+  const corrido = l => l.replace(/[*_`|"“”#>~]+/g, " ").replace(/\s+/g, " ").replace(R.usei, " . ");
+  function longe(l) {
+    const [marca, verbo, outro, forma, passiva, frase] = R.longe;
+    for (const f of l.split(frase)) {
+      if (passiva.test(f)) return true;
+      for (const m of f.matchAll(marca)) {
+        const fim = f.slice(m.index + m[0].length, m.index + m[0].length + D.janela);
+        if (/^ (nao|does not|did not) (?!so |apenas |somente |only )/.test(fim)) continue;
+        for (const x of fim.matchAll(verbo)) if (!forma.test(x[0]) && !outro.test(fim.slice(0, x.index))) return true;
+      }
+    }
+    return false;
+  }
+  const institucional = t => leituras(t).some(v => {
+    if (!/promo.{0,3}audit/.test(v)) return false;
+    const u = v.replace(/\r\n?|[\x0b\x0c\x1c-\x1e\x85\u2028\u2029]/g, "\n");
+    return [...u.split("\n"), ...u.split(/\n\s*\n|\n(?=\s*(?:[-*#>|+•]|\d{1,3}[.)] ))/)].map(corrido).some(l => R.inst.test(l) || longe(l)) || R.longe[6].test(corrido(v).replace(/[-•+]+(?=\s)|\s+/g, " ").replaceAll("  ", " "));
+  });
   function alfabetos(t) {
     if (BIDI.test(t) || BIDI.test(decodificar(t))) return "sinal que inverte a leitura";
     for (const p of semInvisivel(String(t)).normalize("NFKD").match(/[\p{L}\p{N}_]+/gu) || []) {

@@ -14,6 +14,7 @@ from pathlib import Path
 from promoaudit import dossie, evidencias
 from promoaudit.comandos import Contexto, executar
 from tests.corpus_a21 import ACUSA, ATRIBUI, PESSOAL
+from tests.fabrica import pdf
 from tests.test_mecanismo import BIL, REGRA
 
 D = {"titulo": "Conferência da promoção inventada Lume", "autor": "Ana Prado", "destinatario": "Secretaria Fictícia de Prêmios", "classe": "REQUIRES_CLARIFICATION", "promocao": {"nome": "Lume", "certificado": "99.000001/2030", "empresa": "Loja Lume"},
@@ -29,7 +30,7 @@ class Dossie(unittest.TestCase):
         self.ctx = Contexto(pasta=self.t)
 
     def test_completo_e_reproduzivel(self):
-        (self.t / "regulamento.pdf").write_bytes(b"%PDF original")
+        (self.t / "regulamento.pdf").write_bytes(pdf(["original"]))
         r = executar("dossie", {"conteudo": D, "pasta": str(self.t / "d"), "anexos": [str(self.t / "regulamento.pdf")]}, self.ctx)
         self.assertFalse(r["enviado"])
         self.assertTrue({"01_TEXTO.txt", "02_TEXTO_COMPACTO.txt", "03_RELATORIO.html", "03_RELATORIO.md", "04_MATRIZ_DE_EVIDENCIAS.csv", "05_REPRODUCAO.py", "ORDEM_DE_ENVIO.md", "grafico_posicao.svg", "grafico_sensibilidade.svg", "manifesto.json", "SHA256SUMS.txt", "regulamento.pdf"} <= set(r["arquivos"]))
@@ -94,7 +95,7 @@ class Prontidao(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
             for i, n in enumerate(nomes):
-                (t / n).write_text(f"conteudo {i}", encoding="utf-8")
+                (t / n).write_bytes(pdf([f"conteudo {i}"]) if n.endswith(".pdf") else f"conteudo {i}".encode())
             (t / "campo").write_text(texto or self.TEXTO, encoding="utf-8")
             r = executar("prontidao-protocolo", {"texto": str(t / "campo"), "anexos": [str(t / n) for n in nomes]}, Contexto(pasta=t))
         return r["pronto"], {i["item"].split(" (")[0]: i["estado"] for i in r["itens"]}

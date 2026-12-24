@@ -258,10 +258,10 @@ class Fluxo(unittest.TestCase):
 
     def test_limites(self):
         self.assertTrue(self.redigir(cc=["a@b.com", "c@b.com"])["pronto"])
-        a = self.t / "grande.bin"
-        a.write_bytes(b"0" * (C.MAX_MB << 20))
+        a = self.t / "grande.png"  # foto: não é aberta como texto
+        a.write_bytes(b"\x89PNG\r\n\x1a\n" + b"\0" * ((C.MAX_MB << 20) - 8))
         self.assertTrue(self.redigir(anexos=[str(a)])["pronto"])
-        a.write_bytes(b"0" * ((C.MAX_MB << 20) + 1))
+        a.write_bytes(b"\x89PNG\r\n\x1a\n" + b"\0" * ((C.MAX_MB << 20) - 7))
         self.assertIn(f"somam {C.MAX_MB} MB", str(self.redigir(anexos=[str(a)])["bloqueios"]))
         fs = []
         for i in range(6):

@@ -11,6 +11,7 @@ from importlib import resources
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .anexos import conferir as conferir_anexos, guardar as guardar_originais, recusas
 from . import (__version__, acompanhamento, busca, casos, contradicoes, correspondencia, desafios, divulgacao, documentos, dossie as dossies, estatistica, evidencias, investigar, juridico, linguagem, logica_comercial, mecanismo, metadados, metodo, ofertas, precos, radar,
                rede, regras, relatorio, tempo)
 
@@ -163,7 +164,7 @@ PARAMS_EN = dict(x.split("=") for x in (
     "bilhetes=tickets calendario=calendar canal=channel casos=cases cenario=scenario certificado=certificate classe=classification cobrado=charged codigo_da_previa=preview_code conclusao=conclusion conferir=check conteudo=content contexto=context "
     "contraditorio=reply_heard cupom=coupon cupons=coupons dados=data_file data=date data_compra=purchase_date data_tipo=date_type de=since depois=after descricao=description dias=days elegiveis=eligible empresa=company evento=event eventos=events "
     "evidencias=evidence extracao=draw fatos=facts fonte=source fonte_bilhetes=tickets_source formato=format frete=shipping frete_agora=shipping_now frete_antes=shipping_before frete_oferta=offer_shipping habitual=usual historico=history impacto=impact "
-    "informados=disclosed inicio=start itens=items janela=window liberados=allowed limite=limit modalidade=type na_data=on_date nome=name nota=note novas_aplicacoes=new_only numero=number numeros=numbers observacoes=observations ofertas_json=offers "
+    "informados=disclosed inicio=start itens=items janela=window liberados=allowed limite=limit modalidade=type na_data=on_date nome=name nota=note novas_aplicacoes=new_only numero=number numeros=numbers originais=originals observacoes=observations ofertas_json=offers "
     "orcamento=budget origem=origin pagamento=payment pagina=page participante=participant pasta=folder pergunta=question politica=policy preco=price preco_anterior=was_price preco_atual=current_price preco_oferta=offer_price premio_minimo=min_prize "
     "pretendido=intended produto=product profundo=deep promocao=promotion promocional=promo_price promotora=promoter promotoras=promoters propriedade=property prova=proof publicado=published refutacao_concluida=refutation_done regiao=region "
     "registrar=record regra=rule reproducoes=reproductions resposta=answer respostas=answers resultado=result resultados=results revisado=reviewed revisor=reviewer saida=output semente=seed situacao=status taxas=fees tema=topic teste=test texto=text "
@@ -481,8 +482,18 @@ def calcular(ctx, regra, resposta, bilhetes, extracao, publicado, elegiveis, fon
     nota = None
     if any("?" in str(b) for b in bilhetes):
         ps, fora = regras.ilegiveis(regra, bilhetes)
+        lista = _ler_elegiveis(ctx, regra, elegiveis) if elegiveis else None
+        if lista and len(ps) > 1 and not fora:  # várias referências podem levar ao mesmo contemplado: com a lista dá para saber
+            ds = {n: busca.determinar(regra, regras.ler_numero(regra, n), lista) for n in sorted(ps)}
+            fim = {d["contemplado"] for d in ds.values()}
+            cl = {classificar(regra, regras.ler_numero(regra, n), publicado, lista)[0] for n in ds}
+            if len(fim) == 1 and None not in fim and len(cl) == 1:
+                c1, m1 = classificar(regra, regras.ler_numero(regra, next(iter(ds))), publicado, lista)
+                return {"referencia": None, "referencias_possiveis": sorted(ps)[:20], "quantas_possiveis": len(ps), "contemplado_em_todas": fim.pop(), "ilegivel": "o algarismo ilegível muda a referência, mas não o contemplado: todas as leituras possíveis levam ao mesmo número da lista",
+                        "por_referencia": [{"referencia": n, "situacao": d["situacao_referencia"], "descartados_antes": [x for x in d["percurso"] if x["estado"] != "elegivel"][:10]} for n, d in list(ds.items())[:20]],
+                        "extracao": origem, "publicado": publicado, "classe": c1, "motivo": m1, "aviso": AVISO}
         if len(ps) != 1 or fora:
-            cls = {classificar(regra, regras.ler_numero(regra, n), publicado) for n in ps}
+            cls = {classificar(regra, regras.ler_numero(regra, n), publicado, lista) for n in ps}
             um = cls.pop() if len(cls) == 1 and not fora and publicado else ("INSUFFICIENT_DATA", "o algarismo ilegível muda o resultado: leia o bilhete em outra cópia ou na CAIXA")
             return {"referencia": None, "referencias_possiveis": sorted(ps)[:20], "quantas_possiveis": len(ps), "leituras_fora_da_faixa": fora, "extracao": origem, "classe": um[0], "motivo": um[1],
                     **({"publicado": publicado, "alguma_leitura_da_o_divulgado": any(re.sub(r"\D", "", n) == re.sub(r"\D", "", str(publicado)) for n in ps)} if publicado else {}), "aviso": AVISO}
@@ -492,14 +503,7 @@ def calcular(ctx, regra, resposta, bilhetes, extracao, publicado, elegiveis, fon
     s = {"referencia": r["numero"], **({"ilegivel": nota} if nota else {}), "passos": r["passos"], "extracao": origem, "lacunas": regra.get("lacunas", []), "conflitos": regra.get("conflitos", [])}
     estados = None
     if elegiveis:
-        estados = {}
-        for i, l in enumerate(ctx.arquivo(elegiveis).read_text(encoding="utf-8").splitlines(), 1):
-            if l.strip():
-                n, _, e = l.strip().partition(";")
-                n = regras.formatar(regra, regras.ler_numero(regra, n))
-                if n in estados:
-                    raise ErroUso(f"linha {i}: número repetido na lista")
-                estados[n] = e.strip() or "elegivel"
+        estados = _ler_elegiveis(ctx, regra, elegiveis)
         s["determinacao"] = busca.determinar(regra, r["valores"], estados)
     s["classe"], s["motivo"] = classificar(regra, r["valores"], publicado, estados)
     if publicado:
@@ -513,6 +517,18 @@ def calcular(ctx, regra, resposta, bilhetes, extracao, publicado, elegiveis, fon
         except regras.ErroRegra:
             pass
     return {**s, "aviso": AVISO}
+
+
+def _ler_elegiveis(ctx, regra, arquivo):
+    estados = {}
+    for i, l in enumerate(ctx.arquivo(arquivo).read_text(encoding="utf-8").splitlines(), 1):
+        if l.strip():
+            n, _, e = l.strip().partition(";")
+            n = regras.formatar(regra, regras.ler_numero(regra, n))
+            if n in estados:
+                raise ErroUso(f"linha {i}: número repetido na lista")
+            estados[n] = e.strip() or "elegivel"
+    return estados
 
 
 def classificar(regra, base, publicado, estados=None):
@@ -805,8 +821,11 @@ def validar_prova(ctx, arquivo, prova):
     return {**r, "aviso": "Carimbo de tempo mostra que o arquivo existia. Não prova autoria nem verdade."}
 
 
-def _dossie_simples(r, lista, destino):
+def _dossie_simples(r, lista, destino, originais=()):
     import shutil
+    vistos, _ = conferir_anexos(lista, originais)
+    if recusas(vistos):
+        raise ErroUso("; ".join(recusas(vistos)))
     texto, h = relatorio.gerar(r), relatorio.gerar(r, "html")
     if destino.exists():
         raise ErroUso("a pasta já existe; escolha outro nome")
@@ -817,30 +836,30 @@ def _dossie_simples(r, lista, destino):
         shutil.copyfile(a, destino / a.name)
     man = evidencias.criar_manifesto([p for p in destino.iterdir()])
     (destino / "manifesto.json").write_text(json.dumps(man, ensure_ascii=False, indent=2), encoding="utf-8")
-    return {"pasta": str(destino), "arquivos": [i["arquivo"] for i in man["itens"]], "enviado": False, "para_o_dossie_completo": "acrescente promocao, pedidos e, se houver, calculo", "aviso": divulgacao.AVISO_PT}
+    return {"pasta": str(destino), "arquivos": [i["arquivo"] for i in man["itens"]], "avisos": [f"{x['arquivo']}: {'; '.join(x['conferir'])}" for x in vistos if x.get("conferir")], "enviado": False, "para_o_dossie_completo": "acrescente promocao, pedidos e, se houver, calculo", "aviso": divulgacao.AVISO_PT}
 
 
 @comando("dossie", "dossier", "evidencia", "Monta relatório, memória, cenários, matriz, gráficos, textos, programa que refaz a conta e manifesto. Não envia", dados=P("arquivo", "conteúdo em JSON", posicional=True), conteudo=P("objeto", "conteúdo em JSON, direto"),
          anexos=P("lista", "regulamento e provas originais a copiar"), pasta=P(ajuda="nome da pasta a criar", obrigatorio=True), portal=P(ajuda="portal de destino", opcoes=list(dossies.PORTAIS), padrao="falabr"),
-         caso=P(ajuda="caso administrativo cujos contatos e respostas entram no dossiê"))
-def dossie(ctx, dados, conteudo, anexos, pasta, portal, caso):
+         caso=P(ajuda="caso administrativo cujos contatos e respostas entram no dossiê"), originais=P("lista", "anexos que são documento de terceiro, não texto seu"))
+def dossie(ctx, dados, conteudo, anexos, pasta, portal, caso, originais):
     if bool(dados) == bool(conteudo):
         raise ErroUso("informe o arquivo ou o conteúdo")
     destino = ctx.arquivo(pasta, existe=False)
     d, lista = conteudo or _ler_json(ctx, dados), [ctx.arquivo(a) for a in anexos or []]
     if isinstance(d, dict) and "promocao" not in d:  # forma curta: só relatório, anexos e manifesto
-        return _dossie_simples(d, lista, destino)
+        return _dossie_simples(d, lista, destino, originais or ())
     if caso:
         d = {**d, **{k: v for k, v in correspondencia.para_dossie(acompanhamento.carregar(ctx.pasta, caso), ctx.hoje.isoformat()).items() if v and k not in d}}
-    man, avisos = dossies.gravar(d, destino, lista, portal)
+    man, avisos = dossies.gravar(d, destino, lista, portal, originais or ())
     return {"pasta": str(destino), "arquivos": [i["arquivo"] for i in man["itens"]] + ["manifesto.json", "SHA256SUMS.txt"], "avisos": avisos, "enviado": False,
             "agora": ["leia tudo: vai sair em seu nome", "imprima 03_RELATORIO.html em PDF, ou peça ao seu agente que converta", "siga ORDEM_DE_ENVIO.md", "rode 'prontidao-protocolo' com o texto e os anexos escolhidos"], "aviso": divulgacao.AVISO_PT}
 
 
 @comando("prontidao-protocolo", "filing-readiness", "evidencia", "Confere texto e anexos antes de você protocolar: limites do portal, menções sem anexo, repetidos, lacunas", texto=P("arquivo", "arquivo com o texto do campo", obrigatorio=True, posicional=True), anexos=P("lista", "arquivos que você vai anexar", obrigatorio=True),
-         portal=P(ajuda="portal de destino", opcoes=list(dossies.PORTAIS), padrao="falabr"), liberados=P("lista", "trechos que a pessoa confirmou não serem de um particular"))
-def prontidao_protocolo(ctx, texto, anexos, portal, liberados):
-    return dossies.prontidao(ctx.arquivo(texto).read_text(encoding="utf-8-sig"), [ctx.arquivo(a) for a in anexos], portal, liberados or ())
+         portal=P(ajuda="portal de destino", opcoes=list(dossies.PORTAIS), padrao="falabr"), liberados=P("lista", "trechos que a pessoa confirmou não serem de um particular"), originais=P("lista", "anexos que são documento de terceiro, não texto seu"))
+def prontidao_protocolo(ctx, texto, anexos, portal, liberados, originais):
+    return dossies.prontidao(ctx.arquivo(texto).read_text(encoding="utf-8-sig"), [ctx.arquivo(a) for a in anexos], portal, liberados or (), originais or ())
 
 
 # ---------- jurídico
@@ -1300,12 +1319,12 @@ def caso_administrativo(ctx, acao, caso, assunto, canal, promocao, pedidos, even
 
 
 @comando("correspondencia", "correspondence", "juridico", "Mensagem formal a empresa ou órgão: confere o endereço, redige, pede sua aprovação e registra a prova. Quem envia é o seu e-mail, não o PromoAudit",
-         acao=P(ajuda="o que fazer", opcoes=["conferir-canal", "anexos", "redigir", "reiterar", "aprovar", "exportar", "registrar-envio", "comprovante"], obrigatorio=True, posicional=True), caso=P(ajuda="identificador do caso"),
+         acao=P(ajuda="o que fazer", opcoes=["conferir-canal", "anexos", "redigir", "reiterar", "aprovar", "exportar", "registrar-envio", "comprovante", "guardar-originais"], obrigatorio=True, posicional=True), caso=P(ajuda="identificador do caso"),
          para=P(ajuda="e-mail do destinatário"), cc=P("lista", "até 2 em cópia"), site=P(ajuda="site oficial, https"), fonte=P(ajuda="página onde o endereço aparece"), texto_da_fonte=P(ajuda="texto dessa página"), canal_conferido=P(ajuda="estado devolvido por conferir-canal"),
          tipo=P(ajuda="tipo de mensagem", opcoes=correspondencia.TIPOS, padrao="esclarecimento"), assunto=P(ajuda="assunto"), corpo=P(ajuda="texto próprio, no lugar do modelo"), fatos=P(ajuda="o que aconteceu"), nome=P(ajuda="quem assina"), empresa=P(ajuda="empresa"), certificado=P(ajuda="autorização da promoção"),
          prazo_dias=P("inteiro", "prazo que você pede"), motivo=P(ajuda="por que escrever antes do prazo pedido, ou de novo"), anexos=P("lista", "arquivos"), codigo=P(ajuda="código da prévia"), servico=P(ajuda="serviço de e-mail usado"), id_mensagem=P(ajuda="id da mensagem no serviço"), enviado_em=P("data", "data do envio"),
-         lido=P("objeto", "{para, cc, cco, assunto, corpo, anexos} como está nos enviados"), arquivo=P("arquivo", "comprovante"), liberados=LIB)
-def correspondencia_cmd(ctx, acao, caso, para, cc, site, fonte, texto_da_fonte, canal_conferido, tipo, assunto, corpo, fatos, nome, empresa, certificado, prazo_dias, motivo, anexos, codigo, servico, id_mensagem, enviado_em, lido, arquivo, liberados):
+         lido=P("objeto", "{para, cc, cco, assunto, corpo, anexos} como está nos enviados"), arquivo=P("arquivo", "comprovante"), originais=P("lista", "anexos que são documento de terceiro, não texto seu"), liberados=LIB)
+def correspondencia_cmd(ctx, acao, caso, para, cc, site, fonte, texto_da_fonte, canal_conferido, tipo, assunto, corpo, fatos, nome, empresa, certificado, prazo_dias, motivo, anexos, codigo, servico, id_mensagem, enviado_em, lido, arquivo, originais, liberados):
     C, hoje = correspondencia, ctx.hoje.isoformat()
     ax = [ctx.arquivo(a) for a in anexos or ()]
     if acao == "conferir-canal":
@@ -1314,12 +1333,16 @@ def correspondencia_cmd(ctx, acao, caso, para, cc, site, fonte, texto_da_fonte, 
         return C.conferir_canal(para, site, fonte, texto_da_fonte)
     if acao == "anexos":
         return C.sugerir_anexos(ax)
+    if acao == "guardar-originais":
+        if not ax:
+            raise ErroUso("informe os arquivos em anexos")
+        return guardar_originais(ctx.pasta, ax, hoje)
     if not caso:
         raise ErroUso("informe o caso; abra um com 'caso-administrativo abrir'")
     if acao in ("redigir", "reiterar"):
         env = [m for m in acompanhamento.carregar(ctx.pasta, caso).get("mensagens", []) if m["estado"] == "enviada"]
         para = para or (env[-1]["para"] if env and acao == "reiterar" else None)
-        return C.redigir(ctx.pasta, caso, "reiteracao" if acao == "reiterar" else tipo, para, hoje, assunto, corpo, fatos, nome, empresa, certificado, cc, ax, prazo_dias, canal_conferido, liberados or (), motivo)
+        return C.redigir(ctx.pasta, caso, "reiteracao" if acao == "reiterar" else tipo, para, hoje, assunto, corpo, fatos, nome, empresa, certificado, cc, ax, prazo_dias, canal_conferido, liberados or (), motivo, originais or ())
     if acao == "comprovante":
         return C.comprovante(acompanhamento.carregar(ctx.pasta, caso), hoje)
     if not codigo:

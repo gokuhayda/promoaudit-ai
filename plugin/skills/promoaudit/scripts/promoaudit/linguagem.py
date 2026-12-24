@@ -7,6 +7,7 @@ leitura humana é obrigatória.
 import base64
 import binascii
 import html
+import html.entities
 import os
 import re
 import unicodedata
@@ -44,8 +45,8 @@ ACUSACAO_PADRAO = (
     r"cartas marcadas|ludibri\w*|burl(a|as|ou|aram|ar|ado|ando|aria)|vigaric\w*|vigarist\w*|calot\w*|tramoi\w*|mutret\w*|trambiq\w*|tape(ou|aram|acao)|pilant\w*|pilantr\w*|surrupi\w*|fajut\w*|conluio\w*|propina\w*|suborn\w*|mafi(a|oso|osa|osos)|"
     r"bandid\w*|safad\w*|charlata\w*|enrol(ou|aram|acao)|afan(ou|aram)|(sorteio|promocao|concurso) de fachada|(armou|armaram|direcion(ou|aram|ado|ada)) (o |a |esse |este )?(resultado|sorteio|premio|apuracao|numero)|(resultado|sorteio|premio) (foi )?direcionado|sorteio (armado|arranjado|combinado|comprado|falso|viciado|de mentira)|jogo de cartas|pass(a|ou|aram|ando) a perna|mao grande|lavagem de dinheiro|desvi(ou|aram) (o |os )?(premios?|dinheiro|valor(es)?)|"
     r"(faz|fez|fazem|fizeram|tem|via|com|usa|usam) caixa ?(2|dois)|(e|foi|um|uns|artigo|art[. ]*) ?171(?!\d|[.,]\d)|estaf(a|as|ador\w*|aron)|"
-    r"scam\w*|rigg(ed|ing)|stole\w*|steal\w*|theft|thie(f|ves)|cheat\w*|swindl\w*|dishonest\w*|lying|illegal\w*|forged|forgery|deceiv\w*|decei(t|tful)|crook\w*|lied|liars?|hoax\w*|sham|bogus|embezzl\w*|brib(e|es|ed|ery)|con (artists?|job)|ripp(ed|ing) off|corrupt\w*)\b")
-_COISA = r"(fraudes?|crimes?|dolo|golpes?|manipulacao|ilegalidade|falsificacao|adulteracao|ma-fe|irregularidade)"
+    r"scam\w*|rigg(ed|ing)|stole\w*|steal\w*|theft|thie(f|ves)|cheat\w*|swindl\w*|dishonest\w*|lying|illegal\w*|forged|forgery|deceiv\w*|decei(t|tful)|crook\w*|sonega\w*|extors\w*|extorqu\w*|cambalach\w*|delit(o|os|uos[oa]s?)|delinqu\w*|negociatas?|ponzi|piramide financeira|esquema (de )?piramide|testas? de ferro|(ganhador|vencedor|contemplad|sortead|premiad)\w* (laranja|fantasma|fake|fals[oa]|inventad[oa]|de mentira)s?|(empresa|loja)s? (laranja|fantasma|fake)s?|fals[oa]s? (sorteio|promocao|promocoes|concurso|ganhador|vencedor|contemplad|premi(o|acao)|rifa)\w*|(sorteio|promocao|promocoes|concurso|premio|rifa|campanha)s? (fake|fantasma|de araque|pra ingles ver|para ingles ver)|(fez|fizeram|faz|fazem) (todo mundo |todos |os clientes |a gente )?de (bob[oa]|otari[oa]|trouxa|palhac[oa])s?|pass(ou|aram) (a gente |todos |os clientes |o consumidor )?(pra|para) tras|gato por lebre|fake (winner|draw|giveaway|sweepstakes?|raffle)s?|pyramid scheme|extort\w*|lied|liars?|hoax\w*|sham|bogus|embezzl\w*|brib(e|es|ed|ery)|con (artists?|job)|ripp(ed|ing) off|corrupt\w*)\b")
+_COISA = r"(fraudes?|crimes?|dolo|golpes?|manipulacao|ilegalidade|falsificacao|adulteracao|ma-fe|irregularidade|extorsao|sonegacao|delitos?|piramide financeira)"
 _LISTA = rf"{_COISA}(( ?, | ou | nem | e )(de )?{_COISA}){{0,3}}"
 # Ressalva honesta. Só vale se o resto da frase não a desmente (CONTRADIZ), e a citação de norma, se ninguém é acusado de violá-la (PRATICOU).
 INOCENTES_PADRAO = (
@@ -57,13 +58,24 @@ INOCENTES_PADRAO = (
     r"|\b(is|are) (not|neither) (an? )?(accusation|proof|evidence|finding)( (n?or|of) (an? )?(accusation|proof|evidence|finding))* of (fraud|crime|wrongdoing)\b|\b(does|do) not (prove|show|mean|imply) (fraud|a crime|wrongdoing)\b"
     r"|\b(meus?|minhas?) [a-z]+ (foi |foram )?(roubad|furtad)[oa]s?\b")
 NORMA_PADRAO = (r"\b(art(igo)?[. ]*37|cdc|codigo de defesa do consumidor|sobre|define|proibe)\b[^.\n]{0,40}\b(publicidade|propaganda) enganosa\b|\b(publicidade|propaganda) enganosa\b(?=[ ,(]{1,3}(conforme |segundo |nos termos d[oe] |do )?(o )?(art(igo)?[. ]*37|cdc\b))"
-                r"|\b(regulamento|regras?|item|clausula|lei|norma|portaria|artigo)\b[^.;\n]{0,40}\b(proib\w*|ved\w*|preve\w*|diz(em)? que|desclassifica\w*|pun\w*|exclu\w*)\b[^.;\n]{0,40}\b(fraud\w*|ilicit\w*|ilegal\w*|manipul\w*|falsific\w*|adulter\w*|crim\w*)")
+                r"|\b(regulamento|regras?|item|clausula|lei|norma|portaria|artigo)\b[^.;\n]{0,40}\b(proib\w*|ved\w*|preve\w*|diz(em)? que|desclassifica\w*|pun\w*|exclu\w*)\b[^.;\n]{0,40}\b(fraud\w*|ilicit\w*|ilegal\w*|manipul\w*|falsific\w*|adulter\w*|crim\w*|delit\w*)")
 CONTRADIZ_PADRAO = r"\b(certeza|comprov\w*|prov(a|ad[oa]|ou|aram)|sim|maior|melhor|clar[oa]|evidente\w*|obvi\w*|certo|proof|proven|certain\w*|clear\w*|obvious\w*)\b"
 PRATICOU_PADRAO = r"\b(pratic\w*|comet\w*|fez|fizeram|faz|houve|incorr\w*|viol\w*|descumpr\w*|e o que|foi o que)\b"
 _VERBO = (r"(conclu\w*|afirm\w*|comprov\w*|declar\w*|confirm\w*|denunci\w*|acus\w*|prov(a|ou)|atest\w*|certific\w*|mostr\w*|demonstr\w*|detect\w*|identific\w*|descobr\w*|ach(a|ou)|encontr\w*|revel\w*|apont\w*|"
           r"diz(em)?|disse|(re|des|a)prov\w*|conden\w*|garant\w*|proves?|proved|confirms?|found|finds?|valid(a|ou|ated|ates)|aprov(a|ou)|approved?|verified|certified|shows?|showed|detects?|reveal\w*|says?|said|concludes?)")
 _MARCA = r"promo[ -]?audit"
-INSTITUCIONAL_PADRAO = rf"\b{_MARCA}\b( ai)?(?! nao\b(?! (so|apenas|somente)\b))(?! does not\b)[^.;\n]{{0,40}}?\b{_VERBO}\b|\b(segundo|conforme|de acordo com|para|according to|per) (o )?{_MARCA}\b|\b(segundo|conforme|de acordo com|pel[oa]|per|according to) (o |a |the )?(analise|conta|calculo|apuracao|auditoria|relatorio|exame|avaliacao|analysis|report) (tecnic[oa] |oficial )?(d[oe]|by) {_MARCA}\b|\b{_MARCA}\b( ai)? ?:[^.;\n]{{0,60}}\b(irregular\w*|errad[oa]s?|incorret\w*|invalid[oa]s?|nul[oa]|wrong|irregular)\b|\b(conclusao|veredito|parecer|laudo|resultado|sentenca|decisao) (oficial )?d[oe] {_MARCA}\b|\bselo (oficial |de aprovacao )?(d[oe]|by) {_MARCA}\b|\b(verified|certified|approved|confirmed|validated|proven) by {_MARCA}\b|\brelatorio (oficial |emitido |assinado )+(d[oe]|pel[oa]) {_MARCA}\b|\b(comprovad|validad|aprovad|verificad|confirmad|concluid|reprovad|atestad|provad|certificad|detectad|demonstrad)[oa]s? (pel[oa]|por|com o) {_MARCA}\b|\b{_MARCA}\'?s (conclusion|verdict|finding|ruling)"
+INSTITUCIONAL_PADRAO = rf"\b{_MARCA}\b( ai)?(?! nao\b(?! (so|apenas|somente)\b))(?! does not\b)[^.;\n]{{0,40}}?\b(?<!\bnao ){_VERBO}\b|\b(segundo|conforme|de acordo com|para|according to|per) (o )?{_MARCA}\b|\b(segundo|conforme|de acordo com|pel[oa]|per|according to) (o |a |the )?(analise|conta|calculo|apuracao|auditoria|relatorio|exame|avaliacao|analysis|report) (tecnic[oa] |oficial )?(d[oe]|by) {_MARCA}\b|\b{_MARCA}\b( ai)? ?:[^.;\n]{{0,60}}\b(irregular\w*|errad[oa]s?|incorret\w*|invalid[oa]s?|nul[oa]|wrong|irregular)\b|\b(conclusao|veredito|parecer|laudo|resultado|sentenca|decisao) (oficial )?d[oe] {_MARCA}\b|\bselo (oficial |de aprovacao )?(d[oe]|by) {_MARCA}\b|\b(verified|certified|approved|confirmed|validated|proven) by {_MARCA}\b|\brelatorio (oficial |emitido |assinado )+(d[oe]|pel[oa]) {_MARCA}\b|\b(comprovad|validad|aprovad|verificad|confirmad|concluid|reprovad|atestad|provad|certificad|detectad|demonstrad)[oa]s? (pel[oa]|por|com o) {_MARCA}\b|\b{_MARCA}\'?s (conclusion|verdict|finding|ruling)"
+# Sujeito e verbo afastados na mesma frase ("O PromoAudit, ferramenta independente de auditoria, comprovou"). Não conta quando o verbo tem
+# outro sujeito logo antes ("a loja confirmou"), vem negado ou está no infinitivo ou no particípio.
+LONGE_MARCA_PADRAO = rf"\b{_MARCA}\b( ai)?"
+LONGE_VERBO_PADRAO = rf"\b{_VERBO}\b"
+LONGE_OUTRO_PADRAO = (r"(\b(lojas?|empresas?|promotoras?|redes?|mandatarias?|regulamentos?|caixa|secretaria|orgaos?|procon|spa|sac|ouvidoria|atendentes?|gerentes?|ganhador\w*|contemplad\w*|clientes?|advogad\w*|pessoas?|ela|ele|elas|eles|eu|voce|quem|ninguem|documentos?|lista|ata|site|anuncio|store|company|they|he|she|i|you)( [a-z]+)?"
+                      r"|\b(nao|nunca|jamais|nem|not|never|para|de|sem|pode|podem|poder|to|can|a|ao|por|que eu|se)) $")
+LONGE_FORMA_PADRAO = r"(ar|er|ir|ad[oa]s?|id[oa]s?|cao|coes|ando|endo|indo|or|ores|oras?)$"
+LONGE_PASSIVA_PADRAO = rf"\b(comprovad|validad|aprovad|verificad|confirmad|concluid|reprovad|atestad|provad|certificad|detectad|demonstrad|proven|verified|confirmed|certified|approved)([oa]s?)?\b((?!\b(pel[oa]s?|by|[a-z]+(ad|id|eit)[oa]s?)\b)[^.;]){{0,120}}\b(pel[oa]|by) ([a-z]+ ){{0,3}}{_MARCA}\b"
+FRASE_PADRAO = r"(?<=[a-z0-9)]{3})[.](?=\s|$)|[;!?](?=\s|$)"
+LONGE_MARCA, LONGE_VERBO, LONGE_OUTRO, LONGE_FORMA, LONGE_PASSIVA, FRASE = (re.compile(p) for p in (LONGE_MARCA_PADRAO, LONGE_VERBO_PADRAO, LONGE_OUTRO_PADRAO, LONGE_FORMA_PADRAO, LONGE_PASSIVA_PADRAO, FRASE_PADRAO))
+JANELA = 160
 USEI = re.compile(rf"\b(usei|utilizei|rodei|usando|utilizando|i used|using) (o )?{_MARCA}( ai)?\b")
 ACUSACAO, INOCENTES, INSTITUCIONAL = (re.compile(p) for p in (ACUSACAO_PADRAO, INOCENTES_PADRAO, INSTITUCIONAL_PADRAO))
 NORMA, CONTRADIZ, PRATICOU = (re.compile(p) for p in (NORMA_PADRAO, CONTRADIZ_PADRAO, PRATICOU_PADRAO))
@@ -116,8 +128,14 @@ NAO_E_NOME = set("sao natal pascoa carnaval verao inverno primavera dia dias mae
 OFICIAIS_URL = (".gov.br", ".jus.br", ".mp.br", ".leg.br")
 OFICIAIS_FALSOS = re.compile(r"(?i)//(?:[\w-]+\.)*(?:fraude|golpe|roubo|crime)[\w-]*\.(?:gov|jus|leg|mp)\.br")
 TEMA_PADRAO = (r"\b((prevencao|combate|denunci\w*|alertas?|cuidado|aviso|orientac\w*|dicas?|evit\w*|proteja|canal|sobre|perguntas?)( (a|ao|aos|as|de|do|da|contra|se|sua)){0,2} (fraudes?|golpes?|crimes?|estelionato)"
-               r"|(fraudes?|golpes?|crimes?) (em (sorteios?|promocoes|premios|compras|nome|loterias)|contra (a|o) \w+|na (internet|web)|bancari\w*|digita\w*|virtua\w*|cibernetic\w*|eletronic\w*))\b")
+               r"|(fraudes?|golpes?|crimes?) (em (sorteios?|promocoes|premios|compras|nome|loterias)|contra (a|o)s? (consumidor(es)?|clientes?|cidada(o|os)|idosos?|participantes?|publico|economia popular|aposentados?|contribuintes?)|na (internet|web)|bancari\w*|digita\w*|virtua\w*|cibernetic\w*|eletronic\w*))\b")
 TEMA = re.compile(TEMA_PADRAO)
+# Página oficial de orientação só tem estas palavras no endereço. Sobrou outra (nome de empresa, por exemplo), o tema não é desculpa.
+PALAVRAS_DE_PAGINA = set("a ao aos as o os e em de do da dos das no na nos nas com por para se sua seu que como qual quais sobre contra um uma pt br en es www gov index html htm php aspx jsp pdf node page pagina paginas id utm source q busca search view "
+                         "acesso informacao informacoes acoes programas assunto assuntos noticia noticias servico servicos central conteudo conteudos publicacao publicacoes cartilha cartilhas guia guias manual manuais campanha campanhas orientacao orientacoes dica dicas alerta alertas aviso avisos cuidado cuidados evite evitar saiba veja conheca entenda identifique identificar denuncie denuncia denuncias denunciar canal canais atendimento perguntas frequentes duvidas faq "
+                         "prevencao combate protecao proteja seguranca publica publico cidadao cidada cidadania consumidor consumidores cliente clientes idoso idosos participante participantes internet web online digital digitais virtual virtuais eletronico eletronicos eletronica cibernetico ciberneticos bancario bancarios financeiro financeiros "
+                         "fazenda economia justica ministerio ministerios secretaria secretarias senacon seae spa secap receita federal policia pf mj mf bcb anpd anatel procon caixa loteria loterias loterico aposta apostas premio premios premiacao sorteio sorteios promocao promocoes comercial comerciais concurso concursos regulacao fiscalizacao legislacao lei leis norma normas portaria portarias decreto composicao orgaos orgao "
+                         "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro brasil nacional estadual municipal".split())
 QUEM_FEZ_PADRAO = r"\b(comet\w*|pratic\w*|aplic(ou|a|aram)|fez|fizeram|deu|deram|envolvid\w*|culpad\w*|condenad\w*|empresa|loja|promotora|rede)\b"
 SOLTAS = re.compile(r"(?<![a-z0-9@$!])(?:[a-z0-9@$!][\W_]{1,3}(?=[a-z0-9@$!](?![a-z0-9@$!]))){3,60}[a-z0-9@$!](?![a-z0-9@$!])")
 URL = re.compile(r"\b(?:https?://|www\.)[^\s<>\"'“”]+", re.I)
@@ -200,7 +218,9 @@ def _so_o_caminho(m):
         return m[0]
     r = re.sub(r"^(?:https?://)?[^/?#]*", "", m[0], count=1, flags=re.I)
     r = re.sub(r"[-_/+.?=&#%]+", " ", plano(unquote(unquote(r))))
-    return " . " + (r if re.search(QUEM_FEZ_PADRAO, r) else TEMA.sub(" ", r)) + " . "
+    limpo = TEMA.sub(" ", r)
+    sobra = [p for p in re.findall(r"[^\W_]+", limpo) if p not in PALAVRAS_DE_PAGINA and not re.fullmatch(r"\d{1,8}", p)]
+    return " . " + (r if sobra or re.search(QUEM_FEZ_PADRAO, r) else limpo) + " . "
 
 
 def _tirar_ressalvas(v):
@@ -251,10 +271,38 @@ def acusacao(texto):
 
 
 def institucional(texto):
+    """Linha a linha, parágrafo a parágrafo (quebra de linha não separa sujeito de verbo) e, com distância, dentro da frase."""
     for v in leituras(texto):
-        for l in v.splitlines():
-            if re.search(r"promo.{0,3}audit", l) and INSTITUCIONAL.search(USEI.sub(" . ", re.sub(r"\s+", " ", re.sub(r"[*_`|\"“”#>~]+", " ", l)))):
+        if not re.search(r"promo.{0,3}audit", v):
+            continue
+        ps = re.split(r"\n\s*\n|\n(?=\s*(?:[-*#>|+•]|\d{1,3}[.)] ))", re.sub(r"\r\n?|[\x0b\x0c\x1c-\x1e\x85\u2028\u2029]", "\n", v))
+        for l in dict.fromkeys([*v.splitlines(), *ps]):
+            l = _corrido(l)
+            if INSTITUCIONAL.search(l) or _longe(l):
                 return True
+        if COLADO.search(re.sub(r"[-•+]+(?=\s)|\s+", " ", _corrido(v)).replace("  ", " ")):  # partida por linha em branco ou marcador de lista
+            return True
+    return False
+
+
+COLADO = re.compile(rf"\b{_MARCA}\b( ai)?[ ,:]{{1,4}}{_VERBO}\b")
+
+
+def _corrido(t):
+    return USEI.sub(" . ", re.sub(r"\s+", " ", re.sub(r"[*_`|\"“”#>~]+", " ", t)))
+
+
+def _longe(l):
+    for f in FRASE.split(l):
+        if f and LONGE_PASSIVA.search(f):
+            return True
+        for m in LONGE_MARCA.finditer(f or ""):
+            fim = f[m.end():m.end() + JANELA]
+            if re.match(r" (nao|does not|did not) (?!so |apenas |somente |only )", fim):
+                continue
+            for x in LONGE_VERBO.finditer(fim):
+                if not LONGE_FORMA.search(x[0]) and not LONGE_OUTRO.search(fim[:x.start()]):
+                    return True
     return False
 
 
@@ -435,5 +483,5 @@ def exigir(objeto, liberados=()):
 def padroes_js():
     """Os mesmos padrões, para o portal. A igualdade é testada em tests/test_linguagem.py."""
     js = lambda p: re.sub(r"\(\?P<\w+>", "(", p)
-    return {"parecidas": PARECIDAS, "digitos": DIGITOS, "leet": LEET, "acusacao": ACUSACAO_PADRAO, "inocentes": INOCENTES_PADRAO, "norma": NORMA_PADRAO, "contradiz": CONTRADIZ_PADRAO, "praticou": PRATICOU_PADRAO, "institucional": INSTITUCIONAL_PADRAO, "usei": USEI.pattern,
+    return {"parecidas": PARECIDAS, "digitos": DIGITOS, "leet": LEET, "acusacao": ACUSACAO_PADRAO, "inocentes": INOCENTES_PADRAO, "norma": NORMA_PADRAO, "contradiz": CONTRADIZ_PADRAO, "praticou": PRATICOU_PADRAO, "institucional": INSTITUCIONAL_PADRAO, "longe": [LONGE_MARCA_PADRAO, LONGE_VERBO_PADRAO, LONGE_OUTRO_PADRAO, LONGE_FORMA_PADRAO, LONGE_PASSIVA_PADRAO, FRASE_PADRAO, COLADO.pattern], "janela": JANELA, "paginas": sorted(PALAVRAS_DE_PAGINA), "entidades": html.entities.html5, "usei": USEI.pattern,
             "fortes": FORTES.pattern, "prenomes": PRENOMES, "minusculo_depois": js(MINUSCULO_DEPOIS.pattern), "minusculo_antes": js(MINUSCULO_ANTES.pattern), "sobrenome_depois": js(SOBRENOME_DEPOIS.pattern), "tema": TEMA_PADRAO, "quem_fez": QUEM_FEZ_PADRAO, "avesso": AVESSO.pattern, "cpf_extenso": CPF_EXTENSO.pattern, "nao_e_nome": sorted(NAO_E_NOME), "oficiais": list(OFICIAIS_URL)}

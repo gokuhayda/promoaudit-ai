@@ -144,7 +144,7 @@ class Saidas(Base):
 
     def test_parecido(self):
         t = "um dois tres quatro cinco seis sete oito"
-        self.assertEqual((C._parecido(t, t), C._parecido(t, "nada a ver com isso aqui não"), C._parecido("a b", "a b"), C._parecido(t, "um dois tres quatro cinco nove dez onze")), (1, 0, 0, .4))
+        self.assertEqual((C._parecido(t, t), C._parecido(t, "nada a ver com isso aqui não"), C._parecido("a b", "a b"), C._parecido(t, "um dois tres quatro cinco nove dez onze")), (1, 0, 1, .4))
         for q, preso in ((.85, False), (.851, True)):
             self.novo()
             self.pronta()
@@ -228,13 +228,13 @@ class LeitorDeAnexos(unittest.TestCase):
         for tot, ok in ((1000, True), (999, False)):  # soma do que saiu, não o que o arquivo declara
             z = self.zip(("a.txt", "ab" * 250), ("b.txt", "cd" * 250))
             with mock.patch.object(anexos, "MAX_LIDO", tot):
-                (self.assertIn("cdcd", anexos._zip(z, 0)) if ok else self.assertRaisesRegex(anexos.NaoLido, "grande demais", anexos._zip, z, 0))
+                (self.assertIn("cdcd", anexos._zip(z, 0, anexos._Teto())) if ok else self.assertRaisesRegex(anexos.NaoLido, "grande demais", anexos._zip, z, 0, anexos._Teto()))
         with mock.patch.object(anexos, "MB", 100), mock.patch.object(anexos, "RAZAO", 5):
             for n, ok in ((100, True), (101, False)):
                 z = self.zip(("a.txt", "a" * n))
-                (self.assertIn("aaa", anexos._zip(z, 0)) if ok else self.assertRaisesRegex(anexos.NaoLido, "suspeita", anexos._zip, z, 0))
+                (self.assertIn("aaa", anexos._zip(z, 0, anexos._Teto())) if ok else self.assertRaisesRegex(anexos.NaoLido, "suspeita", anexos._zip, z, 0, anexos._Teto()))
             import os
-            self.assertRaisesRegex(anexos.NaoLido, "não sei ler", anexos._zip, self.zip(("a.exe", os.urandom(300))), 0)  # pouco comprimido não é bomba
+            self.assertRaisesRegex(anexos.NaoLido, "não sei ler", anexos._zip, self.zip(("a.exe", os.urandom(300))), 0, anexos._Teto())  # pouco comprimido não é bomba
 
     def test_email_dentro_de_email_tem_fim(self):
         from email.message import EmailMessage
@@ -255,7 +255,7 @@ class LeitorDeAnexos(unittest.TestCase):
 
     def test_pdf_dentro_e_fora(self):
         for n, b in (("a.pdf", b"x"), ("a.txt", b"%PDF-1")):
-            self.assertRaisesRegex(anexos.NaoLido, "^PDF$", anexos.texto_de, n, b)
+            self.assertRaisesRegex(anexos.NaoLido, "não é PDF", anexos.texto_de, n, b)
             self.assertRaisesRegex(anexos.NaoLido, "à parte", anexos.texto_de, n, b, 1)
 
     def test_soma_e_avisos(self):

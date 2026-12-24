@@ -243,7 +243,7 @@ def montar(d, portal="falabr"):
     return arq, avisos
 
 
-def gravar(d, destino, anexos=(), portal="falabr"):
+def gravar(d, destino, anexos=(), portal="falabr", originais=()):
     import shutil
     arq, avisos = montar(d, portal)
     destino = Path(destino)
@@ -252,7 +252,7 @@ def gravar(d, destino, anexos=(), portal="falabr"):
     nomes = [Path(a).name for a in anexos]
     if set(nomes) & (set(arq) | set(INTERNOS)) or len(set(nomes)) != len(nomes):
         raise ErroDossie("há anexo com o mesmo nome de um arquivo do dossiê")
-    vistos, _ = conferir_anexos(anexos)
+    vistos, _ = conferir_anexos(anexos, originais)
     ruins = recusas(vistos)
     if ruins:  # nada é gravado: o que entra na pasta tende a ser enviado
         raise ErroDossie("; ".join(ruins))
@@ -272,7 +272,7 @@ def gravar(d, destino, anexos=(), portal="falabr"):
 CITADOS = (("matriz", r"matriz de evid", r"matriz"), ("programa", r"programa que refaz|script|c[oó]digo de reprodu", r"reproduc|\.py$"), ("relatório", r"relat[oó]rio", r"relat|dossi"), ("regulamento", r"anex[^.]{0,80}regulamento|regulamento[^.]{0,20}anex", r"regul"), ("memória de cálculo", r"mem[oó]ria de c[aá]lculo", r"memoria|relat|dossi"), ("análise probabilística", r"an[aá]lise probabil", r"probabil|relat|dossi"))
 
 
-def prontidao(texto, anexos, portal="falabr", liberados=()):
+def prontidao(texto, anexos, portal="falabr", liberados=(), originais=()):
     """Confere o que vai ser protocolado: o texto do campo e os arquivos escolhidos. Não envia."""
     L, r = PORTAIS[portal], []
 
@@ -288,9 +288,9 @@ def prontidao(texto, anexos, portal="falabr", liberados=()):
     ver(len(arqs) <= L["arquivos"], f"quantidade de anexos ({len(arqs)} de {L['arquivos']})", "o formulário ignora os que passam do limite, sem dizer quais; escolha os essenciais")
     tam = sum(a.stat().st_size for a in arqs) / 2 ** 20
     ver(tam <= L["mb_total"], f"tamanho dos anexos ({tam:.1f} de {L['mb_total']} MB)", "reduza ou divida")
-    vistos, _ = conferir_anexos(arqs)
+    vistos, _ = conferir_anexos(arqs, originais)
     ruins = [x for x in recusas(vistos) if not re.search(r": (?:igual a [^;]*|material interno)$", x)]  # repetido e nota interna têm item próprio
-    ver(not ruins, "conteúdo dos anexos (CPF, documento, cartão, caso sob embargo)", "; ".join(ruins))
+    ver(not ruins, "conteúdo dos anexos (CPF, documento, cartão, acusação, caso sob embargo, arquivo ilegível)", "; ".join(ruins))
     olhar = [f"{x['arquivo']}: {'; '.join(x['conferir'])}" for x in vistos if x.get("conferir")]
     ver(not olhar, "anexos que você precisa olhar", "; ".join(olhar), "conferir")
     intern = [n for n in nomes if re.search(NOTA_INTERNA, n)]
