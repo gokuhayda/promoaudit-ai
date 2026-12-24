@@ -24,7 +24,7 @@ MODULOS = {"regras": ("tests.test_rc5_fronteiras.Regra", "tests.test_nucleo", "t
            "anexos": ("tests.test_rc5_fronteiras.Anexos", "tests.test_rc5_seguranca", "tests.test_anexos", "tests.test_correspondencia_detalhe.LeitorDeAnexos"), "juridico": ("tests.test_nunca_envia", "tests.test_rc4_motor.Normas", "tests.test_investigacao", "tests.test_divulgacao"),
            "linguagem": ("tests.test_rc5_fronteiras.Linguagem", "tests.test_rc5_seguranca.A21.test_python", "tests.test_rc4_contas.Dados", "tests.test_linguagem.Barreira.test_corpus", "tests.test_linguagem.Barreira.test_liberados_nao_escondem_cpf_nem_acusacao", "tests.test_linguagem.Barreira.test_partido_entre_campos_e_aninhado", "tests.test_linguagem.Barreira.test_metamorfico", "tests.test_divulgacao")}
 # Módulos que nasceram na rc.5: contados à parte, para a taxa dos anteriores continuar comparável.
-NOVOS = {"federal": ("tests.test_rc5_motor.Federal", "tests.test_rc5_motor.PelosComandos"), "inferencia": ("tests.test_congelado.Guardado.test_inferencia", "tests.test_rc5_motor.Inferencia", "tests.test_rc5_motor.PelosComandos"), "laboratorio": ("tests.test_congelado.Guardado.test_laboratorio", "tests.test_rc5_motor.Laboratorio",), "pessoal": ("tests.test_rc5_pessoal_midia.Cofre", "tests.test_rc5_pessoal_midia.Carteira"),
+NOVOS = {"federal": ("tests.test_rc5_motor.Federal", "tests.test_rc5_motor.PelosComandos"), "inferencia": ("tests.test_congelado.Guardado.test_inferencia", "tests.test_inferencia_direta", "tests.test_rc5_motor.Inferencia", "tests.test_rc5_motor.PelosComandos"), "laboratorio": ("tests.test_congelado.Guardado.test_laboratorio", "tests.test_rc5_motor.Laboratorio",), "pessoal": ("tests.test_rc5_pessoal_midia.Cofre", "tests.test_rc5_pessoal_midia.Carteira"),
          "padroes": ("tests.test_congelado.Guardado.test_telas", "tests.test_rc5_pessoal_midia.Padroes",), "midia": ("tests.test_rc5_pessoal_midia.MidiaFina", "tests.test_rc5_pessoal_midia.Midia",), "jogo": ("tests.test_congelado.Guardado.test_percurso", "tests.test_rc5_quest.Colecao", "tests.test_rc5_quest.Percurso", "tests.test_rc5_quest.Mural"), "certificado": ("tests.test_rc5_quest.Certificado", "tests.test_rc5_quest.Percurso.test_copia_assinada")}
 ANTIGOS = list(MODULOS)
 MODULOS |= NOVOS
@@ -99,7 +99,11 @@ def main():
     p.add_argument("--semente", type=int, default=1)
     p.add_argument("--json")
     p.add_argument("--modulos", nargs="*", choices=list(MODULOS), default=ANTIGOS)
+    p.add_argument("--sem-guardados", action="store_true", help="tira as respostas guardadas (tests/dados/congelado.json): elas acusam qualquer mudança, mas não dizem se a resposta era certa")
     a = p.parse_args()
+    if a.sem_guardados:
+        for m in MODULOS:
+            MODULOS[m] = tuple(x for x in MODULOS[m] if "Guardado" not in x)
     arv = {m: ast.parse((RAIZ / f"plugin/skills/promoaudit/scripts/promoaudit/{m}.py").read_text(encoding="utf-8")) for m in a.modulos}
     todos = [(m, x) for m in a.modulos for x in pontos(arv[m])]
     sorte = random.Random(a.semente).sample(todos, min(a.amostra, len(todos)))
@@ -126,7 +130,7 @@ def main():
         d = por.setdefault(x["modulo"], {"mutantes": 0, "mortos": 0})
         d["mutantes"] += 1
         d["mortos"] += x["resultado"] != "vivo"
-    s = {"pontos_possiveis": len(todos), "amostra": len(res), "semente": a.semente, "mortos": sum(d["mortos"] for d in por.values()), "por_modulo": por, "vivos": sorted((x for x in res if x["resultado"] == "vivo"), key=lambda x: (x["modulo"], x["linha"]))}
+    s = {"pontos_possiveis": len(todos), "amostra": len(res), "semente": a.semente, "sem_guardados": a.sem_guardados, "mortos": sum(d["mortos"] for d in por.values()), "por_modulo": por, "vivos": sorted((x for x in res if x["resultado"] == "vivo"), key=lambda x: (x["modulo"], x["linha"]))}
     s["taxa"] = round(s["mortos"] / s["amostra"], 3)
     if a.json:
         Path(a.json).write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

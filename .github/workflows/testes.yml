@@ -46,6 +46,19 @@ jobs:
           python -m playwright install --with-deps chromium
           npm install --ignore-scripts --no-save axe-core@4.14.1
           python scripts/testar_portal.py --axe node_modules/axe-core/axe.min.js
+  fala:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.13" }
+      - name: Transcreve de verdade uma fala inventada, com o modelo menor
+        run: |
+          sudo apt-get install -y -qq espeak-ng
+          espeak-ng -v pt-br -s 130 -w fala.wav "O regulamento informa que o sorteio será no dia dez de maio."
+          python -m pip install -e ".[fala]"
+          python -c "from promoaudit import midia; r = midia.transcrever('fala.wav', 'tiny', 'pt'); print(r); assert r['falas'] and any(p in r['srt'].lower() for p in ('sorteio', 'regulamento', 'maio', 'dia'))"
   novas-dependencias:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

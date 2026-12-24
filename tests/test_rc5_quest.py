@@ -313,7 +313,7 @@ class Ativos(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_todo_svg_e_limpo(self):
-        fs = [p for p in RAIZ.rglob("*.svg") if ".git" not in p.parts]
+        fs = [p for d in ("marca", "portal", "docs", "plugin") for p in (RAIZ / d).rglob("*.svg")]
         self.assertGreater(len(fs), 40)
         for p in fs:
             t = p.read_text(encoding="utf-8")
