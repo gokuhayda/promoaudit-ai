@@ -51,7 +51,7 @@ def _duas_pontas(ps, k):
 
 
 def binomial(sucessos, n, p0, lado="dois"):
-    n, k, p0 = _int(n, "n", 1), _int(sucessos, "sucessos"), _prob(p0, "p0")
+    n, k, p0 = _int(n, "n", 1, 100_000), _int(sucessos, "sucessos"), _prob(p0, "p0")
     if k > n:
         raise ErroLaboratorio("sucessos maior que n")
     ps = _pbinom(n, p0)
@@ -125,7 +125,7 @@ def efeito_minimo(n, p0, alfa=.05, poder=.8):
     """Menor desvio acima de p0 que o teste enxerga com o poder pedido. Exato, pela binomial."""
     n, p0, alfa, poder = _int(n, "n", 1, 20000), _prob(p0, "p0"), _prob(alfa, "alfa"), _prob(poder, "poder")
     ps, cauda, corte = _pbinom(n, p0), 0.0, n + 1
-    while corte > 0 and cauda + ps[corte - 1] <= alfa:
+    while corte > 0 and cauda + ps[corte - 1] <= alfa * (1 + 1e-9):  # empate exato conta
         corte -= 1
         cauda += ps[corte]
     if corte > n:

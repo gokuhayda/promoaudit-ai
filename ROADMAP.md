@@ -8,7 +8,7 @@
 | Revisão jurídica | Não feita | Advogado revisar políticas e minutas |
 | Claude no navegador e no celular, ChatGPT, Antigravity, Cursor | Não homologados. Receitas prontas; o motor foi testado só com a pasta da skill | Alguém com conta testar e relatar |
 | Envio por Gmail, Outlook e outros | Fluxo pronto e testado com SMTP em servidor local; nenhuma integração homologada | Um envio real, autorizado pelo dono da conta, lido de volta |
-| Fala em vídeo e áudio | Funciona com fala limpa; nada medido com ruído ou várias vozes | Áudios reais, com autorização |
+| Fala em vídeo e áudio | Roda com modelo real; errou muito numa voz de robô e nunca foi medida com voz de pessoa | Áudios reais, com autorização |
 | Certificado em site validador de Open Badges | Conferido por fora no esquema oficial | Passar num site validador público |
 | Diário Oficial (INLABS) | Fora: exige cadastro | Conta de quem for usar |
 | Histórico de preço automático | Fora do plano | Não foi encontrada fonte brasileira aberta; o agente lê páginas públicas e registra |

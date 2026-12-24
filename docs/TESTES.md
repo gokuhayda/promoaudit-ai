@@ -23,7 +23,7 @@ Versão 1.0.0, em 24/12/2026. Linux, salvo onde a linha diz outra coisa. Para re
 | Resultados de fronteira guardados | 662 entradas, iguais em cinco versões do Python. Avisa que a conta mudou; não prova que estava certa | `tests/test_congelado.py` |
 | Emissão da Loteria Federal | Conferida bilhete a bilhete em 440 regras sorteadas | `tests/test_rc5_motor.py` |
 | Laboratório estatístico | Diferença de até 2,5e-13 para o SciPy | `tests/test_rc5_motor.py` |
-| Transcrição de fala | Fala inventada, transcrita com o modelo menor no GitHub Actions. O auditor de fora também rodou o modelo de verdade | `.github/workflows/testes.yml` |
+| Transcrição de fala | Os modelos menor e padrão baixam e rodam no GitHub Actions. **O texto saiu quase todo errado** numa voz de robô: isso prova que o recurso roda, não que acerta | `.github/workflows/testes.yml` |
 | Leitura de foto | Tesseract e RapidOCR lidos de verdade, em imagens inventadas | `tests/test_rc5_pessoal_midia.py` |
 | Quest e certificado | 12 ovos, percurso alterado recusado, terminal e site conferem o certificado um do outro | `tests/test_rc5_quest.py`, `scripts/testar_portal.py` |
 | Exigências dos diretórios | README, licença, versões com hash, tamanho e tipo dos arquivos, skill que calcula sozinha | `tests/test_distribuicao.py` |
@@ -90,7 +90,7 @@ Quem auditou é do mesmo fornecedor de modelo que ajudou a escrever o código. N
 |---|---|
 | Serviço de resultados da CAIXA | Recusou o acesso daqui e o do auditor |
 | Quantidade de bilhetes por extração, na página da CAIXA | O auditor a comparou com a tabela oficial pelo que um buscador guardou dela, e coincide; a página não abriu direto |
-| Transcrição de fala ruim, com ruído ou várias vozes | Só fala limpa e inventada |
+| Acerto da transcrição com voz de pessoa | Só houve voz de robô, e o resultado foi ruim. O programa manda ouvir o trecho antes de citar |
 | Certificado num site validador de Open Badges | Conferido no esquema oficial, não num site validador |
 | Claude no navegador, no computador e no celular | A skill calcula sozinha numa pasta isolada; ninguém a abriu no aplicativo |
 | Carimbo de tempo na rede pública | Rede bloqueada; o ciclo foi testado com calendário local |

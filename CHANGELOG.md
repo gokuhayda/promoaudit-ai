@@ -10,8 +10,8 @@
 - Anexos: palavra de regulamento no texto não libera mais a acusação. Foto grande é lida no começo, no meio e no fim, com os textos internos do PNG.
 - O registro de um envio se perdia quando a chave ficava fora da pasta do caso. Dois anexos com o mesmo nome não são mais tomados por alterados.
 - `midia fala` não rodava com a versão nova da biblioteca que abre o áudio; a versão que funciona ficou fixada.
-- `emissao` e a calibração do laboratório explicam a entrada impossível em vez de falhar.
-- Testes passam com `uv run`. A inferência ganhou uma bateria que não depende de respostas guardadas, e a taxa de mutação passou a ser publicada sem elas.
+- `emissao` e a calibração do laboratório explicam a entrada impossível em vez de falhar. O menor efeito detectável aceita o empate exato com o nível de significância.
+- Testes passam com `uv run`. A inferência e o laboratório ganharam uma bateria que não depende de respostas guardadas, e a taxa de mutação passou a ser publicada sem elas.
 
 **Antes dela**
 
