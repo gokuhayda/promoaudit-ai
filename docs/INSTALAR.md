@@ -21,7 +21,7 @@ Os testes acima foram feitos sem conta nem modelo: provam que o plugin instala e
 
 ## Diretórios oficiais
 
-**Hoje:** o PromoAudit se instala pelos arquivos da página de versões. **Ainda não está** nos diretórios. **Depois, se for aprovado:** [plugins do Claude](https://claude.ai/customize/plugins) e [plugins do ChatGPT](https://chatgpt.com/plugins).
+**Hoje:** o PromoAudit se instala pelo marketplace `gokuhayda/promoaudit-ai` ou pelos arquivos da página de versões. **Ainda não está** nos diretórios. **Depois, se for aprovado:** [plugins do Claude](https://claude.ai/customize/plugins) e [plugins do ChatGPT](https://chatgpt.com/plugins).
 
 ## Claude Code
 
@@ -48,8 +48,10 @@ Ele baixa da página de versões o arquivo do seu sistema (`darwin`, `linux` ou 
 
 O bate-papo do Claude carrega as skills de um plugin e ignora o servidor local ([tabela oficial](https://claude.com/docs/plugins/platform-support)). Por isso o motor vai dentro da skill `promoaudit`, que o copia para a área de execução de código.
 
-1. No navegador, em Customize > Plugins > Add > Upload plugin, envie `promoaudit-plugin-*.zip`. Precisa de execução de código ligada.
+1. No navegador, abra [claude.ai/plugins](https://claude.ai/plugins), toque em Adicionar (Add), escolha Add marketplace, digite `gokuhayda/promoaudit-ai`, abra o PromoAudit AI e toque em Add. Se preferir arquivo, use Add > Upload plugin com `promoaudit-plugin-*.zip`. Precisa de execução de código ligada.
 2. O plugin passa a valer na sua conta, também no celular.
+
+O teste no aplicativo foi feito com o plugin enviado por arquivo. Pelo marketplace, o Claude no navegador leu o repositório e listou o PromoAudit AI (24/12/2026); o uso depois de instalar por esse caminho ainda não foi testado.
 
 Se a sua conta só aceitar skill avulsa, envie `promoaudit-skill-*.zip`. O motor roda sem internet; a pesquisa fica com o Claude. O comando que consulta o cadastro oficial precisa de rede e pode falhar ali: peça ao Claude que abra a página.
 

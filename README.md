@@ -42,9 +42,9 @@ Gravação real, com promoção inventada. Passo a passo com imagens paradas: [p
 
 ## Instale
 
-**Claude, no navegador e no celular:** baixe `promoaudit-plugin` na [página de versões](https://github.com/gokuhayda/promoaudit-ai/releases/latest) e envie em Customize > Plugins > Add > Upload plugin. Depois vale no celular, na mesma conta.
+**Claude, no navegador e no celular:** abra [claude.ai/plugins](https://claude.ai/plugins), toque em Adicionar (Add), escolha **Add marketplace**, digite `gokuhayda/promoaudit-ai`, abra o PromoAudit AI e toque em **Add**. Depois vale no celular, na mesma conta. Se preferir arquivo, use Upload plugin com `promoaudit-plugin`, da [página de versões](https://github.com/gokuhayda/promoaudit-ai/releases/latest).
 
-**ChatGPT:** num projeto, cole estas [instruções](prompts/INSTRUCOES_CHAT.md) e anexe `promoaudit-skill`, da mesma página.
+**ChatGPT:** num projeto, cole estas [instruções](prompts/INSTRUCOES_CHAT.md) e anexe `promoaudit-skill`, da mesma página. O PromoAudit ainda não está no [diretório de plugins](https://chatgpt.com/plugins); se for aprovado, também poderá ser instalado por lá.
 
 **Claude Code**
 

@@ -18,4 +18,6 @@ ChatGPT accepts local servers only from partners approved by OpenAI, so only the
 1. **An account that takes your own skills:** send `promoaudit-skill-*.zip`.
 2. **A project:** paste [`prompts/INSTRUCOES_CHAT.md`](../../prompts/INSTRUCOES_CHAT.md) into the instructions and attach the same zip. Data analysis runs the engine.
 
-**Not yet tested in the app**, so there is no screenshot here.
+It worked on ChatGPT Plus with the package attached to the chat ([caveats](../TESTS.en.md)). A project and an installed plugin have not been tested yet.
+
+PromoAudit is **not in** the plugin directory yet. If approved, it will be at https://chatgpt.com/plugins, also under Plugins in ChatGPT.

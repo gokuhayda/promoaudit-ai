@@ -17,10 +17,10 @@ Tested: Claude Code installs it, lists 12 skills, connects the server and uninst
 
 ## Web, desktop and mobile
 
-1. On the web, open Customize > Plugins > Add > Upload plugin.
-2. Send `promoaudit-plugin-*.zip` from the releases page.
+1. On the web, open [claude.ai/plugins](https://claude.ai/plugins), select Add, then Add marketplace, and type `gokuhayda/promoaudit-ai`.
+2. Open PromoAudit AI in the list and select Add. If you prefer a file, use Add > Upload plugin with `promoaudit-plugin-*.zip`, from the releases page.
 3. Keep code execution on. The plugin then applies to your account, on mobile too.
 
 Chat loads the skills, not the server. The engine ships inside the `promoaudit` skill and runs there, offline.
 
-**Not yet tested in the app.** The steps follow Anthropic's documentation, so there is no screenshot here.
+The in-app test used the plugin sent as a file. Through the marketplace, Claude on the web read the repository and listed PromoAudit AI (2026-12-24); using it after installing that way has not been tested yet. See the [caveats](../TESTS.en.md).

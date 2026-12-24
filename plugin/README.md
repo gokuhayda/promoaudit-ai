@@ -8,7 +8,9 @@ Dá ao seu agente de IA o método e a calculadora para conferir promoções no B
 
 Peça em linguagem comum: "confira se este sorteio seguiu o regulamento", "essa Black Friday é de verdade?", "onde posso reclamar?". São 12 skills e 14 ferramentas.
 
-## Instale no Claude Code
+## Instale no Claude
+
+No navegador, abra [claude.ai/plugins](https://claude.ai/plugins), toque em Adicionar (Add), escolha Add marketplace, digite `gokuhayda/promoaudit-ai` e toque em Add no PromoAudit AI. No Claude Code:
 
 ```text
 /plugin install promoaudit --marketplace gokuhayda/promoaudit-ai
