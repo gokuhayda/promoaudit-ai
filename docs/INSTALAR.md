@@ -19,6 +19,10 @@ O plugin fica na pasta `plugin/`. O resto do repositório (testes, site, laborat
 
 Os testes acima foram feitos sem conta nem modelo: provam que o plugin instala e as ferramentas respondem. Não provam que cada IA escolhe a skill certa sozinha.
 
+## Diretórios oficiais
+
+**Hoje:** o PromoAudit se instala pelos arquivos da página de versões. **Ainda não está** nos diretórios. **Depois, se for aprovado:** [plugins do Claude](https://claude.ai/customize/plugins) e [plugins do ChatGPT](https://chatgpt.com/plugins).
+
 ## Claude Code
 
 ```text

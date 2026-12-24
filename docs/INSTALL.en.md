@@ -15,6 +15,8 @@ The plugin lives in `plugin/`. Tests, site and lab are not installed. Download t
 
 "Not tested" means just that: the steps follow the documentation, but nobody has confirmed them in the app. If you do, tell us in an issue.
 
+**Official directories.** Today, install from the files on the releases page: PromoAudit is **not listed yet**. Later, if approved: [Claude plugins](https://claude.ai/customize/plugins) and [ChatGPT plugins](https://chatgpt.com/plugins).
+
 Step by step: [Claude](guias/1-claude.en.md) · [ChatGPT and Codex](guias/2-chatgpt-codex.en.md) · [Gemini CLI and Antigravity](guias/3-gemini-antigravity.en.md)
 
 ## Cursor, VS Code and other MCP clients
