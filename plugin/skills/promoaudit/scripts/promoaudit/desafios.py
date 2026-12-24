@@ -3,7 +3,7 @@ import html
 import json
 from importlib import resources
 
-from . import metodo, quest
+from . import jogo, metodo, quest
 from .divulgacao import RODAPE_PT
 
 CONCLUSOES = ["regular", "divergente", "ambiguo", "sem_dados"]
@@ -15,16 +15,11 @@ def carregar():
     return json.loads(resources.files("promoaudit").joinpath("dados/desafios.json").read_text(encoding="utf-8"))
 
 
-def _arq(pasta):
-    return pasta / "progresso.json"
-
-
 def progresso(pasta):
-    a = _arq(pasta)
-    feitos = json.loads(a.read_text(encoding="utf-8")) if a.exists() else {}
-    total = len(carregar()["desafios"])
-    return {"resolvidos": len(feitos), "total": total, "pontos": PONTOS * len(feitos), "selos": sorted({SELOS[c] for c in feitos.values()}),
-            "desafios": sorted(feitos), "descobertas": reconhecimentos(pasta), "nota": "Guardado só neste computador. Todo desfecho vale o mesmo."}
+    p = jogo.painel(pasta)
+    ev, _ = jogo.carregar(pasta)
+    feitos = {e["id"]: e.get("conclusao") for e in ev if e["tipo"] == "desafio"}
+    return {"resolvidos": len(feitos), "total": len(carregar()["desafios"]), "selos": sorted({SELOS[c] for c in feitos.values() if c in SELOS}), "desafios": sorted(feitos), "descobertas": reconhecimentos(pasta), **{k: v for k, v in p.items() if k != "feitos"}}
 
 
 def _registro(pasta):
@@ -52,7 +47,7 @@ def descoberta(pasta, achado, conhecidos=(), registrar=False):
     return r
 
 
-def jogar(pasta, numero=None, conclusao=None, resposta=None):
+def jogar(pasta, numero=None, conclusao=None, resposta=None, hoje=None):
     ds = {d["id"]: d for d in carregar()["desafios"]}
     if numero is None:
         return {"desafios": {i: d["titulo"] for i, d in ds.items()}, "como": "veja um desafio pelo número; responda com conclusão e, se houver, o número calculado"}
@@ -67,11 +62,10 @@ def jogar(pasta, numero=None, conclusao=None, resposta=None):
         raise ValueError("este desafio pede também o número calculado")
     t = quest.abrir(d["bloco"], conclusao + (resposta or "" if d["pede_numero"] else ""))
     if t is None:
+        jogo.errou(pasta, d["id"])
         return {"certo": False, "dica": "Releia o regulamento e tente derrubar a sua conclusão."}
-    feitos = json.loads(_arq(pasta).read_text(encoding="utf-8")) if _arq(pasta).exists() else {}
-    feitos[d["id"]] = conclusao
-    _arq(pasta).write_text(json.dumps(feitos), encoding="utf-8")
-    return {"certo": True, "selo": SELOS[conclusao], "pontos": PONTOS, "explicacao": t, "progresso": progresso(pasta)}
+    m = jogo.marcar(pasta, "desafio", d["id"], hoje, conclusao=conclusao)
+    return {"certo": True, "selo": SELOS[conclusao], "pontos": PONTOS, "explicacao": t, "ganhou": m["ganhou"], "progresso": progresso(pasta)}
 
 
 def cartao(p, participante):

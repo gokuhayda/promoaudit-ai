@@ -384,7 +384,7 @@ class Mcp(unittest.TestCase):
             r = await c.call_tool("legal_guidance", {"assunto": "canais"})
             return len(json.dumps([t.model_dump(by_alias=True, exclude_none=True, mode="json") for t in ts], ensure_ascii=False, separators=(",", ":"))), r.structured_content, r.content[0].text
         n, e, t = self.rodar(f)
-        self.assertLess(n, 10800)  # 12.667 na rc.2, com menos capacidades. O limite é nosso; subiu de 10.500 com o acompanhamento de manifestações
+        self.assertLess(n, 10700)  # 12.667 na rc.2. O limite é nosso: 10.800 na rc.4, que o estourava por 2 em 3.11 e 3.12
         self.assertIsNone(e)
         self.assertNotIn("\n  ", t)
 

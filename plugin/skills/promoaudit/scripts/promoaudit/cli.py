@@ -153,27 +153,6 @@ def cmd_novo_caso(a):
     return 0
 
 
-def cmd_quest(a):
-    trilha = quest.carregar()
-    if a.etapa is None:
-        print("PromoAudit Quest: promoções inventadas, respostas verificáveis.\n")
-        for e in trilha["etapas"]:
-            print(f"  {e['id']}  {e['titulo']}")
-        print("\nPara responder: python -m promoaudit quest ETAPA RESPOSTA")
-        print("A porta de entrada está escondida. Comece pelo que o README não mostra.")
-        return 0
-    e = next((x for x in trilha["etapas"] if x["id"] == a.etapa), None)
-    if e is None or a.resposta is None:
-        print("ERRO: informe uma etapa existente e a resposta")
-        return 1
-    texto = quest.abrir(e["bloco"], a.resposta)
-    if texto is None:
-        print("Ainda não. Releia o documento, não o seu cálculo.")
-        return 1
-    print(texto)
-    return 0
-
-
 def confirmar_no_terminal(previa, codigo):
     """Só vale com pessoa num terminal de verdade: mostra a prévia e pede o código digitado."""
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
@@ -183,6 +162,23 @@ def confirmar_no_terminal(previa, codigo):
         return "terminal" if input(f"Leu tudo e assume o texto como seu? Digite {codigo} para confirmar: ").strip() == codigo else None
     except EOFError:
         return None
+
+
+ZEN = """Dez hábitos de quem confere:
+
+ 1. A primeira suspeita cai sobre a minha conta.
+ 2. Pergunto antes de afirmar.
+ 3. Documento vale mais que lembrança.
+ 4. A regra que vale é a da data.
+ 5. Diferença não é prova.
+ 6. Coincidência também não.
+ 7. Digo o que falta.
+ 8. Um contraexemplo derruba "sempre".
+ 9. Quem confirma que está certo também fez auditoria.
+10. A conclusão é de quem assina.
+
+Dez conferências independentes, cada uma com 1% de chance de erro. Qual a chance, em %, com uma casa,
+de haver ao menos um erro? A resposta abre o OVO-08: promoaudit quest OVO-08 RESPOSTA"""
 
 
 def cmd_girar(a):
@@ -217,9 +213,6 @@ def _legado(p):
     q.add_argument("--publicado")
     q.add_argument("--elegiveis", help="arquivo com um número elegível por linha, sem dados pessoais")
     q.add_argument("--n", type=int, nargs="+", default=[1000, 10000, 100000, 1000000], help="quantidades distribuídas a simular")
-    q = add("quest", cmd_quest, "trilha de enigmas com promoções inventadas")
-    q.add_argument("etapa", nargs="?")
-    q.add_argument("resposta", nargs="?")
     add("mcp", cmd_mcp, "inicia o servidor MCP local (stdio)")
     return s
 
@@ -296,6 +289,9 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv in (["girar"], ["/girar"]):  # ovo de Páscoa: não aparece na ajuda, mas está declarado em quest/LEIA.md
         return cmd_girar(None)
+    if argv in (["zen"], ["/zen"]):  # outro ovo, também declarado lá
+        print(ZEN)
+        return 0
     if argv and argv[0].startswith("/"):
         argv[0] = argv[0][1:]
     if argv and argv[0] in ATALHOS:
@@ -315,7 +311,7 @@ def main(argv=None):
         print(json.dumps(r, ensure_ascii=False, indent=2)) if a._json else mostrar(r)
         if not a._json and c.grupo in ("auditoria", "ofertas", "precos", "logica", "juridico", "divulgacao", "evidencia"):
             print(f"\n{RODAPE_PT}")
-        return 1 if r.get("coerente") is False or r.get("integro") is False or r.get("pronto") is False or r.get("completo") is False or r.get("estado") == "INVALID" else 0
+        return 1 if r.get("coerente") is False or r.get("certo") is False or r.get("integro") is False or r.get("pronto") is False or r.get("completo") is False or r.get("estado") == "INVALID" else 0
     except BrokenPipeError:
         sys.stdout = open(os.devnull, "w")
         return 0

@@ -110,6 +110,94 @@
     "texto": "2fXRUfKgUwQRfzbRmVTt8lFFbYJQuJxxUWB093T2Gfjdkb0vmDfRS3Nt++578v/0hpVsPOX+TZ1ehDcHditNhNdhdcLafp26l/E7TE+DklqBb6o+secPpy+TKlIof+Sa3Gipjm9RrCBhinSpDdpcNq17hwnSJfdJgAThRtLyOD4i8rFsgGjuqX3S4BIGxMZ/X8CeKjNotzwcXW/hp6U=",
     "confere": "942ee38771829ffd8d4ea6b9614f110cc9ed5bdb27e111b6e257288374d45b7c"
    }
+  },
+  {
+   "id": "11",
+   "titulo": "Rede Ipê",
+   "texto": "Empresa inventada.\n1. São 100.000 números, de 00000 a 99999, e o número usa os cinco algarismos finais do 1º prêmio.\n2. A extração usada tinha 92.000 bilhetes, de 00001 a 92000.\n3. Não há aproximação: se o número não foi entregue, o prêmio não sai.\nA rede escreveu na página: 'todos os 100.000 números têm a mesma chance'.\nA frase está de acordo com a regra? Dê a conclusão e quantos números nunca podem sair.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "338956f1b283fd600d187ee4041795a3",
+    "texto": "zLk94V5qXEs7MwQ65nISr81eBfCXw8bvtbFQVVxL/TfDBF/Jra5nhwy0uyIZtoZTRyE1Tcl0vJTobSC1JiacYXtnW5gl1L1iYYvBouG/kquIDQmlzz+3YZhiZWnvXcYq0IMQ4zrZmY7J2jihwv4t2T4xDFZy3Jmtt+oC0ZfsOGPcmjFFA2uRhzgKMfgpn1bghTFhK2T6",
+    "confere": "d99c3a892904347b25e0f85d347c111e55cf5423e0dc90a51d8c88845b9078cf"
+   }
+  },
+  {
+   "id": "12",
+   "titulo": "Editora Marés",
+   "texto": "Empresa inventada.\n1. São 60 séries, de 00 a 59.\n2. A série usa a dezena e a unidade do 1º prêmio. Se passar de 59, subtrai-se 60 até caber.\n3. Suponha que os cem finais, de 00 a 99, têm a mesma chance.\nA editora afirma que toda série tem a mesma chance.\nDê a conclusão e quantas séries têm o dobro da chance das outras.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "7f5443d39109da76a8853fa42a446a16",
+    "texto": "g4vHFPOa5AT5UqGKHZ+u7cSoNDy06cFa4d1Js9mhQuzGp6reV94ebkYrHKcwKjYRQOQ2eO80+W2+hwlP5CTTLWy5P2agur17HaDZgCpfLvgFiR6z27fT7oJXTqLQNs4qjpYACeLxmb5Iee4=",
+    "confere": "d2abf033d89707bf536739e0262c2bc220b94579683cb0da96afe7281daa839d"
+   }
+  },
+  {
+   "id": "13",
+   "titulo": "Mercados Alvorada",
+   "texto": "Empresa inventada.\nSão 200 lojas, e cada uma tem a mesma chance em cada sorteio. Em 50 sorteios independentes, uma loja saiu duas vezes.\nUm cliente escreveu: 'a mesma loja sair duas vezes é impossível'.\nO resultado combina com sorteios normais? Dê a conclusão sobre o sorteio e a chance, em %, com uma casa, de alguma loja se repetir em 50 sorteios.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "21f1bf56a67bdfe9f16065ff3a78494b",
+    "texto": "LYQuCggN41dv+Y8aBuZ8G2bQUQj5o3if/uihGgzGKXPa7qTDtIlcqlIyRP4ZCgkaRY5tpVKlAP0y6bB2Juih5pLj8RdLdX/VO0eoNs+qdTMcgQezFfwLj+eS8HiBUnaB/nzp",
+    "confere": "e2762298dd32557add3e7cebefbf64ee2c1dc111ed3c46d8075fcfa78c7e6d2f"
+   }
+  },
+  {
+   "id": "14",
+   "titulo": "Posto Horizonte",
+   "texto": "Empresa inventada.\nEm dez sorteios mensais, a mesma pessoa ganhou três. O posto entrega um número a cada abastecimento e não divulga quantos números cada pessoa tinha.\nO regulamento permite ganhar mais de uma vez.\nQual é a conclusão?",
+   "pede_numero": false,
+   "bloco": {
+    "sal": "98471f599635d852116110fd955ee0b4",
+    "texto": "+4OgkbdlFhNoP65IiKHIH03+CFWr13boEiVOmlLEMP3PhqvoHph1TXuPw/LypX5JAlWLEL2QVCRGmhsgCLm/Kg/u3jfv6iBzjU48flXvN89vSyfegtCb/+HQkFY42hF37FkUZjsX3QY3bSE6/t7tes2JJKtBDwCvgSP8lCk4NFohT7x9bp8D02PIOchhPjeAuUzxBQE86HZhy7uc83Hr46p/Olo3nFq5AKKzdUHtvgU7wy+gPnHlABMNEpgC3lCAjZyNQWTKy95JaMAmC/dsWs5q/pU=",
+    "confere": "7a624e5b99d62a19d59666e7f49d8b22d0c99a36fe1a4ba3e0bd98e59cda3048"
+   }
+  },
+  {
+   "id": "15",
+   "titulo": "Casa Lampejo",
+   "texto": "Empresa inventada.\nAnúncio de novembro: 'de R$ 512,00 por R$ 256,00, metade do preço'.\nPreços anotados nos 60 dias anteriores, na mesma loja, sem frete: R$ 320,00 em todos os dias.\nO desconto anunciado é o que a pessoa teria? Dê a conclusão e o desconto real sobre o preço praticado, em %.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "98b0ca5d66a4dee8580769c2c9a6ad78",
+    "texto": "tAWXFZEOE0pEpHha+mDy+IhZA/yThfRQGza8sqKIPSnNRmWG0Csk5LsTpLptR3LOUyVib94cPlQqXhXxQy3B5rcz2oWqC3S5PWqlE1Zc9DwjJMw/D4jxwGHDZkzng+Kr/cbeQra5sfm5pBtaokb6fv/aCQsr1s1reRNLNHIqbeq0mpiYEaX+mV5FmB1MQQ+2aU3oRcqvMNAZxNxq4feWqYXqQp7wrPsJrPuH",
+    "confere": "79ddee4a227547388a568b52a06e2130032549ad31a0f29afddeaabf210acd57"
+   }
+  },
+  {
+   "id": "16",
+   "titulo": "Padaria Compasso",
+   "texto": "Empresa inventada.\nCupom de 10% sobre os produtos, limitado a R$ 8,00. O frete não entra no desconto.\nCarrinho: três itens de R$ 33,30. Frete: R$ 12,00.\nA loja cobrou R$ 103,90.\nA cobrança segue a regra? Dê a conclusão e o valor do desconto aplicado, em reais.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "ddc24b03a6b249b18d98fda9aee67438",
+    "texto": "0FZUEg9hAHuFkQAea+e+QfkXX7V/JCA6a/gBbws+/YeMI1MtgKBisft7u2k5/zCq8S+DSO02oGq7rIZ+FeCPOJs9LiISS8CYQrEOvtPo2CFJXGOR1w==",
+    "confere": "8d91b7defc7444198b7aa928efb4107f4992826d9bd3e403886b958a1c3a402c"
+   }
+  },
+  {
+   "id": "17",
+   "titulo": "Clube Atalaia",
+   "texto": "Empresa inventada.\n1. São números de 00 a 99.\n2. O número usa a dezena e a unidade do 1º prêmio.\n3. Se ninguém tiver o número, ganha 'o número mais próximo'.\nBilhete do 1º prêmio: 071450. Números entregues: 47, 53 e 90.\nO clube premiou o 53.\nQual é a conclusão?",
+   "pede_numero": false,
+   "bloco": {
+    "sal": "a445caf39d7c71ef9bdd20827c35381b",
+    "texto": "Yw1+ul2FoU05wAWL6oA2mdKjMWSHdqlJr7MuGLw7Tg8pnD7aqJWzY+Ep3UYK9c86BSfL+ZiGAmRFalrfauQ54SilG8uLYV3Fr5Iah0KY74i+YhPxkC7wfHL6EOsKQJEUTKHvvOCAMHr7NO2iFN5B6+AgL9P5Wq/5BmEATBVQ9eOauWJherW5Bq/HS77nlP7IrTGj7+mf8Qg7KjVBqxlF/KKpZe8FqAa7ig==",
+    "confere": "cddbce0592be8959501ba29968b74b61e7e2c7dff6a986e76221942af2846731"
+   }
+  },
+  {
+   "id": "18",
+   "titulo": "Livraria Meridiano",
+   "texto": "Empresa inventada.\nEm 60 sorteios, os prêmios caíram assim por região: 8, 12, 9, 11, 10 e 10. Cada região tinha a mesma quantidade de números.\nUm leitor achou estranho a segunda região ter 50% mais prêmios que a primeira.\nIsso combina com sorteio normal? Dê a conclusão e o valor da soma de (observado - esperado)² / esperado.",
+   "pede_numero": true,
+   "bloco": {
+    "sal": "b3474f4939f26450cf5ff03be4d87017",
+    "texto": "Tmk8mNPnU++BIBLutcWpDJMCRzlR0ob3azau/DsCYVUr7++2GkgIAcIXBytWy4JLIT8qPcRBA9Vd72G6BklT3lYKzOFCNSuFip1HhF/Uy0Kv5IHffzMLZ578PPmO7ElOPbFcqn1Acphpvi+ddsHZZAf6Rkm5fzYqyA==",
+    "confere": "0f1c6cde7f04155b719826bbd0802536e2e96eef46a3bc9068770a1e115d91a7"
+   }
   }
  ]
 }

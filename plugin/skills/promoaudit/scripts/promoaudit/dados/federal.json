@@ -1,0 +1,25 @@
+{
+ "conferido_em": "2026-12-24",
+ "aviso": "A quantidade de bilhetes e os dias mudam. Isto é o que se achou na data acima: confira o plano da extração na CAIXA antes de concluir.",
+ "regra_do_sorteio": {
+  "texto": "Número acima da quantidade de bilhetes, ou zero em todos os globos, não vale: sorteia-se de novo. Dentro da emissão, todos têm a mesma chance, e um número pode sair em mais de um prêmio.",
+  "fonte": "https://www.caixa.gov.br/downloads/loterias-comunicados-importantes/Regras_dos_sorteios.pdf",
+  "situacao": "documento oficial da CAIXA, lido por cópia do serviço de busca",
+  "vale_para": "extrações de 40.000 a 99.999 bilhetes"
+ },
+ "emissoes": [
+  {"tipo": "quarta", "bilhetes": 92000, "series": 1, "de": "2026-04-08", "ate": null, "fonte": "https://midassorte.com.br/resultado/resultado-sorteio-da-federal-quarta-08-04-informacao/", "situacao": "fonte secundária; três portais coincidem"},
+  {"tipo": "fim_de_semana", "bilhetes": 96000, "series": 1, "de": "2026-04-08", "ate": null, "fonte": "https://ibandce.com.br/resultado-loteria-federal-6096-bilhetes-premiados/", "situacao": "fonte secundária; três portais coincidem"},
+  {"tipo": "enricou", "bilhetes": 84000, "series": 1, "de": "2026-04-08", "ate": null, "fonte": "https://ibandce.com.br/resultado-loteria-federal-6096-bilhetes-premiados/", "situacao": "fonte secundária; três portais coincidem"},
+  {"tipo": "natal", "bilhetes": 85000, "series": 2, "de": "2026-04-08", "ate": null, "fonte": "https://www.acheconcursos.com.br/loterias/loteria-federal-hoje-23-12-numeros-resultado-sorteio-natal-95594", "situacao": "fonte secundária"}
+ ],
+ "calendario": [
+  {"de": null, "ate": "2026-07-18", "dias": ["quarta", "sabado"], "fonte": "https://brasil61.com/n/resultado-da-loteria-federal-6068-de-sabado-23-05-2026-bras2616439"},
+  {"de": "2026-07-19", "ate": null, "dias": ["quarta", "domingo"], "fonte": "https://www.infomoney.com.br/consumo/caixa-economica-federal-encerra-sorteio-de-loterias-ao-sabados-veja-mudancas/"}
+ ],
+ "excecoes": [
+  {"data": "2026-12-19", "extracao": "6127", "nota": "sábado: a CAIXA antecipou a extração prevista para domingo, 20/12", "fonte": "https://www.infomoney.com.br/consumo/loteria-federal-confira-o-resultado-do-concurso-6127-sorteado-neste-sabado-19/"},
+  {"data": "2026-12-23", "extracao": "6128", "tipo": "natal", "nota": "Especial de Natal, em duas séries", "fonte": "https://www.acheconcursos.com.br/loterias/loteria-federal-hoje-23-12-numeros-resultado-sorteio-natal-95594"},
+  {"data": "2027-01-24", "extracao": "6134", "tipo": "enricou", "nota": "extração mensal ENRICOU", "fonte": "https://www.caixa.gov.br/Downloads/caixa-loterias/Cronograma-jan-2027.pdf"}
+ ]
+}

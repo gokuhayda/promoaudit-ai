@@ -315,6 +315,11 @@ def filtrar(proms, **f):
         r = [p for p in r if p["promotora"]["cnpj"] == cnpj.limpar(f["cnpj"])]
     if f.get("premio_minimo") is not None:
         r = [p for p in r if p["valor_total"] and Decimal(p["valor_total"]) >= Decimal(str(f["premio_minimo"]))]
+    if f.get("premio_maximo") is not None:
+        r = [p for p in r if p["valor_total"] and Decimal(p["valor_total"]) <= Decimal(str(f["premio_maximo"]))]
+    if f.get("premio"):
+        k = chave_texto(f["premio"])
+        r = [p for p in r if any(k in chave_texto(x["descricao"]) for a in p["apuracoes"] for x in a["premios"])]
     for campo in ("promotora", "texto"):
         if f.get(campo):
             k = chave_texto(f[campo])

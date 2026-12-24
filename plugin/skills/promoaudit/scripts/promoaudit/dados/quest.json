@@ -1,0 +1,858 @@
+{
+ "nota": "Empresas inventadas. Cifra evita spoiler; não protege segredo.",
+ "niveis": [
+  {
+   "numero": 1,
+   "titulo": "Observador Cidadão",
+   "en": "Citizen Observer",
+   "de": 0
+  },
+  {
+   "numero": 2,
+   "titulo": "Investigador Documental",
+   "en": "Document Investigator",
+   "de": 300
+  },
+  {
+   "numero": 3,
+   "titulo": "Analista Estatístico",
+   "en": "Statistical Analyst",
+   "de": 800
+  },
+  {
+   "numero": 4,
+   "titulo": "Auditor Independente",
+   "en": "Independent Auditor",
+   "de": 1600
+  },
+  {
+   "numero": 5,
+   "titulo": "Cientista Cidadão",
+   "en": "Citizen Scientist",
+   "de": 2600
+  }
+ ],
+ "medalhas": [
+  {
+   "id": "primeira_conferencia",
+   "nome": "Primeira Conferência",
+   "en": "First Check",
+   "criterio": {
+    "tipo": "desafio",
+    "minimo": 1
+   },
+   "como": "Resolva um desafio",
+   "como_en": "Solve one challenge"
+  },
+  {
+   "id": "guardiao_da_regularidade",
+   "nome": "Guardião da Regularidade",
+   "en": "Keeper of Regularity",
+   "criterio": {
+    "tipo": "desafio",
+    "minimo": 3,
+    "conclusao": [
+     "regular"
+    ]
+   },
+   "como": "Confirme três promoções que estavam certas",
+   "como_en": "Confirm three promotions that were right"
+  },
+  {
+   "id": "refutador",
+   "nome": "Refutador",
+   "en": "Refuter",
+   "criterio": {
+    "tipo": "trilha",
+    "ids": [
+     "04"
+    ]
+   },
+   "como": "Chegue ao fim da trilha de enigmas",
+   "como_en": "Finish the riddle trail"
+  },
+  {
+   "id": "cacador_de_vies",
+   "nome": "Caçador de Viés",
+   "en": "Bias Hunter",
+   "criterio": {
+    "tipo": "desafio",
+    "ids": [
+     "12"
+    ]
+   },
+   "como": "Ache a série que ganha o dobro",
+   "como_en": "Find the series with double the odds"
+  },
+  {
+   "id": "cartografo_de_atracoes",
+   "nome": "Cartógrafo de Atrações",
+   "en": "Attraction Mapper",
+   "criterio": [
+    {
+     "tipo": "academia",
+     "ids": [
+      "4"
+     ]
+    },
+    {
+     "tipo": "desafio",
+     "ids": [
+      "17"
+     ]
+    }
+   ],
+   "como": "Entenda quem herda o vazio",
+   "como_en": "Learn who inherits the gap"
+  },
+  {
+   "id": "sentinela_da_emissao",
+   "nome": "Sentinela da Emissão",
+   "en": "Ticket Sentinel",
+   "criterio": [
+    {
+     "tipo": "ovo",
+     "ids": [
+      "OVO-02",
+      "OVO-05"
+     ]
+    },
+    {
+     "tipo": "desafio",
+     "ids": [
+      "11"
+     ]
+    }
+   ],
+   "como": "Descubra os números que nunca saem",
+   "como_en": "Find the numbers that never come up"
+  },
+  {
+   "id": "contrafactual",
+   "nome": "Analista de Contrafactuais",
+   "en": "Counterfactual Analyst",
+   "criterio": {
+    "tipo": "academia",
+    "ids": [
+     "4"
+    ]
+   },
+   "como": "Dê o intervalo quando falta o dado",
+   "como_en": "Give the range when data is missing"
+  },
+  {
+   "id": "detector_de_maquiagem",
+   "nome": "Detector de Maquiagem",
+   "en": "Price Detective",
+   "criterio": {
+    "tipo": "desafio",
+    "ids": [
+     "15"
+    ]
+   },
+   "como": "Compare a oferta com o preço de antes",
+   "como_en": "Compare the deal with the earlier price"
+  },
+  {
+   "id": "arquiteto_da_barreira",
+   "nome": "Arquiteto da Barreira",
+   "en": "Gate Architect",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-11"
+    ]
+   },
+   "como": "Ache onde a IA para e a pessoa decide",
+   "como_en": "Find where the AI stops and the person decides"
+  },
+  {
+   "id": "perito_documental",
+   "nome": "Perito Documental",
+   "en": "Document Expert",
+   "criterio": [
+    {
+     "tipo": "academia",
+     "ids": [
+      "2"
+     ]
+    },
+    {
+     "tipo": "ovo",
+     "ids": [
+      "OVO-09"
+     ]
+    }
+   ],
+   "como": "Siga a versão certa do regulamento",
+   "como_en": "Follow the right version of the rules"
+  },
+  {
+   "id": "construtor_de_metodos",
+   "nome": "Construtor de Métodos",
+   "en": "Method Builder",
+   "criterio": {
+    "tipo": "academia",
+    "ids": [
+     "5"
+    ]
+   },
+   "como": "Derrube uma tese com contraexemplo",
+   "como_en": "Break a claim with a counterexample"
+  },
+  {
+   "id": "olho_de_aguia",
+   "nome": "Olho de Águia",
+   "en": "Eagle Eye",
+   "criterio": {
+    "tipo": "ovo",
+    "minimo": 6
+   },
+   "como": "Ache seis ovos",
+   "como_en": "Find six eggs"
+  }
+ ],
+ "figurinhas": [
+  {
+   "id": "fig_01",
+   "nome": "Entrelinhas",
+   "en": "Between the Lines",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-01"
+    ]
+   }
+  },
+  {
+   "id": "fig_02",
+   "nome": "A Virada",
+   "en": "The Turn",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-02"
+    ]
+   }
+  },
+  {
+   "id": "fig_03",
+   "nome": "Sombra de Wilson",
+   "en": "Wilson's Shadow",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-03"
+    ]
+   }
+  },
+  {
+   "id": "fig_04",
+   "nome": "Método Invisível",
+   "en": "Invisible Method",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-04"
+    ]
+   }
+  },
+  {
+   "id": "fig_05",
+   "nome": "Paradoxo do Milhar",
+   "en": "The Thousands Paradox",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-05"
+    ]
+   }
+  },
+  {
+   "id": "fig_06",
+   "nome": "Explorador do Portal",
+   "en": "Portal Explorer",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-06"
+    ]
+   }
+  },
+  {
+   "id": "fig_07",
+   "nome": "Arqueologia",
+   "en": "Archaeology",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-07"
+    ]
+   }
+  },
+  {
+   "id": "fig_08",
+   "nome": "Advogado do Diabo",
+   "en": "Devil's Advocate",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-08"
+    ]
+   }
+  },
+  {
+   "id": "fig_09",
+   "nome": "Cadeia Íntegra",
+   "en": "Chain of Custody",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-09"
+    ]
+   }
+  },
+  {
+   "id": "fig_10",
+   "nome": "Criptografia Cidadã",
+   "en": "Citizen Crypto",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-10"
+    ]
+   }
+  },
+  {
+   "id": "fig_11",
+   "nome": "Arquitetura Transparente",
+   "en": "Transparent Architecture",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-11"
+    ]
+   }
+  },
+  {
+   "id": "fig_12",
+   "nome": "Evidência Mínima",
+   "en": "Minimal Evidence",
+   "criterio": {
+    "tipo": "ovo",
+    "ids": [
+     "OVO-12"
+    ]
+   }
+  },
+  {
+   "id": "fig_13",
+   "nome": "Abstenção Elegante",
+   "en": "Graceful Abstention",
+   "criterio": {
+    "tipo": "desafio",
+    "ids": [
+     "14"
+    ]
+   }
+  },
+  {
+   "id": "fig_14",
+   "nome": "Empate no Meio",
+   "en": "Stuck in the Middle",
+   "criterio": {
+    "tipo": "desafio",
+    "minimo": 1,
+    "conclusao": [
+     "ambiguo"
+    ]
+   }
+  },
+  {
+   "id": "fig_15",
+   "nome": "Coincidência Feliz",
+   "en": "Happy Coincidence",
+   "criterio": {
+    "tipo": "desafio",
+    "ids": [
+     "13"
+    ]
+   }
+  }
+ ],
+ "trofeus": [
+  {
+   "id": "nivel_1",
+   "nome": "Troféu do Leitor",
+   "en": "Reader Trophy",
+   "criterio": {
+    "tipo": "academia",
+    "ids": [
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "nivel_2",
+   "nome": "Troféu do Investigador",
+   "en": "Investigator Trophy",
+   "criterio": {
+    "tipo": "academia",
+    "ids": [
+     "2"
+    ]
+   }
+  },
+  {
+   "id": "nivel_3",
+   "nome": "Troféu do Estatístico",
+   "en": "Statistician Trophy",
+   "criterio": {
+    "tipo": "academia",
+    "ids": [
+     "3"
+    ]
+   }
+  },
+  {
+   "id": "nivel_4",
+   "nome": "Troféu do Auditor",
+   "en": "Auditor Trophy",
+   "criterio": {
+    "tipo": "academia",
+    "ids": [
+     "4"
+    ]
+   }
+  },
+  {
+   "id": "nivel_5",
+   "nome": "Troféu do Especialista",
+   "en": "Expert Trophy",
+   "criterio": {
+    "tipo": "academia",
+    "ids": [
+     "5"
+    ]
+   }
+  }
+ ],
+ "ocultas": [
+  {
+   "id": "prudencia",
+   "nome": "Prudência",
+   "en": "Prudence",
+   "criterio": {
+    "tipo": "desafio",
+    "minimo": 3,
+    "conclusao": [
+     "ambiguo",
+     "sem_dados"
+    ]
+   }
+  },
+  {
+   "id": "errei_e_voltei",
+   "nome": "Errei e voltei",
+   "en": "Wrong, then right",
+   "criterio": {
+    "tipo": "corrigiu"
+   }
+  },
+  {
+   "id": "todos_os_lados",
+   "nome": "Todos os lados",
+   "en": "All sides",
+   "criterio": [
+    {
+     "tipo": "desafio",
+     "minimo": 1,
+     "conclusao": [
+      "regular"
+     ]
+    },
+    {
+     "tipo": "desafio",
+     "minimo": 1,
+     "conclusao": [
+      "divergente"
+     ]
+    },
+    {
+     "tipo": "desafio",
+     "minimo": 1,
+     "conclusao": [
+      "ambiguo"
+     ]
+    },
+    {
+     "tipo": "desafio",
+     "minimo": 1,
+     "conclusao": [
+      "sem_dados"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cesta_cheia",
+   "nome": "Cesta cheia",
+   "en": "Full basket",
+   "criterio": {
+    "tipo": "ovo",
+    "minimo": 12
+   }
+  },
+  {
+   "id": "descoberta",
+   "nome": "Descoberta Destravada",
+   "en": "Discovery Unlocked",
+   "criterio": {
+    "tipo": "descoberta",
+    "minimo": 1
+   }
+  }
+ ],
+ "ovos": [
+  {
+   "id": "OVO-01",
+   "superficie": "README.md e README.en.md",
+   "dicas": [
+    "O README tem um comentário que a página não mostra.",
+    "Veja o texto de origem do README. São 40 grupos de mil números, e a pessoa tem oito.",
+    "A pergunta: quem tem 8 números em 40 grupos de 1.000 tem uma chance em quantas? Divida 40.000 por 8."
+   ],
+   "bloco": {
+    "sal": "70eba42d6e3487b909b4246cb57dc9e3",
+    "texto": "aF7/SXi75JO0lSegEcMNAqPhWwk7N1lk8yESFyhBDBjqa93SoxbAhTEo/tmY6Ikkfjx7wwt5FTHHmeYaID5QP7ExJj6TQoHHk/nvsZSkq40pdICMOj9ET2bwPZyb2xTGv1r9sCKoMvlTuQuENv1PDZa3lK83wz9/kQ==",
+    "confere": "c3251e8d1f5b87ae5336ac3a7b976310e94bdf7c573aee79d85be7ef73a57485"
+   }
+  },
+  {
+   "id": "OVO-02",
+   "superficie": "código: federal.py",
+   "dicas": [
+    "Leia a descrição no topo do módulo da Loteria Federal.",
+    "Uma extração de quarta-feira tem 92.000 bilhetes; cinco algarismos dão 100.000 combinações.",
+    "A pergunta: com 92.000 bilhetes, quantos números de cinco algarismos nunca saem? Subtraia 92.000 de 100.000."
+   ],
+   "bloco": {
+    "sal": "6f6415a396c616f177832d740fb85b5e",
+    "texto": "CaLIBitc6rO6s6M2JlfOlLEclEw0rLkBy8CBxtUDH2k7UgcvdrjNIxPqdvYvlmmeCBNXfUdWucnL+rgkG6L8g7tP1fjIld+Awee/cUxcCIvv9IhbWFmdt+im33kVzNpgAohEbwaFELshWP2iJacNPaLBejaYdOFvgzSMJCngWTbZ3j48tZyMrE9S+iLVM/2q24ycnkF3UZgRJw==",
+    "confere": "b219fde506bd1a030f5847ad74c27ed1ed3b28d432baf625d4a9f40933aee473"
+   }
+  },
+  {
+   "id": "OVO-03",
+   "superficie": "comentário no código: laboratorio.py",
+   "dicas": [
+    "Há uma pergunta num comentário do laboratório estatístico.",
+    "Procure o menor n com margem de um ponto, a 95%, quando a proporção é meio.",
+    "A pergunta: qual o menor n para o intervalo de Wilson ter margem de até 1 ponto, a 95%, com proporção de 50%? Vá testando: 9.599 ainda passa um pouco; some 1."
+   ],
+   "bloco": {
+    "sal": "51e901d0fd62424d74ff6cdbf166ca7a",
+    "texto": "ZPY3Mwf9WUrGbxO+MI1/hyh6W3emmIMqyxlkOy4ywtbHFjd8SgYRfV8DdtF9gNJtdxqCC1riHn2E1x4hHXDtkKUoYv/zS+QfD5qI2pSJCS29Hck=",
+    "confere": "8a0c395d23957c7fb880fbd737167035e77dcd3932adf0acc154f9eb13eac9bf"
+   }
+  },
+  {
+   "id": "OVO-04",
+   "superficie": "METHODOLOGY.md",
+   "dicas": [
+    "Leia só o começo de cada linha.",
+    "É na lista 'Seis hábitos', no documento de método.",
+    "Junte a primeira letra de cada um dos seis hábitos: D, U, V, I, D, E."
+   ],
+   "bloco": {
+    "sal": "1626b5339c91abc476e3986320200036",
+    "texto": "29NySiVn8Yn1vy3fBNmpxFeOwBsi7bC/lvna+omDAz157xISZJvHa7/Rt22W4BoDwNNf9llsIQwo4vZjwETT4ZP5uhGgqMmGcPqfkTm0rjs3jsJJsqyQ/3qYYmEjRw==",
+    "confere": "6e94c3c06e3bf53a2eec34b42fbf36cbf312d261b73ee33edc878d852da261c5"
+   }
+  },
+  {
+   "id": "OVO-05",
+   "superficie": "testes: tests/dados/milhar.txt",
+   "dicas": [
+    "Um arquivo de dados dos testes conta uma história de milhares.",
+    "Com 84.000 bilhetes, os quatro últimos algarismos se repetem oito ou nove vezes.",
+    "A pergunta: com 84.000 bilhetes, quantos finais de quatro algarismos aparecem nove vezes, e não oito? 84.000 menos 8 vezes 10.000."
+   ],
+   "bloco": {
+    "sal": "fdc5b61ae14f46df67730e14e0c79fe9",
+    "texto": "smAdmP7o7mkskYpLbK8W3VaLilLsvsYDWr3NWvZ/3VRqMkCK6lmOQ1f+cz4wh4vBy3Zco6yYE0ErPMgpHDM53O35HRlN84V2FWui5OkQQpcvAL5J07RbZTVi8tjThduS0d9vu/m1GuU5q7s66j36e1TTuE43gfuEUbwAM8LFPTRpGsRWrekvTB6G+iP/SknoCaue",
+    "confere": "d4f8560a44df4a279ab579a224ba7a86811144391443e10b46c67bebb7851210"
+   }
+  },
+  {
+   "id": "OVO-06",
+   "superficie": "portal: modo laboratório",
+   "dicas": [
+    "No portal, o rodapé tem um botão discreto.",
+    "O modo laboratório simula cem valores divididos em 70 séries.",
+    "A pergunta: cem valores, de 00 a 99, em 70 séries, tirando 70 de quem passar: quantas séries recebem dois valores? 100 menos 70."
+   ],
+   "bloco": {
+    "sal": "bff3c7965962cedf2e2ff09ef7b61f37",
+    "texto": "Iib+ArnUgnfUNf7DFvDeE27A38f/Yty8+yfJBc+Xr/phNKstEIE69B7XrF+hseDe2ywF0eFtFs3WviEnZ+Q3pca6qkU27vyt64kFGyBBQt/Ji65fpYet1DuMWyIpmZQGktrG5dc96jGIAIOxpYaipUR3QrEXCAC6vccDAMQHws41gGt7nX8gVw==",
+    "confere": "1b004e6ffbb3ee36c2f81b0410ae3594ab69ead84725cd748aeafe60fc24d459"
+   }
+  },
+  {
+   "id": "OVO-07",
+   "superficie": "histórico do Git",
+   "dicas": [
+    "Mensagem de gravação também é documento.",
+    "Procure no histórico a palavra 'Lampião': git log --grep=Lampião",
+    "Promoção inventada Lampião. Bilhetes: 082713, 014506, 097328, 060191. O número usa o último algarismo do 4º, do 3º, do 2º e do 1º prêmios, nessa ordem. Mas atenção à ordem: o 4º vem primeiro."
+   ],
+   "bloco": {
+    "sal": "c9cb992e3a059558cecab7e77702dd7b",
+    "texto": "vm61ZgtX/84B0bwd8K3jOhQC6UMv1iNHMsmtNdad4Wk+w5BYQrJewnwb+9JhHSf7WSPWUlhMuKE6EFgHvlvLoXYuVfeHIr9MubdR3vzR02LGi5hCurdHOEOpKKiY8ezSZQ==",
+    "confere": "7c48e345b784b0f21eca23886f1c3dc47122b75419e8bdfff349a7ef3c665652"
+   }
+  },
+  {
+   "id": "OVO-08",
+   "superficie": "linha de comando",
+   "dicas": [
+    "Há um comando que não está na ajuda, e ele tem três letras.",
+    "Rode: promoaudit zen",
+    "A pergunta: dez conferências independentes, cada uma com 1% de chance de erro. Qual a chance, em %, com uma casa, de haver ao menos um erro? 1 menos 0,99 elevado a 10."
+   ],
+   "bloco": {
+    "sal": "30357729d0e3a78e8f5ca38fe3c9ae2f",
+    "texto": "L0VzZhuXQMU0foKiGplktMpiQcu/oTetMdGZ4517/Qn2SkzvFvU0Tc9JpUJGI4R8y4YnTK70srt4sNZJA3LgIzuKzwZG/lhv56zrQvK+ib2qclUFqXY=",
+    "confere": "9181e74faf35ecc50784b14c8cc1731baab5d6083df1bc04494cf1db1ddc28cb"
+   }
+  },
+  {
+   "id": "OVO-09",
+   "superficie": "exemplo: examples/ficticio-lumen",
+   "dicas": [
+    "O exemplo inventado tem um regulamento. Quem garante que ele não mudou?",
+    "Rode: promoaudit evidencias examples/ficticio-lumen/REGULAMENTO_FICTICIO.md",
+    "A resposta são os seis primeiros caracteres do SHA-256 desse arquivo: c, 2, b e mais três. O comando 'evidencias' mostra o código inteiro."
+   ],
+   "bloco": {
+    "sal": "df421bf52b01238b11e7339ebc232aae",
+    "texto": "pcdi48VtvfNiZcFUXKS6E9m0hhvxVtxF0mk2Uq3YryreYU+G8VXvkrPoym+au7thOl076RSyWvbmcxP4aAfTG0HQY8EjXFTNsB8QgOWOUrk8np9Di9RIrbDe1PYMx98iIuIV3/gFDA==",
+    "confere": "0503abafce05f455605a7ec09f8b2d1df73787e1ded9cab48f97f92e2c710618"
+   }
+  },
+  {
+   "id": "OVO-10",
+   "superficie": "certificado",
+   "dicas": [
+    "Todo certificado pode ser conferido por qualquer pessoa.",
+    "Gere o seu com 'quest certificado' e confira com 'quest conferir'.",
+    "Quando a assinatura confere, o resultado traz uma palavra. É o nome do princípio que manda preferir a explicação mais simples: a de Occam."
+   ],
+   "bloco": {
+    "sal": "8c55c1be4bdcd141109b53c0cb434a0a",
+    "texto": "1QaxncVrZNrKsL0L5C/ZSPJO3p3PrVCa/3KRpo+nNnsA2JLLJMb+fD6N3Czjnfhp1tc7lFjHsOsEvGIjEtIlL1aTwipa9Jfm3lisqgz1e9uPgmb9VacNzR3BCCUStDlAJsY=",
+    "confere": "5ac1cf021fc5a9c13d6b1e2b8435c7b5dd6c24b5c8ac0be019882c995a3f3e8b"
+   }
+  },
+  {
+   "id": "OVO-11",
+   "superficie": "diagrama: marca/fluxo.svg",
+   "dicas": [
+    "Imagem também tem texto: o que o leitor de tela lê.",
+    "Abra o fluxograma como texto e leia a descrição.",
+    "A pergunta: em qual etapa a IA para e só a pessoa age? É a última caixa do fluxo, com duas palavras: 'Você' e o verbo de quem escolhe."
+   ],
+   "bloco": {
+    "sal": "0696b03623b954b9439fd7994aeb6a8a",
+    "texto": "nWlOqo9IzD4Wg/8nr6ZcRh/+A1CrDr9hZXqGBPUJmGfWitYxumcmBGMorR/j8jWqg/nv1LR4cS3jOWlMdFZi8Irf/0GPypqMEci28jYD/Si2OCEnI9+0K2J83xJffg==",
+    "confere": "dd6deb9ce8c7ccfc3c5207c3e1b1ea6b6d73adef12b60d1cfaa3ed83c8523ca1"
+   }
+  },
+  {
+   "id": "OVO-12",
+   "superficie": "os outros ovos",
+   "dicas": [
+    "Este não está em lugar nenhum: está em três lugares.",
+    "Você já tem as respostas dos ovos 02, 05 e 06.",
+    "Some as respostas dos ovos 02, 05 e 06: 8.000, 4.000 e 30."
+   ],
+   "bloco": {
+    "sal": "0ed6853c28a60d77145ced16dd956d76",
+    "texto": "jG85bWhty5ZCK03vooNJVC7cBDF/ZEDRguoKCRjm6KmeY+u0Q+9jVlmuSbG8YvzedJyZxzn1UvDzatpA8wRRb/m37saquS/s4PwG7AR6ovtuyjGoxvj752EKw2ohXpjAds07Uus5Q+jH/I1H",
+    "confere": "85bdf17dbdf05f55e51f318fb8e877b09eb524a6eb68cd70fab82f19e7b77536"
+   }
+  }
+ ],
+ "academia": [
+  {
+   "nivel": "1",
+   "titulo": "Ler o regulamento e as fontes",
+   "en": "Read the rules and the sources",
+   "objetivo": "Separar três números: o de referência, o de quem podia ganhar e o de quem ganhou.",
+   "objetivo_en": "Tell three numbers apart: the reference, the eligible one and the winner.",
+   "conceitos": [
+    [
+     "Referência",
+     "O número que sai da conta com os bilhetes da Loteria Federal."
+    ],
+    [
+     "Elegível",
+     "O número que foi entregue a alguém que cumpriu as condições."
+    ],
+    [
+     "Contemplado",
+     "O elegível que a regra manda premiar. Só é igual à referência quando alguém tinha aquele número."
+    ]
+   ],
+   "comandos": [
+    "promoaudit desafio",
+    "promoaudit desafio 01"
+   ],
+   "exercicio": "Promoção inventada Farol. Bilhetes, do 1º ao 5º: 031842, 007615, 055203, 018877, 042960. O número usa o último algarismo de cada bilhete, do 1º ao 5º prêmio. Qual é o número de referência?",
+   "dica": "Pegue só o último algarismo de cada bilhete, na ordem dos prêmios.",
+   "reflita": "Se o divulgado for outro número, o que você perguntaria antes de suspeitar?",
+   "guia": "docs/academia/1.md",
+   "bloco": {
+    "sal": "312c1e8b325878fecaef87beab557d38",
+    "texto": "0DYLs+pvJr1Hczuo93Q91yeQmsPMANcevwi9IIaF/3C9izgh0Su03LHSucdHimrgf5hGwms0G5738scPyhy9VZUYByb296hQ/nwK86J5WUiXUbuAUWqmi0qAYv0C/J17k67gKO5+bg==",
+    "confere": "49d3777379ea369e72ef3c4babd53bc6e395499e6e7e2cbec6272a9694e616a3"
+   }
+  },
+  {
+   "nivel": "2",
+   "titulo": "Versões, prazos e contradições",
+   "en": "Versions, deadlines and contradictions",
+   "objetivo": "Descobrir qual documento valia no dia do sorteio.",
+   "objetivo_en": "Find which document applied on draw day.",
+   "conceitos": [
+    [
+     "Aditamento",
+     "Mudança do plano aprovada pelo órgão. Vale a versão da data do fato."
+    ],
+    [
+     "Cadeia de guarda",
+     "Guardar o arquivo com data e resumo SHA-256, sem editar."
+    ],
+    [
+     "Fonte independente",
+     "Dez notícias copiadas do mesmo texto são uma fonte só."
+    ]
+   ],
+   "comandos": [
+    "promoaudit evidencias examples/ficticio-lumen/REGULAMENTO_FICTICIO.md",
+    "promoaudit cronologia --eventos '[{\"evento\":\"extracao\",\"data\":\"2030-03-12\",\"fonte\":\"plano\"},{\"evento\":\"apuracao\",\"data\":\"2030-03-19\",\"fonte\":\"aditamento\"}]'"
+   ],
+   "exercicio": "Promoção inventada Cais. O plano aprovado marcava a apuração para 12/03. Um aditamento aprovado em 05/03 mudou para 19/03. O anúncio na loja nunca foi trocado e ainda diz 12/03. Que data vale para conferir o sorteio? (dia/mês)",
+   "dica": "O anúncio não muda o plano aprovado. Qual foi o último documento aprovado antes da data?",
+   "reflita": "O que mostraria que a mudança foi mesmo aprovada antes do sorteio?",
+   "guia": "docs/academia/2.md",
+   "bloco": {
+    "sal": "d20ebbd013d4d527dba2eff5944e3aff",
+    "texto": "A0N7vIkNT9N+26L1h65RLmPXI10cJH+obUHNinRYUWb/dp5LApqYZB6G+S03ttt40qoOBi81C+3ZF0d4OHlcURnHksYITIX0S7fjokjjBXwa75UcdUK+LmM5Ex+pCBk=",
+    "confere": "f292530377d20bbbe0cc310555129102de48b4221437c8299e7d241e9633445c"
+   }
+  },
+  {
+   "nivel": "3",
+   "titulo": "Combinatória, viés e simulação",
+   "en": "Counting, bias and simulation",
+   "objetivo": "Ver quando a regra não dá a mesma chance a todos.",
+   "objetivo_en": "See when the rules do not give everyone the same odds.",
+   "conceitos": [
+    [
+     "Emissão",
+     "A extração vai de 00001 até a quantidade de bilhetes, que muda conforme o dia."
+    ],
+    [
+     "Resto da divisão",
+     "Cem valores não se dividem por igual em trinta séries."
+    ],
+    [
+     "Margem",
+     "Simulação dá valor aproximado; diga a semente e o erro."
+    ]
+   ],
+   "comandos": [
+    "promoaudit emissao --regra '{\"componentes\":[{\"nome\":\"n\",\"digitos\":[{\"premio\":1,\"posicao\":5},{\"premio\":1,\"posicao\":4},{\"premio\":1,\"posicao\":3},{\"premio\":1,\"posicao\":2},{\"premio\":1,\"posicao\":1}],\"faixa\":[0,99999]}]}' --bilhetes-emitidos 96000",
+    "promoaudit laboratorio efeito_minimo --dados '{\"n\":100,\"p0\":0.1}'"
+   ],
+   "exercicio": "Uma promoção inventada usa os cinco algarismos do 1º prêmio, de 00000 a 99999. A extração tinha 96.000 bilhetes. Quantos desses números nunca poderiam sair direto?",
+   "dica": "Bilhetes vão de 00001 a 96000. Quantas combinações de cinco algarismos sobram?",
+   "reflita": "Isso, sozinho, mostra que alguém errou de propósito?",
+   "guia": "docs/academia/3.md",
+   "bloco": {
+    "sal": "a35524c8b0fb24efc644fbb817688574",
+    "texto": "x01c+J8hWvR5oOwCM0hK1h1t1vHdEcKtWtRpYQYZAEVsk2ut10XIV/gHDufr2Oz3Wk9aJC/mYwdF2BIEns8XvIZ3gB0nOrtYlFos8CdBCUO1pj2HFw1/2TOSW0+FJxgyNv8qQqpw8yU7IdC95Y6XTA==",
+    "confere": "d6b130b4ecbe8e6c872c1cef03a68692b1e1dcdba2822a354ebee4acbd780d34"
+   }
+  },
+  {
+   "nivel": "4",
+   "titulo": "Hipóteses rivais, limites e barreiras",
+   "en": "Rival hypotheses, limits and gates",
+   "objetivo": "Concluir só até onde a evidência deixa.",
+   "objetivo_en": "Conclude only as far as the evidence allows.",
+   "conceitos": [
+    [
+     "Hipóteses rivais",
+     "Erro de leitura, aditamento, desclassificação e busca explicam a mesma diferença."
+    ],
+    [
+     "Limites",
+     "Sem o dado, dê o menor e o maior valor possível, não um palpite."
+    ],
+    [
+     "Barreira",
+     "Nada sai sem a pessoa ler destinatário, texto e anexos."
+    ]
+   ],
+   "comandos": [
+    "promoaudit hipoteses-rivais --dados '{\"hipoteses\":[\"regular\",\"erro\"],\"evidencias\":{\"homologada\":{\"regular\":0.9,\"erro\":0.6}}}'",
+    "promoaudit laboratorio binomial --dados '{\"sucessos\":3,\"n\":10,\"p0\":0.1}'"
+   ],
+   "exercicio": "Promoção inventada Bússola: 100 números em círculo, de 00 a 99, e a busca sobe até achar um número entregue. Você tem um número. A empresa só diz que entregou entre 2 e 50 números. Qual é a maior chance, em %, que você pode ter?",
+   "dica": "Imagine a situação mais favorável: só mais um número entregue, e colado logo depois do seu.",
+   "reflita": "Que documento, sozinho, fecharia esse intervalo?",
+   "guia": "docs/academia/4.md",
+   "bloco": {
+    "sal": "cafb8f48918e7ae68735a2da8949e518",
+    "texto": "c3QSX4okB/UsmrQjHcEuhKwAds9Qf7xysSp3chtUd9pEm0+Kvg6fYiRRSoR1/buJQKjjE6ujAB7AG4C3xA7j+YP00/nVQ6H2olSD6r7Wsj2bDSyD8FoSIcIVG+z3p8tzfflwlK7f9r2MjQ==",
+    "confere": "d8d178163c3c941d3caae2f8f4a773d8f12bfb31d0c9e623cb2c55c93aa9947a"
+   }
+  },
+  {
+   "nivel": "5",
+   "titulo": "Refutar e contribuir",
+   "en": "Refute and contribute",
+   "objetivo": "Derrubar uma tese com contraexemplo e transformar isso em teste.",
+   "objetivo_en": "Break a claim with a counterexample and turn it into a test.",
+   "conceitos": [
+    [
+     "Contraexemplo",
+     "Um caso basta para derrubar 'nunca' e 'sempre'."
+    ],
+    [
+     "Teste diferencial",
+     "Refaça a conta por outro caminho; se der diferente, um dos dois está errado."
+    ],
+    [
+     "Contribuir",
+     "Fork, ideia no lab/, teste que falha antes e passa depois, pedido de mudança."
+    ]
+   ],
+   "comandos": [
+    "promoaudit explorar --novas-aplicacoes",
+    "promoaudit validar-repo"
+   ],
+   "exercicio": "Alguém afirma: 'com 92.000 bilhetes, o primeiro dos cinco algarismos nunca é 9'. Quantos bilhetes derrubam a frase?",
+   "dica": "Conte os bilhetes de 90000 até 92000, com os dois incluídos.",
+   "reflita": "Que teste automático impediria essa frase de voltar?",
+   "guia": "docs/academia/5.md",
+   "bloco": {
+    "sal": "03a8b85aa8374e36ba9833809129991a",
+    "texto": "kn6cwHYf82vj3o/Bn52b6a5x592D6Oyn92Js0PJfrsHcqOUgVFdKwPaTl9eWXKKw6vACpYEItMAUE/z5hcrg5PwrCQDEUMHUemzEplonkiK6EK+5o9+O/KPgT6TpARBc",
+    "confere": "ca1cd0abba8bdd19d185f15adbc083799e7fa205e07baf7ff18d377bd70a8348"
+   }
+  }
+ ]
+}

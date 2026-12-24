@@ -11,8 +11,9 @@ from importlib import resources
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from . import certificado
 from .anexos import conferir as conferir_anexos, guardar as guardar_originais, recusas
-from . import (__version__, acompanhamento, busca, casos, contradicoes, correspondencia, desafios, divulgacao, documentos, dossie as dossies, estatistica, evidencias, investigar, juridico, linguagem, logica_comercial, mecanismo, metadados, metodo, ofertas, precos, radar,
+from . import (__version__, acompanhamento, busca, casos, contradicoes, correspondencia, desafios, divulgacao, documentos, dossie as dossies, estatistica, evidencias, federal, inferencia, investigar, jogo, juridico, laboratorio, linguagem, logica_comercial, mecanismo, metadados, metodo, midia, ofertas, padroes, pessoal, precos, quest as trilha, radar,
                rede, regras, relatorio, tempo)
 
 AVISO = "Classificação sobre documentos e cálculo. Não é acusação nem prova de fraude."
@@ -74,7 +75,7 @@ class Comando:
 # Comandos que produzem texto para outra pessoa ler. Tudo o que a pessoa ou a IA informar a eles passa por
 # linguagem.bloqueios antes da função e dentro dela. "pessoal": só dado pessoal é conferido aqui, porque a
 # função aceita palavra acusatória num único caso, o de decisão de autoridade.
-SAIDAS = {**dict.fromkeys(("falabr", "lai", "procon", "notificacao", "esclarecimento", "contraditorio", "reportar-vulnerabilidade", "conquistas", "relatorio", "dossie", "correspondencia", "caso-administrativo"), "completa"), "compartilhar-descoberta": "pessoal"}
+SAIDAS = {**dict.fromkeys(("falabr", "lai", "procon", "notificacao", "esclarecimento", "contraditorio", "reportar-vulnerabilidade", "conquistas", "relatorio", "dossie", "correspondencia", "caso-administrativo", "quest"), "completa"), "compartilhar-descoberta": "pessoal"}
 NAO_SAI = {"arquivo", "dados", "conteudo", "anexos", "pasta", "saida", "portal", "formato", "origem", "codigo_da_previa", "liberados",
            # endereço, prova e registro: não são texto que sai; a mensagem inteira é conferida de novo ao ser montada
            "caso", "para", "cc", "site", "fonte", "texto_da_fonte", "canal_conferido", "codigo", "servico", "id_mensagem", "lido", "evento", "motivo"}
@@ -165,7 +166,7 @@ PARAMS_EN = dict(x.split("=") for x in (
     "contraditorio=reply_heard cupom=coupon cupons=coupons dados=data_file data=date data_compra=purchase_date data_tipo=date_type de=since depois=after descricao=description dias=days elegiveis=eligible empresa=company evento=event eventos=events "
     "evidencias=evidence extracao=draw fatos=facts fonte=source fonte_bilhetes=tickets_source formato=format frete=shipping frete_agora=shipping_now frete_antes=shipping_before frete_oferta=offer_shipping habitual=usual historico=history impacto=impact "
     "informados=disclosed inicio=start itens=items janela=window liberados=allowed limite=limit modalidade=type na_data=on_date nome=name nota=note novas_aplicacoes=new_only numero=number numeros=numbers originais=originals observacoes=observations ofertas_json=offers "
-    "orcamento=budget origem=origin pagamento=payment pagina=page participante=participant pasta=folder pergunta=question politica=policy preco=price preco_anterior=was_price preco_atual=current_price preco_oferta=offer_price premio_minimo=min_prize "
+    "orcamento=budget origem=origin pagamento=payment pagina=page participante=participant pasta=folder pergunta=question politica=policy preco=price preco_anterior=was_price preco_atual=current_price preco_oferta=offer_price premio_minimo=min_prize premio_maximo=max_prize premio=prize bilhetes_emitidos=tickets_issued distribuidos=handed_out promocoes=promotions valor=value conta=account paginas=pages modelo=model cada=every mostrar=show confirmar_tudo=confirm_all paginas_salvas=saved_pages "
     "pretendido=intended produto=product profundo=deep promocao=promotion promocional=promo_price promotora=promoter promotoras=promoters propriedade=property prova=proof publicado=published refutacao_concluida=refutation_done regiao=region "
     "registrar=record regra=rule reproducoes=reproductions resposta=answer respostas=answers resultado=result resultados=results revisado=reviewed revisor=reviewer saida=output semente=seed situacao=status taxas=fees tema=topic teste=test texto=text "
     "tipo=kind uf=state ultimos=last vendedor=seller vetores=vectors procedencia=provenance indisponiveis=unavailable busca_alternativa=search distribuicao=distribution simulacoes=simulations quantidades=quantities sabido=known alternativas=readings fontes=sources selecao=selection nivel=level pedidos=requests respondido=replies juntados=enclosed caso=case para=to corpo=body servico=service lido=read_back codigo=code motivo=reason enviado_em=sent_on id_mensagem=message_id assunto=subject conhecidos=known_findings cego=blind").split())
@@ -201,7 +202,7 @@ def executar(nome, valores=None, ctx=None):
 FILTROS = dict(
     uf=P(ajuda="sigla do estado", opcoes=radar.UFS), modalidade=P(ajuda="modalidade da promoção", opcoes=radar.MODALIDADES),
     promotora=P(ajuda="parte do nome da promotora"), cnpj=P(ajuda="CNPJ da promotora"), certificado=P(ajuda="certificado de autorização"),
-    situacao=P(ajuda="situação no SCPC"), premio_minimo=P("numero", "valor total mínimo em reais"),
+    situacao=P(ajuda="situação no SCPC"), premio_minimo=P("numero", "valor total mínimo em reais"), premio_maximo=P("numero", "valor total máximo em reais"), premio=P(ajuda="palavra na descrição do prêmio, como carro"),
     data_tipo=P(ajuda="qual data filtrar", opcoes=list(tempo.TIPOS), padrao="vigencia"), de=P("data", "data inicial, inclusive"),
     ate=P("data", "data final, inclusive"), ultimos=P(ajuda="período até hoje: 30d, 6m ou 2a"))
 PAGINA = dict(limite=P("inteiro", "itens por página, até 200", padrao=20), pagina=P("inteiro", "página", padrao=1))
@@ -353,6 +354,43 @@ def tendencias(ctx, **f):
     serie = {a: {"promocoes": len(ps), "valor_planejado": radar.resumo(ps)["valor_planejado"]} for a, ps in sorted(anos.items())}
     return {"serie": serie, "teste": estatistica.tendencia([v["promocoes"] for v in serie.values()]), **meta,
             "aviso": "O ano corrente é parcial. Ano sem coleta não é ano sem promoção."}
+
+
+@comando("carteira", "watchlist", "radar", "Promoções que você acompanha: datas próximas, mudança no cadastro e dia sem extração regular", acao=P(ajuda="o que fazer", opcoes=["alertas", "adicionar", "remover"], padrao="alertas", posicional=True), numero=P(ajuda="número da promoção, como 2026/00000", posicional=True), dias=P("inteiro", "quantos dias à frente", padrao=7))
+def carteira(ctx, acao, numero, dias):
+    b = ctx.base()
+    try:
+        if acao == "alertas":
+            if not 0 <= dias <= 366:
+                raise ErroUso("use de 0 a 366 dias")
+            return pessoal.alertas(ctx.pasta, b, ctx.hoje.isoformat(), dias)
+        if not numero:
+            raise ErroUso("informe o número da promoção")
+        if acao == "remover":
+            return pessoal.deixar(ctx.pasta, numero)
+        p = next((x for x in b.todas() if x["numero"] == numero), None)
+        if not p:
+            raise ErroUso("promoção não encontrada na base local; rode 'descobrir' primeiro")
+        return pessoal.acompanhar(ctx.pasta, p, ctx.hoje.isoformat())
+    finally:
+        b.fechar()
+
+
+@comando("proximos-sorteios", "upcoming-draws", "radar", "Apurações que ainda vão acontecer, da mais próxima para a mais distante", **FILTROS, **PAGINA, dias=P("inteiro", "quantos dias à frente", padrao=30))
+def proximos_sorteios(ctx, limite, pagina, dias, **f):
+    from datetime import timedelta
+    f = {**f, "data_tipo": "apuracao", "de": f["de"] or ctx.hoje.isoformat(), "ate": f["ate"] or (ctx.hoje + timedelta(days=dias)).isoformat(), "ultimos": None}
+    a, z = tempo.ler_data(f["de"]), tempo.ler_data(f["ate"])
+    proms, meta = _local(ctx, **f)
+    ls = []
+    for p in proms:
+        for x in p["apuracoes"]:
+            d = tempo.dia_brasilia(x.get("data"))
+            if d and a <= d <= z:
+                e = federal.dia(d.isoformat())
+                ls.append({"apuracao": d.isoformat(), "dia": e["dia_da_semana"], **({} if e["dia_de_costume"] or "Sorteio" not in (p["modalidade"] or "") else {"atencao": "não é dia de costume da Loteria Federal: veja no regulamento qual extração vale"}), "participar_ate": str(tempo.dia_brasilia(x.get("participacao_fim")) or ""), "numero": p["numero"], "nome": p["nome"], "promotora": p["promotora"]["nome"], "ufs": p["ufs"]})
+    ls.sort(key=lambda x: (x["apuracao"], x["numero"]))
+    return {**_paginar(ls, limite, pagina), **meta, "aviso": "Usa a base local. Data de apuração pode mudar por aditamento: confira antes."}
 
 
 @comando("anomalias", "anomalies", "radar", "Incoerências exatas no próprio cadastro, como soma e data", **FILTROS, **PAGINA)
@@ -599,6 +637,59 @@ def conferir_numeros(ctx, regra, numeros, bilhetes, extracao, publicado):
     return {**s, "nota": "Ter o número certo não garante o prêmio: valem os requisitos do regulamento. Seus números não foram guardados.", "aviso": AVISO}
 
 
+@comando("meus-numeros", "my-numbers", "auditoria", "Cofre local: guarda seus números e notas, confere e calcula a sua chance. Nada sai deste computador",
+         acao=P(ajuda="o que fazer", opcoes=["ver", "guardar", "guardar-nota", "conferir", "chance", "apagar"], padrao="ver", posicional=True), promocao=P(ajuda="nome que você dá à promoção"), texto=P(ajuda="números colados, com faixas como 00120-00145; ou a chave ou o endereço da nota"), arquivo=P("arquivo", "arquivo .txt ou .csv com os números"),
+         origem=P(ajuda="de onde vieram, como 'cupom de 12/03'"), regra=P("objeto", "regra em JSON"), bilhetes=P("lista", "cinco bilhetes, do 1º ao 5º prêmio"), publicado=P(ajuda="número divulgado"), bilhetes_emitidos=P("inteiro", "bilhetes da extração"), distribuidos=P("lista", "quantos números foram entregues, ou o menor e o maior valor possível"),
+         mostrar=P("sim_nao", "mostrar os números na resposta; com um agente, eles vão para o provedor dele", padrao=False), confirmar_tudo=P("sim_nao", "apagar tudo", padrao=False))
+def meus_numeros(ctx, acao, promocao, texto, arquivo, origem, regra, bilhetes, publicado, bilhetes_emitidos, distribuidos, mostrar, confirmar_tudo):
+    hoje = ctx.hoje.isoformat()
+    if acao == "guardar":
+        return pessoal.guardar(ctx.pasta, promocao, ctx.arquivo(arquivo).read_text(encoding="utf-8-sig") if arquivo else texto or "", origem, hoje)
+    if acao == "guardar-nota":
+        return pessoal.guardar_nota(ctx.pasta, promocao, texto or "", hoje)
+    if acao == "apagar":
+        if not promocao and not confirmar_tudo:
+            raise ErroUso("diga a promoção, ou use confirmar_tudo para apagar o cofre inteiro")
+        return pessoal.apagar(ctx.pasta, promocao)
+    with pessoal.Cofre(ctx.pasta) as k:
+        if acao == "ver":
+            return {"promocoes": k.promocoes(), **({"numeros": k.numeros(promocao)[:200]} if promocao and mostrar else {}), "nota": "Os números só aparecem com 'mostrar'. Ficam em " + str(k.arq.parent)}
+        ns = k.numeros(promocao or "")
+    if not ns:
+        raise ErroUso("não há números guardados com esse nome de promoção")
+    if not regra:
+        raise ErroUso("informe a regra")
+    if acao == "conferir":
+        if not bilhetes:
+            raise ErroUso("informe os bilhetes")
+        return {**pessoal.conferir(regra, bilhetes, ns, publicado, mostrar), "aviso": AVISO}
+    return pessoal.chances(regra, ns, bilhetes_emitidos, [int(x) for x in distribuidos] if distribuidos and len(distribuidos) == 2 else int(distribuidos[0]) if distribuidos else None)
+
+
+@comando("midia", "media", "auditoria", "Lê foto, PDF escaneado, áudio e vídeo com programas do seu computador; nada é enviado", acao=P(ajuda="o que fazer", opcoes=["recursos", "texto", "fala", "quadros", "parecidas", "busca-reversa", "credenciais"], padrao="recursos", posicional=True), arquivo=P("arquivo", "foto, PDF, áudio ou vídeo"), arquivos=P("lista", "fotos a comparar"),
+         url=P(ajuda="endereço público da imagem, para a busca reversa que você mesmo abre"), saida=P("arquivo", "pasta dos quadros, ou arquivo .srt da fala"), cada=P("inteiro", "segundos entre quadros", padrao=5), paginas=P("inteiro", "páginas do PDF escaneado", padrao=10), modelo=P(ajuda="modelo de fala", padrao="small"))
+def midia_cmd(ctx, acao, arquivo, arquivos, url, saida, cada, paginas, modelo):
+    if acao == "recursos":
+        return midia.recursos()
+    if acao == "busca-reversa":
+        return midia.busca_reversa(url)
+    if acao == "parecidas":
+        return midia.parecidas([ctx.arquivo(a) for a in arquivos or ()])
+    if not arquivo:
+        raise ErroUso("informe o arquivo")
+    a = ctx.arquivo(arquivo)
+    if acao == "texto":
+        return midia.ocr_pdf(a, paginas) if a.suffix.lower() == ".pdf" else midia.ocr(a)
+    if acao == "credenciais":
+        return midia.credenciais(a)
+    if acao == "fala":
+        r = midia.transcrever(a, modelo)
+        return {**{k: v for k, v in r.items() if k != "srt"}, "arquivo_criado": ctx.gravar(saida, r["srt"])} if saida else r
+    if not saida:
+        raise ErroUso("informe em saida a pasta que vai receber os quadros")
+    return midia.quadros(a, ctx.arquivo(saida, existe=False), cada)
+
+
 @comando("contradicoes", "contradictions", "auditoria", "Confronta o que vídeo, anúncio, regulamento e carrinho dizem sobre o mesmo ponto", alegacoes=P("objeto", "lista em JSON: {campo, tipo, valor, fonte, onde, trecho, incerto}"), arquivo=P("arquivo", "regulamento a conferir por dentro: datas, buscas, remissões, endereços e prazos que se contradizem", posicional=True))
 def contradicoes_cmd(ctx, alegacoes, arquivo):
     if bool(alegacoes) == bool(arquivo):
@@ -659,6 +750,48 @@ def equidade_cmd(ctx, regra, distribuicao, busca_alternativa, simulacoes, sement
     if not distribuicao:
         return {"formacao": f, "falta": "informe a distribuição para medir a chance de cada número"}
     return {**mecanismo.equidade(regra, distribuicao, busca_alternativa, simulacoes, semente), "formacao": f}
+
+
+@comando("emissao", "ticket-count", "auditoria", "O que a quantidade de bilhetes da extração faz com a regra: números que nunca saem e chances desiguais, em conta exata", regra=P("objeto", "regra em JSON"), bilhetes_emitidos=P("inteiro", "bilhetes da extração, por série"), data=P("data", "data da extração: diz o dia de costume e a emissão provável"))
+def emissao_cmd(ctx, regra, bilhetes_emitidos, data):
+    r = {"data": federal.dia(data)} if data else {}
+    n = bilhetes_emitidos or ((r["data"]["emissao_provavel"] or {}).get("bilhetes") if data else None)
+    if not regra:
+        return {**r, "regra_do_sorteio": federal.dados()["regra_do_sorteio"], "emissoes": federal.dados()["emissoes"], "aviso": federal.dados()["aviso"]}
+    if not n:
+        raise ErroUso("informe bilhetes_emitidos, ou a data de uma extração regular")
+    return {**r, **federal.emissao(regra, n), **({} if bilhetes_emitidos else {"atencao": "usei a emissão de costume deste dia, vista em fonte secundária: confira no plano da extração"}), "aviso": AVISO}
+
+
+@comando("hipoteses-rivais", "rival-hypotheses", "auditoria", "Põe hipóteses lado a lado: o que cada evidência separa, quanto a conclusão muda com o que se supõe e de qual evidência ela depende", dados=P("objeto", "{hipoteses: [...], evidencias: {nome: {hipotese: chance de ver isto se ela for verdade}}, prioris}", obrigatorio=True))
+def hipoteses_rivais(ctx, dados):
+    if not isinstance(dados, dict) or set(dados) - {"hipoteses", "evidencias", "prioris"} or not {"hipoteses", "evidencias"} <= set(dados):
+        raise ErroUso("dados: {hipoteses: [...], evidencias: {nome: {hipotese: chance}}, prioris?: {hipotese: chance}}")
+    return {**inferencia.rivais(**dados), "aviso": AVISO}
+
+
+@comando("proximo-documento", "next-document", "auditoria", "Qual documento pedir primeiro: informação esperada, em bits, por custo", dados=P("objeto", "{prioris: {hipotese: chance}, evidencias: {documento: {custo, resultados: {resultado: {hipotese: chance}}}}}", obrigatorio=True))
+def proximo_documento(ctx, dados):
+    if not isinstance(dados, dict) or set(dados) != {"prioris", "evidencias"}:
+        raise ErroUso("dados: {prioris: {hipotese: chance}, evidencias: {documento: {custo, resultados: {resultado: {hipotese: chance}}}}}")
+    return inferencia.ganho(**dados)
+
+
+@comando("regra-provavel", "infer-rule", "auditoria", "Procura, entre leituras vizinhas da regra, as que reproduzem os resultados de várias extrações", regra=REGRA, casos=P("objeto", "lista em JSON: {bilhetes: [...], publicado}", obrigatorio=True))
+def regra_provavel_cmd(ctx, regra, casos):
+    return {**inferencia.regra_provavel(regra, casos), "aviso": AVISO}
+
+
+@comando("laboratorio", "lab", "auditoria", "Testes, intervalos, simulação, poder e limites sem o dado que falta: " + ", ".join([*laboratorio.TESTES, "limites_media", "limites_da_chance"]), teste=P(ajuda="qual conta", opcoes=[*laboratorio.TESTES, "limites_media", "limites_da_chance"], posicional=True), dados=P("objeto", "parâmetros em JSON"))
+def laboratorio_cmd(ctx, teste, dados):
+    if not teste:
+        return {"testes": {k: {"para": x, "dados": ps} for k, (_, ps, x) in laboratorio.TESTES.items()} | {"limites_media": {"para": "média possível quando falta parte dos dados", "dados": "observados, faltam, minimo, maximo"}, "limites_da_chance": {"para": "sua chance sem a lista de distribuídos", "dados": "universo, meus, distribuidos_min, distribuidos_max, sentido, circular"}}}
+    if teste.startswith("limites_"):
+        try:
+            return getattr(inferencia, teste)(**(dados or {}))
+        except TypeError as e:
+            raise ErroUso(f"parâmetros incompletos: {e}") from e
+    return {**laboratorio.rodar(teste, dados or {}), "aviso": "Resultado estatístico depende da hipótese declarada e não mostra intenção."}
 
 
 @comando("sensibilidade", "sensitivity", "auditoria", "Como a concentração muda com a quantidade distribuída em sequência", regra=REGRA, busca_alternativa=BUSCA, quantidades=P("lista", "quantidades a comparar"))
@@ -1036,6 +1169,20 @@ def fake_promocao(ctx, tipo, observacoes):
     return precos.alegacao(tipo, observacoes)
 
 
+@comando("padroes-comerciais", "dark-patterns", "precos", "Lê páginas que você salvou e aponta opção já marcada, custo que só surge no fim, urgência e escassez repetidas", paginas_salvas=P("lista", "arquivos .html na ordem em que você viu, como tipo=data=arquivo; tipo: anuncio, produto, carrinho ou checkout", obrigatorio=True, posicional=True))
+def padroes_comerciais(ctx, paginas_salvas):
+    ps = []
+    for x in paginas_salvas:
+        m = re.fullmatch(r"(anuncio|produto|carrinho|checkout)=(\d{4}-\d\d-\d\d)?=?(.+)", x)
+        if not m:
+            raise ErroUso("use tipo=data=arquivo, como anuncio=2030-01-31=pagina.html")
+        a = ctx.arquivo(m[3])
+        if a.stat().st_size > 5 << 20:
+            raise ErroUso(f"{a.name} tem mais de 5 MB")
+        ps.append({"nome": a.name, "tipo": m[1], "visto_em": m[2], "html": a.read_text(encoding="utf-8", errors="replace")})
+    return {**padroes.examinar(ps), "aviso": AVISO}
+
+
 @comando("fake-urgencia", "check-urgency", "precos", "Vê se o contador da oferta recomeça", observacoes=P("objeto", "lista em JSON: {quando, termina_em, fonte}", obrigatorio=True))
 def fake_urgencia(ctx, observacoes):
     return precos.urgencia(observacoes)
@@ -1357,7 +1504,10 @@ def correspondencia_cmd(ctx, acao, caso, para, cc, site, fonte, texto_da_fonte, 
 @comando("descoberta", "discovery", "comunidade", "Diz se um achado é inédito, reprodução independente ou refutação, e registra só neste computador", achado=P("objeto", "{promocao, ponto, conclusao (regular|divergente|ambiguo|sem_dados|refutado), autor, evidencia, viu_conclusoes_anteriores}", obrigatorio=True),
          conhecidos=P("objeto", "achados já conhecidos, no mesmo formato"), registrar=P("sim_nao", "guardar no registro local", padrao=False))
 def descoberta(ctx, achado, conhecidos, registrar):
-    return desafios.descoberta(ctx.pasta, achado, conhecidos or (), registrar)
+    r = desafios.descoberta(ctx.pasta, achado, conhecidos or (), registrar)
+    if r.get("registrado"):  # vale o mesmo confirmar, refutar ou achar diferença
+        r["percurso"] = jogo.marcar(ctx.pasta, "descoberta", metodo._chave(achado) if isinstance(metodo._chave(achado), str) else json.dumps(metodo._chave(achado), ensure_ascii=False, sort_keys=True), ctx.hoje)
+    return r
 
 
 @comando("versoes-arquivadas", "archived-versions", "auditoria", "Lista versões antigas de uma página no Internet Archive, separadas pelo conteúdo", url=P(ajuda="endereço da página ou do PDF", obrigatorio=True, posicional=True))
@@ -1373,7 +1523,7 @@ def versoes_arquivadas(ctx, url):
 
 @comando("desafio", "challenge", "comunidade", "Desafios com promoções inventadas", numero=P(ajuda="número do desafio", posicional=True), conclusao=P(ajuda="sua conclusão", opcoes=desafios.CONCLUSOES), resposta=P(ajuda="número que você calculou"))
 def desafio(ctx, numero, conclusao, resposta):
-    return desafios.jogar(ctx.pasta, numero, conclusao, resposta)
+    return desafios.jogar(ctx.pasta, numero, conclusao, resposta, ctx.hoje)
 
 
 @comando("conquistas", "badges", "comunidade", "Seu progresso, guardado só neste computador", participante=P(ajuda="nome para o certificado local"), saida=P("arquivo", "cartão SVG a criar"))
@@ -1382,6 +1532,50 @@ def conquistas(ctx, participante, saida):
     if saida:
         r["cartao"] = ctx.gravar(saida, desafios.cartao(r, participante or "Participante"))
     return r
+
+
+@comando("quest", "game", "comunidade", "PromoAudit Quest: trilha, ovos, medalhas, certificado e mural voluntário. Tudo guardado só aqui",
+         acao=P(ajuda="vazio mostra o percurso; ou etapa (00 a 04), ovo (OVO-01 a OVO-12), dica, certificado, conferir, exportar, importar, mural", posicional=True), valor=P(ajuda="resposta, número do ovo ou arquivo, conforme a ação", posicional=True), nivel=P("inteiro", "qual das três dicas", padrao=1),
+         participante=P(ajuda="nome ou apelido no certificado ou no mural"), conta=P(ajuda="sua conta no GitHub, se quiser que apareça no mural"), saida=P("arquivo", "arquivo a criar: .svg ou .json"))
+def quest_cmd(ctx, acao, valor, nivel, participante, conta, saida):
+    a = (acao or "").strip()
+    if not a:
+        t = trilha.carregar()
+        return {"percurso": jogo.painel(ctx.pasta), "trilha": {e["id"]: e["titulo"] for e in t["etapas"]}, "entrada": "A porta da trilha está escondida. Comece pelo que o README não mostra.", "como": ["promoaudit desafio", "promoaudit aprender", "promoaudit quest 00 RESPOSTA", "promoaudit quest OVO-01 RESPOSTA", "promoaudit quest dica OVO-01"]}
+    if re.fullmatch(r"\d{1,2}", a):
+        e = next((x for x in trilha.carregar()["etapas"] if x["id"] == a.zfill(2)), None)
+        if not e or valor is None:
+            raise ErroUso("informe uma etapa existente (00 a 04) e a resposta")
+        t = trilha.abrir(e["bloco"], valor)
+        return {"certo": False, "dica": "Ainda não. Releia o documento, não o seu cálculo."} if t is None else {"certo": True, "texto": t, **jogo.marcar(ctx.pasta, "trilha", e["id"], ctx.hoje)}
+    if re.fullmatch(r"(?i)ovo-\d\d", a):
+        if valor is None:
+            raise ErroUso("informe a resposta; para uma dica: quest dica " + a.upper())
+        return jogo.ovo(ctx.pasta, a, valor, ctx.hoje)
+    if a in ("dica", "hint"):
+        return jogo.dica(valor or "", nivel)
+    if a in ("certificado", "certificate"):
+        p = jogo.painel(ctx.pasta)
+        if p.get("atencao"):
+            raise ErroUso(p["atencao"])
+        d = certificado.emitir(certificado.chave(ctx.pasta), participante or "", {"nivel": p["nivel"], "pontos": p["pontos"], "desafios": p["contagem"]["desafio"], "academia": p["contagem"]["academia"], "ovos": p["contagem"]["ovo"], "medalhas": [m["nome"] for m in p["medalhas"]]}, ctx.hoje.isoformat())
+        t = json.dumps(d, ensure_ascii=False, indent=1) if saida and saida.lower().endswith(".json") else certificado.svg(d)
+        return {"arquivo": ctx.gravar(saida, t)} | {"confira": f"promoaudit quest conferir {saida}", "limite": certificado.LIMITE} if saida else {"certificado": d, "limite": certificado.LIMITE}
+    if a in ("conferir", "verify"):
+        return certificado.conferir(ctx.arquivo(valor or "").read_text(encoding="utf-8"))
+    if a in ("exportar", "export"):
+        return {"arquivo": ctx.gravar(saida or "percurso.json", json.dumps(jogo.exportar(ctx.pasta), ensure_ascii=False, indent=1))}
+    if a in ("importar", "import"):
+        return jogo.importar(ctx.pasta, _ler_json(ctx, valor or ""))
+    if a in ("mural", "hall"):
+        r = jogo.hall(ctx.pasta, participante or "", conta)
+        return {**r, "arquivo": ctx.gravar(saida or r["arquivo"], json.dumps(r["conteudo"], ensure_ascii=False, indent=1) + "\n")}
+    raise ErroUso("ação desconhecida; rode 'promoaudit quest' para ver as opções")
+
+
+@comando("aprender", "learn", "comunidade", "Academia em cinco níveis: ler, comparar, calcular, concluir e refutar", nivel=P(ajuda="nível, de 1 a 5", posicional=True), resposta=P(ajuda="resposta do exercício", posicional=True))
+def aprender(ctx, nivel, resposta):
+    return jogo.aula(ctx.pasta, nivel, resposta, ctx.hoje)
 
 
 @comando("benchmark", "eval", "comunidade", "Gera casos novos para medir uma IA, ou corrige as respostas dela", semente=P("inteiro", "semente; guarde em segredo até corrigir", obrigatorio=True), casos=P("inteiro", "quantos casos, de 10 a 1000", padrao=60),

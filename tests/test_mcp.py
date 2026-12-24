@@ -57,7 +57,7 @@ class Mcp(unittest.TestCase):
                              ("achado", {"conteudo": {"classe": "CONSISTENT"}}), ("contraditorio", {"promocao": "x", "fatos": "y"}), ("legislacao", {}), ("canal", {"achado": "regra_ausente"})):
                 x = await c.call_tool("legal_guidance", {"assunto": a, **extra})
                 self.assertFalse(x.is_error, (a, x.content))
-            self.assertEqual(len(self.dado(await c.call_tool("discover_quest", {}))["desafios"]), 10)
+            self.assertEqual(len(self.dado(await c.call_tool("discover_quest", {}))["desafios"]), 18)
             r = self.dado(await c.call_tool("offer_intelligence", {"acao": "economizar", "dados": {"subtotal": "100", "cupons": [{"codigo": "A", "empresa": "X", "tipo": "percentual", "valor": "30", "fonte": "https://x.test/"}]}}))
             self.assertEqual(r["melhor"]["total"], "R$ 70,00")
         self.rodar(f)

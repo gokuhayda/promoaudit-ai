@@ -79,6 +79,15 @@ def _foto(b):
     return next((v for k, v in FOTO.items() if b.startswith(k)), None) or ("WEBP" if b[:4] == b"RIFF" and b[8:12] == b"WEBP" else "HEIC" if b[4:8] == b"ftyp" and b[8:12] in (b"heic", b"heix", b"mif1", b"avif") else None)
 
 
+def _ler_foto(a):
+    """Texto da foto, se houver leitor neste computador. Ajuda a achar CPF na captura; não substitui o olho."""
+    from . import midia
+    try:
+        return midia.ocr(a, mascarar=False)["texto"] if a.suffix.lower() in midia.IMAGENS else None
+    except (midia.ErroMidia, OSError):
+        return None
+
+
 def _texto_solto(b):
     """Trechos legíveis de um binário, em ASCII e UTF-16: CPF escondido em .bin também é CPF."""
     return "\n".join(m.decode("latin-1") for x in (b, b.replace(b"\0", b"")) for m in re.findall(rb"[\x20-\x7e\xa0-\xff]{6,}", x))
@@ -255,7 +264,9 @@ def conferir(arquivos, originais=()):
                 av += [x for x in d["avisos"] if "pouco texto" in x]
             elif _foto(b):
                 t = _texto_solto(b[:MB])
-                av.append(f"é foto ({_foto(b)}): olhe se aparece CPF, nome ou acusação")
+                lido = _ler_foto(a)
+                t = "\n".join(filter(None, (t, lido)))
+                av.append(f"é foto ({_foto(b)}): olhe se aparece CPF, nome ou acusação" + ("; o leitor automático já passou, mas erra" if lido is not None else ""))
             else:
                 t = texto_de(a.name, b, teto=teto)
         except NaoLido as x:
