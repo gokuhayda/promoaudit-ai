@@ -61,3 +61,55 @@ class Definicao(unittest.TestCase):
             for x, y in r["curva_de_lorenz"]:
                 self.assertAlmostEqual(y, sum(ps[:round(x * n)]), places=5)
             self.assertEqual((r["curva_de_lorenz"][0], r["curva_de_lorenz"][-1]), ([0, 0], [1, 1]))
+
+
+class FaixaQueNaoComecaEmZero(unittest.TestCase):
+    """Séries de 1 a 30 e cupons a partir de 1 são comuns. Confere contra uma busca feita passo a passo sobre a lista aberta de números."""
+
+    def regra(self, g, b=None):
+        ls = [(g.choice((0, 1, 3)), g.randint(3, 6)), (g.choice((0, 1, 7)), g.randint(5, 12))]
+        cs = [{"nome": n, "faixa": [lo, lo + t - 1], "digitos": [{"premio": p, "posicao": 2}, {"premio": p, "posicao": 1}], "ajuste": "somar_ou_subtrair_ate_caber"} for n, p, (lo, t) in zip(("serie", "cupom"), (1, 2), ls)]
+        return {"componentes": cs, **({"busca": b} if b else {})}, [(s, c) for s in range(ls[0][0], sum(ls[0])) for c in range(ls[1][0], sum(ls[1]))]
+
+    def test_condicoes_equidade_e_evidencia(self):
+        from promoaudit import metodo, regras
+        g = random.Random(31)
+        for _ in range(120):
+            b = {"unidade": g.choice(("numero", "cupom")), "sentido": g.choice(("superior", "inferior")), "circular": g.random() < .6}
+            r, todos = self.regra(g, b)
+            passo, k = 1 if b["sentido"] == "superior" else -1, len(todos)
+            anel = lambda x: todos if b["unidade"] == "numero" else [y for y in todos if y[0] == x[0]]
+
+            def caminho(x):
+                a = anel(x)
+                i = a.index(x)
+                return [a[(i + passo * j) % len(a)] for j in range(len(a)) if b["circular"] or 0 <= i + passo * j < len(a)]
+            base, alvo = g.choice(todos), g.choice(todos)
+            v = lambda x: {"serie": x[0], "cupom": x[1]}
+            f = lambda x: regras.formatar(r, v(x))
+            c, cam = mecanismo.condicoes(r, v(base), v(alvo), b), caminho(base)
+            self.assertEqual(c["alcanca"], alvo in cam)
+            if c["alcanca"]:
+                antes = cam[:cam.index(alvo)]
+                self.assertEqual(c["examinados_antes"], len(antes))
+                self.assertEqual(c["maximo_de_elegiveis_possivel"], len(anel(base)) - len(antes))
+                abre = {x for z in c["sem_elegivel"] for x in todos[[f(y) for y in todos].index(z["de"]):[f(y) for y in todos].index(z["ate"]) + 1]}
+                self.assertEqual(abre, set(antes))
+                resto = [x for x in anel(base) if x not in antes]
+                if antes:
+                    self.assertEqual((c["divulgado_seria_o_maior"], c["divulgado_seria_o_menor"]), (max(resto) == alvo and max(anel(base)) != alvo, min(resto) == alvo and min(anel(base)) != alvo), (b, base, alvo, anel(base)))
+            dist = sorted(g.sample(todos, g.randint(1, k)))
+            e = mecanismo.equidade(r, {"numeros": [todos.index(x) for x in dist]}, topo=1)
+            q = Counter(next((y for y in caminho(x) if y in dist), None) for x in todos)
+            sem = q.pop(None, 0)
+            mais = max(q.values())
+            self.assertAlmostEqual(e["sem_contemplado"], sem / k)
+            self.assertEqual(e["mais_favorecidos"][0], {"numero": f(min(x for x in q if q[x] == mais)), "referencias_que_levam_a_ele": mais, "chance": mais / k})
+            if b["unidade"] == "numero":
+                bs = [f"{base[0]:06d}", f"{base[1]:06d}"]
+                h = metodo.evidencia_minima(r, bs, f(alvo), {"maior": f(max([alvo, *dist])), "menor": f(min([alvo, *dist])), "total": len(set(dist) | {alvo})})
+                self.assertTrue(h["coerente"])
+                d = next((x for x in h["hipoteses"] if x.get("declarada") or "é a referência" in x["hipotese"]), None)
+                if d and alvo in cam and base != alvo and d["estado"] != "em aberto":
+                    vale = not set(cam[:cam.index(alvo)]) & (set(dist) | {alvo})
+                    self.assertEqual(d["estado"] == "condição satisfeita", vale) if d["estado"] == "condição satisfeita" else self.assertFalse(vale)
