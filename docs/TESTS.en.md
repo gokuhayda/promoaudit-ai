@@ -4,12 +4,13 @@
 
 | What | Result | Redo it |
 |---|---|---|
-| Automated tests | 695 pass on Python 3.13 with the extras, on Linux. Without extras 686 run with no failure, about 19 of them skipped for lack of an optional library. **Windows, macOS and Linux pass on GitHub Actions**, with and without extras | `python -m unittest discover -s tests -t .` |
+| Automated tests | 717 pass on Python 3.13, on Linux. The count includes tests that need Hypothesis, OpenTimestamps, FFmpeg and a photo reader; whatever is missing is skipped, without failing. `uv run` passes too. **Windows, macOS and Linux pass on GitHub Actions**, with and without extras | `python -m unittest discover -s tests -t .` |
 | Calculations against another implementation | 893,750 comparisons, no difference | `python scripts/validar_matematica.py --n 25000 --semente 11` |
 | Planted defects (mutation), measured on rc.5 | 3,275 of 3,663 caught (89%) in the older modules; 1,301 of 1,435 (91%) in the new ones | `python scripts/mutacao.py --amostra 100000` |
 | Made-up controls | 500 correct ones raised no alarm; 500 with an error were all flagged; 450 without a list all ended with no conclusion | `python -m harness.controles` |
 | Website in a real browser | 2,252 checks, 11 pages, 2 languages, no automatic accessibility violation | `python scripts/testar_portal.py --axe ...` |
 | Real clients | Claude Code, Codex and Gemini CLI install, connect and uninstall it | `python scripts/testar_clientes.py` |
+| Speech | Made-up speech transcribed with the smallest model on GitHub Actions. The outside auditor also ran the real model | `.github/workflows/testes.yml` |
 | Text in photos | Read with Tesseract and RapidOCR, on made-up images | `tests/test_rc5_pessoal_midia.py` |
 
 No false alarm in 500 made-up cases gives an upper limit of 0.8% **for cases like those**. It says nothing about misreading real rules.
@@ -21,10 +22,11 @@ No false alarm in 500 made-up cases gives an upper limit of 0.8% **for cases lik
 | Item | Why |
 |---|---|
 | Claude and ChatGPT apps, Antigravity | They need someone with an account |
-| CAIXA's results service | It refused access from the test environment. Ticket counts per draw come from three portals that agree, not from CAIXA |
-| Speech in video | The voice model could not be downloaded; tested only with a simulated reader |
+| CAIXA's results service | It refused access from here and from the auditor. Ticket counts match CAIXA's official table as a search engine had stored it; the page itself did not open |
+| Noisy speech or several voices | Only clean, made-up speech |
 | Sending through Gmail or Outlook | Needs the account owner's authorisation |
-| Public timestamp network, public Open Badges validator | Not done |
+| Public timestamp network | Not done |
+| An Open Badges validator site | Checked against the official schema, not on a site |
 | Screen reader with a person; lawyer's review | Not done |
 
-Versions rc.2 to rc.4 were audited from outside, and defects in the code were fixed and turned into tests. **No outside auditor has seen 1.0.0 yet.**
+Versions rc.2 to rc.4 and the 1.0.0 candidate were audited from outside. The last audit found no calculation error, seven defects that blocked publication and nine common ones. All sixteen were fixed and turned into tests; **outside confirmation of the fixes is still pending**.

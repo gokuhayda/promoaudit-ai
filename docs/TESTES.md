@@ -6,7 +6,7 @@ Versão 1.0.0, em 24/12/2026. Linux, salvo onde a linha diz outra coisa. Para re
 
 | O quê | Resultado | Como refazer |
 |---|---|---|
-| Testes automáticos | 695 passam no Python 3.13 com os extras, no Linux. Sem os extras, rodam 686 e nenhuma falha; umas 19 são puladas por falta de biblioteca opcional. **Windows, macOS e Linux passam no GitHub Actions**, com e sem extras | `python -m unittest discover -s tests -t .` |
+| Testes automáticos | 717 passam no Python 3.13, no Linux. A conta inclui o que pede Hypothesis (`[dependency-groups] dev`), OpenTimestamps, FFmpeg e leitor de foto; o que falta no computador é pulado, sem falhar. `uv run`, com o ambiente dentro da pasta, também passa. **Windows, macOS e Linux passam no GitHub Actions**, com e sem extras | `python -m unittest discover -s tests -t .` |
 | Contas contra outra implementação | 893.750 comparações, cinco sementes, nenhuma divergência | `python scripts/validar_matematica.py --n 25000 --semente 11` |
 | Defeitos plantados (mutação), medida na rc.5 | 3.275 de 3.663 percebidos (89%) nos módulos que já existiam na rc.4, onde eram 78%; dossiê, 97%; 1.301 de 1.435 (91%) nos módulos novos. Pior em linguagem (77%), quase tudo faixa de caractere e teto de tamanho | `python scripts/mutacao.py --amostra 100000` |
 | Método contra oráculos | Ver abaixo | `python -m harness.metodo --semente 2026 --n 4000` |
@@ -23,6 +23,7 @@ Versão 1.0.0, em 24/12/2026. Linux, salvo onde a linha diz outra coisa. Para re
 | Resultados de fronteira guardados | 662 entradas, iguais em cinco versões do Python. Avisa que a conta mudou; não prova que estava certa | `tests/test_congelado.py` |
 | Emissão da Loteria Federal | Conferida bilhete a bilhete em 440 regras sorteadas | `tests/test_rc5_motor.py` |
 | Laboratório estatístico | Diferença de até 2,5e-13 para o SciPy | `tests/test_rc5_motor.py` |
+| Transcrição de fala | Fala inventada, transcrita com o modelo menor no GitHub Actions. O auditor de fora também rodou o modelo de verdade | `.github/workflows/testes.yml` |
 | Leitura de foto | Tesseract e RapidOCR lidos de verdade, em imagens inventadas | `tests/test_rc5_pessoal_midia.py` |
 | Quest e certificado | 12 ovos, percurso alterado recusado, terminal e site conferem o certificado um do outro | `tests/test_rc5_quest.py`, `scripts/testar_portal.py` |
 | Exigências dos diretórios | README, licença, versões com hash, tamanho e tipo dos arquivos, skill que calcula sozinha | `tests/test_distribuicao.py` |
@@ -73,7 +74,11 @@ Foram 22 achados na primeira rodada, 3 críticos e 6 altos. A segunda rodada con
 
 Na rc.3, outro agente separado atacou a primeira versão da barreira de linguagem e do motor novo: 5 altos e 7 médios, corrigidos e postos em teste. A rc.3 final foi reauditada no Antigravity: 18 achados, 2 críticos e 8 altos, todos reproduzidos e tratados na rc.4. Uma sonda própria, feita depois, achou mais dez textos que passavam. 
 
-A rc.4 foi reauditada no Antigravity: 15 achados, 9 altos, entre eles acusação partida em linhas, aprovação forjada no arquivo e instalação que falhava. Os que dependiam de código foram corrigidos na rc.5 e viraram teste. A revisão própria achou mais 11. A primeira rodada em Windows e macOS, feita antes da 1.0.0, achou quatro defeitos que o Linux escondia; estão no `CHANGELOG.md`. **A 1.0.0 ainda não foi vista por auditor de fora.**
+A rc.4 foi reauditada no Antigravity: 15 achados, 9 altos, entre eles acusação partida em linhas, aprovação forjada no arquivo e instalação que falhava. Os que dependiam de código foram corrigidos na rc.5 e viraram teste. A revisão própria achou mais 11. A primeira rodada em Windows e macOS, feita antes da 1.0.0, achou quatro defeitos que o Linux escondia; estão no `CHANGELOG.md`.
+
+A candidata 1.0.0 também foi reauditada lá: 17 linhas, 7 delas impedindo a publicação. O cálculo não teve erro. Quatro eram acusações que passavam pela barreira: escondida numa frase sobre a lei, num anexo com palavra de regulamento, com sublinhado no lugar do espaço e no nome de um site `.gov.br` inventado. As outras três: a transcrição de fala não rodava com a versão nova de uma biblioteca, dois testes falhavam com `uv run`, e o registro de um envio se perdia quando a chave ficava fora da pasta do caso. As sete e as nove comuns foram corrigidas e viraram teste, em `tests/test_v1_reauditoria.py` e `tests/test_inferencia_direta.py`. **A confirmação de fora ainda não veio.** A última linha é um limite conhecido: uma cópia do percurso da Quest assinada pela própria pessoa é aceita, e o certificado avisa que não prova identidade.
+
+O auditor conferiu ao vivo o que daqui não se alcança: a consulta ao SCPC, as cópias do Internet Archive, uma foto real com credencial C2PA e o certificado no esquema oficial do Open Badges 3.0, com a assinatura refeita por outro programa.
 
 Os filtros de linguagem continuam sendo listas de padrões. Uma acusação escrita de um jeito novo pode passar, e é por isso que o texto final exige a leitura da prévia.
 
@@ -83,15 +88,13 @@ Quem auditou é do mesmo fornecedor de modelo que ajudou a escrever o código. N
 
 | Item | Por quê |
 |---|---|
-| Serviço de resultados da CAIXA | Recusou o acesso do ambiente de teste |
-| Consulta ao SCPC pelo programa, na 1.0.0 | A auditoria externa consultou ao vivo com a rc.4; falta repetir |
-| Quantidade de bilhetes por extração | Lida em três portais que coincidem, não na CAIXA |
-| Transcrição de fala | O modelo de voz não pôde ser baixado aqui; só testada com um leitor simulado |
-| Certificado num validador público de Open Badges | Não feito |
+| Serviço de resultados da CAIXA | Recusou o acesso daqui e o do auditor |
+| Quantidade de bilhetes por extração, na página da CAIXA | O auditor a comparou com a tabela oficial pelo que um buscador guardou dela, e coincide; a página não abriu direto |
+| Transcrição de fala ruim, com ruído ou várias vozes | Só fala limpa e inventada |
+| Certificado num site validador de Open Badges | Conferido no esquema oficial, não num site validador |
 | Claude no navegador, no computador e no celular | A skill calcula sozinha numa pasta isolada; ninguém a abriu no aplicativo |
 | Carimbo de tempo na rede pública | Rede bloqueada; o ciclo foi testado com calendário local |
 | Escolha da skill por um modelo dentro de cada aplicativo | Exige conta em cada serviço |
-| Internet Archive | Respondeu à auditoria externa; aqui a leitura foi testada com resposta de exemplo |
 | Envio por Gmail, Outlook ou outro serviço | Exige autorização do dono da conta |
 | Antigravity | O comando `agy` não está disponível; os arquivos seguem a documentação |
 | Promoções reais do piloto | Não coletadas |

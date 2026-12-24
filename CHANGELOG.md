@@ -4,6 +4,17 @@
 
 Última versão do desenvolvimento planejado. Nenhuma função nova: correções, documentos e apresentação.
 
+**Corrigido depois da reauditoria externa da candidata**
+
+- Barreira contra acusação: não passa mais a que vem dentro de uma frase sobre a lei, com sublinhado ou número no lugar das letras, grudada numa hashtag ou no nome de um site oficial inventado. Mais verbos que davam ao PromoAudit papel de autoridade. O site decide igual.
+- Anexos: palavra de regulamento no texto não libera mais a acusação. Foto grande é lida no começo, no meio e no fim, com os textos internos do PNG.
+- O registro de um envio se perdia quando a chave ficava fora da pasta do caso. Dois anexos com o mesmo nome não são mais tomados por alterados.
+- `midia fala` não rodava com a versão nova da biblioteca que abre o áudio; a versão que funciona ficou fixada.
+- `emissao` e a calibração do laboratório explicam a entrada impossível em vez de falhar.
+- Testes passam com `uv run`. A inferência ganhou uma bateria que não depende de respostas guardadas, e a taxa de mutação passou a ser publicada sem elas.
+
+**Antes dela**
+
 - Políticas, resumo dos testes e lista de comandos em inglês.
 - Site: cabeçalho menor no celular e a Quest na chamada inicial.
 - O pacote do ChatGPT declara o ícone, exigido pelo portal, e ganhou o passo a passo para testar no aplicativo antes de publicar.

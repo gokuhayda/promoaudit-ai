@@ -5,7 +5,7 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0. Os testes
 | ID | Requisito | Onde | Como se confere | Resultado |
 |---|---|---|---|---|
 | A01 | Legado preservado e conferido por outra implementação | `regras.py`, `busca.py` | `test_promoaudit`, `test_nucleo`, `oraculo.py` | PASSA |
-| A02 | Consulta ao cadastro federal, com falha explícita | `radar.py`, `rede.py` | `test_radar`, `test_rc2` | PARCIAL: formato e filtro do SCPC conferidos em resposta real, fora do programa; CAIXA nunca respondeu |
+| A02 | Consulta ao cadastro federal, com falha explícita | `radar.py`, `rede.py` | `test_radar`, `test_rc2` | PARCIAL: SCPC consultado ao vivo pela auditoria externa; CAIXA nunca respondeu |
 | A03 | Regra declarada, estrita e com lacunas | `regras.py`, `docs/FORMATO.md`, `schemas/` | `test_nucleo` | PASSA |
 | A04 | Elegibilidade separada de número calculado | `busca.py` | `test_nucleo`, `test_harness` | PASSA |
 | A05 | Estatística com hipóteses declaradas | `estatistica.py` | `test_nucleo`, `test_rc2` | PASSA |
@@ -23,8 +23,8 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0. Os testes
 | A17 | Contribuição não muda o critério que a avalia | `GOVERNANCE.md`, `.github/CODEOWNERS`, `lab/` | inspeção | PARCIAL: a trava depende de ativar a proteção no GitHub |
 | A18 | Rascunho de denúncia sem envio | `juridico.py`, `dados/minutas/` | `test_divulgacao` | PASSA |
 | A19 | Identidade e README nos dois idiomas | `marca/`, `README.md`, `README.en.md` | `test_plugin` | PASSA; endereços valem depois da publicação |
-| A20 | Auditoria separada e autorização humana | `docs/TESTES.md` | auditoria por agente independente | PARCIAL: rc.2, rc.3 e rc.4 auditadas no Antigravity e corrigidas; a 1.0.0 ainda não foi vista por auditor de fora. Falta a autorização do mantenedor |
-| A21 | Divulgação responsável (bloqueia o lançamento) | `linguagem.py`, `divulgacao.py`, `comandos.py`, `docs/politicas/` | `test_linguagem`, `test_divulgacao`, `test_correspondencia`, `test_rc5_seguranca` | PENDENTE: os contornos achados na rc.4 estão fechados e em teste; falta a reauditoria externa da 1.0.0 |
+| A20 | Auditoria separada e autorização humana | `docs/TESTES.md` | auditoria por agente independente | PARCIAL: rc.2 a rc.4 e a candidata 1.0.0 auditadas no Antigravity e corrigidas; falta a confirmação das últimas correções. Falta a autorização do mantenedor |
+| A21 | Divulgação responsável (bloqueia o lançamento) | `linguagem.py`, `divulgacao.py`, `comandos.py`, `docs/politicas/` | `test_linguagem`, `test_divulgacao`, `test_correspondencia`, `test_rc5_seguranca` | PENDENTE: os contornos achados na rc.4 e na 1.0.0 estão fechados e em teste; falta a confirmação externa dos últimos |
 | C1 | Cupons e ofertas | `ofertas.py` | `test_ofertas` | PASSA |
 | C2 | Lógica de descontos | `logica_comercial.py` | `test_logica_comercial` | PASSA |
 | C3 | Preços e falsa Black Friday | `precos.py` | `test_precos`, `test_portal` | PASSA |
@@ -35,11 +35,11 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0. Os testes
 | C8 | Investigação cega e novidade no Quest | `investigar.py`, `metodo.py`, `harness/quest.py` | `test_metodo` | PASSA; a cegueira de quem participa é declarada |
 | C9 | Caso administrativo | `acompanhamento.py` | `test_acompanhamento` | PASSA |
 | C10 | Correspondência formal | `correspondencia.py` | `test_correspondencia` | PARCIAL: envio real só em servidor local; Gmail e Outlook NÃO HOMOLOGADOS |
-| C11 | Versões arquivadas | `metodo.py` | `test_metodo` | PARCIAL: serviço inacessível no ambiente de teste |
-| C12 | Loteria Federal com emissão e calendário reais | `federal.py` | `test_rc5_motor` | PARCIAL: conta exata conferida por força bruta; emissões vindas de fonte secundária, porque a página da CAIXA não abriu |
-| C13 | Hipóteses rivais, próximo documento, regra provável e laboratório | `inferencia.py`, `laboratorio.py` | `test_rc5_motor` | PASSA |
+| C11 | Versões arquivadas | `metodo.py` | `test_metodo` | PASSA; serviço consultado ao vivo pela auditoria externa |
+| C12 | Loteria Federal com emissão e calendário reais | `federal.py` | `test_rc5_motor` | PARCIAL: conta exata conferida por força bruta; emissões coincidem com a tabela da CAIXA guardada por um buscador; a página não abriu direto |
+| C13 | Hipóteses rivais, próximo documento, regra provável e laboratório | `inferencia.py`, `laboratorio.py` | `test_rc5_motor`, `test_inferencia_direta` | PASSA |
 | C14 | Números pessoais sem expor | `pessoal.py` | `test_rc5_pessoal_midia` | PASSA |
-| C15 | Foto, PDF escaneado, vídeo e fala | `midia.py` | `test_rc5_pessoal_midia` | PARCIAL: a fala só foi testada com leitor simulado |
+| C15 | Foto, PDF escaneado, vídeo e fala | `midia.py` | `test_rc5_pessoal_midia` | PASSA; fala testada com voz inventada e limpa |
 | C16 | Padrões comerciais de tela | `padroes.py` | `test_rc5_pessoal_midia` | PASSA em páginas inventadas |
-| C17 | Quest, certificado, academia e mural | `jogo.py`, `certificado.py`, `portal/js/quest.js` | `test_rc5_quest`, `scripts/testar_portal.py` | PASSA; certificado não passou por validador externo |
+| C17 | Quest, certificado, academia e mural | `jogo.py`, `certificado.py`, `portal/js/quest.js` | `test_rc5_quest`, `scripts/testar_portal.py` | PASSA; certificado conferido por fora no esquema oficial |
 | C18 | Marca, demonstração e guias | `marca/`, `docs/guias/` | `test_rc5_quest`, `scripts/gerar_marca.py conferir` | PASSA; telas dos aplicativos faltam, porque ninguém os abriu |

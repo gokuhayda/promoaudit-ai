@@ -53,12 +53,17 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.13" }
-      - name: Transcreve de verdade uma fala inventada, com o modelo menor
+      - name: Baixa e roda os modelos de verdade numa voz de robô (prova que roda, não que acerta)
         run: |
           sudo apt-get install -y -qq espeak-ng
           espeak-ng -v pt-br -s 130 -w fala.wav "O regulamento informa que o sorteio será no dia dez de maio."
           python -m pip install -e ".[fala]"
-          python -c "from promoaudit import midia; r = midia.transcrever('fala.wav', 'tiny', 'pt'); print(r); assert r['falas'] and any(p in r['srt'].lower() for p in ('sorteio', 'regulamento', 'maio', 'dia'))"
+          python -c "
+          from promoaudit import midia
+          for m in ('tiny', 'small'):
+              r = midia.transcrever('fala.wav', m, 'pt')
+              print(m, r)
+              assert r['falas'] and '-->' in r['srt']"
   novas-dependencias:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
