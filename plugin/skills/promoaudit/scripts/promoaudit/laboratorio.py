@@ -4,7 +4,7 @@ Só biblioteca padrão. As contas exatas usam inteiros ou `math.comb`; as que so
 """
 import random
 from fractions import Fraction
-from math import comb, inf, log
+from math import comb, fsum, inf, log  # fsum: a soma comum dá o último algarismo diferente antes do Python 3.12
 
 from . import estatistica as E
 
@@ -47,7 +47,7 @@ def _pbinom(n, p):
 def _duas_pontas(ps, k):
     """Soma o que é tão ou mais raro que o observado (com folga para arredondamento)."""
     lim = ps[k] * (1 + 1e-9)
-    return min(1.0, sum(x for x in ps if x <= lim))
+    return min(1.0, fsum(x for x in ps if x <= lim))
 
 
 def binomial(sucessos, n, p0, lado="dois"):
@@ -55,7 +55,7 @@ def binomial(sucessos, n, p0, lado="dois"):
     if k > n:
         raise ErroLaboratorio("sucessos maior que n")
     ps = _pbinom(n, p0)
-    p = {"dois": lambda: _duas_pontas(ps, k), "maior": lambda: min(1.0, sum(ps[k:])), "menor": lambda: min(1.0, sum(ps[:k + 1]))}
+    p = {"dois": lambda: _duas_pontas(ps, k), "maior": lambda: min(1.0, fsum(ps[k:])), "menor": lambda: min(1.0, fsum(ps[:k + 1]))}
     if lado not in p:
         raise ErroLaboratorio("lado: dois, maior ou menor")
     lo, hi = E.clopper_pearson(k, n)
@@ -89,24 +89,24 @@ def mcnemar(so_a, so_b):
 def permutacao(a, b, sorteios=20000, semente=1):
     """Diferença de médias entre dois grupos. Exato quando há poucas divisões possíveis; senão, por sorteio."""
     a, b, s = _lista(a, "a"), _lista(b, "b"), _int(sorteios, "sorteios", 100, MAX_SORTEIOS)
-    junto, na, obs = a + b, len(a), abs(sum(a) / len(a) - sum(b) / len(b))
-    tot, folga = sum(junto), 1e-12 * max(1, max(map(abs, junto)))
+    junto, na, obs = a + b, len(a), abs(fsum(a) / len(a) - fsum(b) / len(b))
+    tot, folga = fsum(junto), 1e-12 * max(1, max(map(abs, junto)))
     dif = lambda x: abs(x / na - (tot - x) / len(b))
     if len(junto) <= 60 and comb(len(junto), na) <= MAX_SORTEIOS:
         from itertools import combinations
         n = m = 0
         for c in combinations(junto, na):
             n += 1
-            m += dif(sum(c)) >= obs - folga
+            m += dif(fsum(c)) >= obs - folga
         p, modo = m / n, f"exato, {n} divisões"
     else:
         g = random.Random(semente)
-        m = sum(dif(sum(g.sample(junto, na))) >= obs - folga for _ in range(s))
+        m = sum(dif(fsum(g.sample(junto, na))) >= obs - folga for _ in range(s))
         p, modo = (m + 1) / (s + 1), f"{s} sorteios, semente {semente}"
-    return {"p": p, "diferenca_das_medias": sum(a) / na - sum(b) / len(b), "modo": modo, "hipotese": "sem diferença, os rótulos dos grupos poderiam ser trocados"}
+    return {"p": p, "diferenca_das_medias": fsum(a) / na - fsum(b) / len(b), "modo": modo, "hipotese": "sem diferença, os rótulos dos grupos poderiam ser trocados"}
 
 
-ESTATISTICAS = {"media": lambda v: sum(v) / len(v), "mediana": lambda v: (sorted(v)[(len(v) - 1) // 2] + sorted(v)[len(v) // 2]) / 2}
+ESTATISTICAS = {"media": lambda v: fsum(v) / len(v), "mediana": lambda v: (sorted(v)[(len(v) - 1) // 2] + sorted(v)[len(v) // 2]) / 2}
 
 
 def bootstrap(valores, estatistica="media", confianca=.95, sorteios=5000, semente=1):
@@ -133,7 +133,7 @@ def efeito_minimo(n, p0, alfa=.05, poder=.8):
     lo, hi = p0, 1.0
     for _ in range(60):
         m = (lo + hi) / 2
-        lo, hi = (lo, m) if sum(_pbinom(n, m)[corte:]) >= poder else (m, hi)
+        lo, hi = (lo, m) if fsum(_pbinom(n, m)[corte:]) >= poder else (m, hi)
     return {"corte": corte, "alfa_real": cauda, "p_detectavel": hi, "efeito_minimo": hi - p0, "leitura": "ausência de sinal só diz algo sobre desvios maiores que este"}
 
 
@@ -162,7 +162,7 @@ def tamanho_pareado(p01, p10, alfa=.05, poder=.8, limite=5000):
         for d, w in enumerate(nd):
             if w > 1e-12 and (c := rejeita(d)) >= 0:
                 q = _pbinom(d, r)
-                tot += w * (sum(q[:c + 1]) + sum(q[d - c:]))
+                tot += w * (fsum(q[:c + 1]) + fsum(q[d - c:]))
         return tot
     n = 8
     while pot(n) < poder:
@@ -184,13 +184,13 @@ def calibracao(previsoes, faixas=10):
     if len(vs) < 10:
         raise ErroLaboratorio("ao menos 10 previsões já resolvidas")
     n, base = len(vs), sum(y for _, y in vs) / len(vs)
-    br = sum((p - y) ** 2 for p, y in vs) / n
+    br = fsum((p - y) ** 2 for p, y in vs) / n
     fx = {}
     for p, y in vs:
         fx.setdefault(min(faixas - 1, int(p * faixas)), []).append((p, y))
-    t = [{"faixa": [k / faixas, (k + 1) / faixas], "n": len(x), "dito": sum(p for p, _ in x) / len(x), "aconteceu": sum(y for _, y in x) / len(x)} for k, x in sorted(fx.items())]
+    t = [{"faixa": [k / faixas, (k + 1) / faixas], "n": len(x), "dito": fsum(p for p, _ in x) / len(x), "aconteceu": sum(y for _, y in x) / len(x)} for k, x in sorted(fx.items())]
     ref = base * (1 - base)
-    return {"brier": br, "brier_de_quem_diz_sempre_a_media": ref, "ganho": 1 - br / ref if ref else None, "erro_de_calibracao": sum(x["n"] / n * abs(x["dito"] - x["aconteceu"]) for x in t), "por_faixa": t, "limite": "Com poucas previsões por faixa, o erro de calibração sai maior do que é."}
+    return {"brier": br, "brier_de_quem_diz_sempre_a_media": ref, "ganho": 1 - br / ref if ref else None, "erro_de_calibracao": fsum(x["n"] / n * abs(x["dito"] - x["aconteceu"]) for x in t), "por_faixa": t, "limite": "Com poucas previsões por faixa, o erro de calibração sai maior do que é."}
 
 
 def dispersao(contagens, simulacoes=5000, semente=1):
@@ -201,7 +201,7 @@ def dispersao(contagens, simulacoes=5000, semente=1):
     if sum(c) * simulacoes > 3 * 10 ** 7:
         raise ErroLaboratorio("eventos demais para simular; reduza simulacoes")
     m = sum(c) / len(c)
-    est = lambda v: sum((x - m) ** 2 for x in v) / m
+    est = lambda v: fsum((x - m) ** 2 for x in v) / m
     g, o = random.Random(semente), est(c)
     menor = maior = 0
     for _ in range(simulacoes):
