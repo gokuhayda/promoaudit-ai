@@ -40,6 +40,10 @@ Real recording, made-up promotion; the program prints in Portuguese. Still image
 
 ## Install
 
+**Claude, on the web and on your phone:** download `promoaudit-plugin` from the [releases page](https://github.com/gokuhayda/promoaudit-ai/releases/latest) and send it in Customize > Plugins > Add > Upload plugin. It then works on your phone, on the same account.
+
+**ChatGPT:** in a project, paste these [instructions](prompts/INSTRUCOES_CHAT.md) (in Portuguese) and attach `promoaudit-skill`, from the same page.
+
 **Claude Code**
 
 ```text

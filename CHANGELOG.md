@@ -13,6 +13,8 @@
 - `emissao` e a calibração do laboratório explicam a entrada impossível em vez de falhar. O menor efeito detectável aceita o empate exato com o nível de significância.
 - Testes passam com `uv run`. A inferência e o laboratório ganharam uma bateria que não depende de respostas guardadas, e a taxa de mutação passou a ser publicada sem elas.
 
+- Página de instalar e README começam por Claude e ChatGPT comuns, e só depois mostram os programas de terminal.
+
 **Antes dela**
 
 - Políticas, resumo dos testes e lista de comandos em inglês.

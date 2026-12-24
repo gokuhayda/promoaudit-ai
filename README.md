@@ -42,6 +42,10 @@ Gravação real, com promoção inventada. Passo a passo com imagens paradas: [p
 
 ## Instale
 
+**Claude, no navegador e no celular:** baixe `promoaudit-plugin` na [página de versões](https://github.com/gokuhayda/promoaudit-ai/releases/latest) e envie em Customize > Plugins > Add > Upload plugin. Depois vale no celular, na mesma conta.
+
+**ChatGPT:** num projeto, cole estas [instruções](prompts/INSTRUCOES_CHAT.md) e anexe `promoaudit-skill`, da mesma página.
+
 **Claude Code**
 
 ```text
@@ -63,7 +67,7 @@ codex plugin add promoaudit@promoaudit-ai
 
 Os três usam o [uv](https://docs.astral.sh/uv/) para abrir o servidor local, com dependências em versão exata. Ele baixa o Python 3.11 se faltar. Sem o uv, ou no Claude do navegador e do celular, a skill roda o mesmo motor só com Python.
 
-**Claude Desktop, ChatGPT, Antigravity, Cursor e modelos locais:** veja [docs/INSTALAR.md](docs/INSTALAR.md), que diz o que foi testado em cada um.
+**Antigravity, Cursor e modelos locais:** veja [docs/INSTALAR.md](docs/INSTALAR.md), que diz o que foi testado em cada um.
 
 **Só o terminal**, com Python 3.10 ou mais novo e nenhuma dependência:
 

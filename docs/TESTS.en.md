@@ -9,7 +9,7 @@
 | Planted defects (mutation), measured on rc.5 | 3,275 of 3,663 caught (89%) in the older modules; 1,301 of 1,435 (91%) in the new ones | `python scripts/mutacao.py --amostra 100000` |
 | The same **without** stored answers, on 1.0.0 | A harder measure. Inference 217 of 235 (92%); laboratory 243 of 299 (81%); eight older modules, sampled, 920 of 1,200 (77%), worst in language (69%); Quest 90 of 99; screen patterns 48 of 94 (51%) | `python scripts/mutacao.py --sem-guardados --modulos ...` |
 | Made-up controls | 500 correct ones raised no alarm; 500 with an error were all flagged; 450 without a list all ended with no conclusion | `python -m harness.controles` |
-| Website in a real browser | 2,252 checks, 11 pages, 2 languages, no automatic accessibility violation | `python scripts/testar_portal.py --axe ...` |
+| Website in a real browser | 2,256 checks, 11 pages, 2 languages, no automatic accessibility violation | `python scripts/testar_portal.py --axe ...` |
 | Real clients | Claude Code, Codex and Gemini CLI install, connect and uninstall it | `python scripts/testar_clientes.py` |
 | Speech transcription, **experimental** | One measurement with the default model: ten sentences read by people in Portuguese (FLEURS, 2 min 18 s), 25 errors in 260 words, about 10%, mostly names and rare words. On a robot voice it got almost everything wrong | `promoaudit midia fala` |
 | Text in photos | Read with Tesseract and RapidOCR, on made-up images | `tests/test_rc5_pessoal_midia.py` |
