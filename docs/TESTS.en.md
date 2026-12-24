@@ -11,7 +11,7 @@
 | Made-up controls | 500 correct ones raised no alarm; 500 with an error were all flagged; 450 without a list all ended with no conclusion | `python -m harness.controles` |
 | Website in a real browser | 2,252 checks, 11 pages, 2 languages, no automatic accessibility violation | `python scripts/testar_portal.py --axe ...` |
 | Real clients | Claude Code, Codex and Gemini CLI install, connect and uninstall it | `python scripts/testar_clientes.py` |
-| Speech | The smallest and the default model download and run on GitHub Actions. **The text came out mostly wrong** on a robot voice: this proves that it runs, not that it is accurate | `.github/workflows/testes.yml` |
+| Speech transcription, **experimental** | One measurement with the default model: ten sentences read by people in Portuguese (FLEURS, 2 min 18 s), 25 errors in 260 words, about 10%, mostly names and rare words. On a robot voice it got almost everything wrong | `promoaudit midia fala` |
 | Text in photos | Read with Tesseract and RapidOCR, on made-up images | `tests/test_rc5_pessoal_midia.py` |
 
 No false alarm in 500 made-up cases gives an upper limit of 0.8% **for cases like those**. It says nothing about misreading real rules.
@@ -24,7 +24,7 @@ No false alarm in 500 made-up cases gives an upper limit of 0.8% **for cases lik
 |---|---|
 | Claude and ChatGPT apps, Antigravity | They need someone with an account |
 | CAIXA's results service | It refused access from here and from the auditor. Ticket counts match CAIXA's official table as a search engine had stored it; the page itself did not open |
-| Accuracy of speech transcription on a human voice | Only a robot voice was tried, with poor results |
+| Speech over music or noise, several voices, prices said quickly | Only clean reading, and few sentences. Listen before quoting |
 | Sending through Gmail or Outlook | Needs the account owner's authorisation |
 | Public timestamp network | Not done |
 | An Open Badges validator site | Checked against the official schema, not on a site |

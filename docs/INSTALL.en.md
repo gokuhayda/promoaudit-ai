@@ -38,7 +38,7 @@ pip install git+https://github.com/gokuhayda/promoaudit-ai
 promoaudit help
 ```
 
-Optional extras, on Python 3.11 or newer: `[midia]` reads text in photos and scanned PDFs, `[fala]` transcribes speech and downloads a model on first use.
+Optional extras, on Python 3.11 or newer: `[midia]` reads text in photos and scanned PDFs, `[fala]`, experimental, transcribes speech and downloads a model on first use.
 
 ## Settings
 

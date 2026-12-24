@@ -9,7 +9,7 @@
 - Barreira contra acusação: não passa mais a que vem dentro de uma frase sobre a lei, com sublinhado ou número no lugar das letras, grudada numa hashtag ou no nome de um site oficial inventado. Mais verbos que davam ao PromoAudit papel de autoridade. O site decide igual.
 - Anexos: palavra de regulamento no texto não libera mais a acusação. Foto grande é lida no começo, no meio e no fim, com os textos internos do PNG.
 - O registro de um envio se perdia quando a chave ficava fora da pasta do caso. Dois anexos com o mesmo nome não são mais tomados por alterados.
-- `midia fala` não rodava com a versão nova da biblioteca que abre o áudio; a versão que funciona ficou fixada.
+- `midia fala` não rodava com a versão nova da biblioteca que abre o áudio; a versão que funciona ficou fixada. A transcrição passa a ser anunciada como experimental.
 - `emissao` e a calibração do laboratório explicam a entrada impossível em vez de falhar. O menor efeito detectável aceita o empate exato com o nível de significância.
 - Testes passam com `uv run`. A inferência e o laboratório ganharam uma bateria que não depende de respostas guardadas, e a taxa de mutação passou a ser publicada sem elas.
 

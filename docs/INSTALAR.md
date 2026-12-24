@@ -105,7 +105,7 @@ pip install git+https://github.com/gokuhayda/promoaudit-ai
 promoaudit ajuda
 ```
 
-Extras, no Python 3.11 ou mais novo: `[midia]` lê texto em foto e PDF escaneado; `[fala]` transcreve áudio e baixa um modelo na primeira vez. `pip install "promoaudit-ai[midia] @ git+https://github.com/gokuhayda/promoaudit-ai"`.
+Extras, no Python 3.11 ou mais novo: `[midia]` lê texto em foto e PDF escaneado; `[fala]`, experimental, transcreve áudio e baixa um modelo na primeira vez. `pip install "promoaudit-ai[midia] @ git+https://github.com/gokuhayda/promoaudit-ai"`.
 
 ## Ajustes
 

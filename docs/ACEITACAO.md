@@ -39,7 +39,7 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0. Os testes
 | C12 | Loteria Federal com emissão e calendário reais | `federal.py` | `test_rc5_motor` | PARCIAL: conta exata conferida por força bruta; emissões coincidem com a tabela da CAIXA guardada por um buscador; a página não abriu direto |
 | C13 | Hipóteses rivais, próximo documento, regra provável e laboratório | `inferencia.py`, `laboratorio.py` | `test_rc5_motor`, `test_inferencia_direta`, `test_laboratorio_direto` | PASSA |
 | C14 | Números pessoais sem expor | `pessoal.py` | `test_rc5_pessoal_midia` | PASSA |
-| C15 | Foto, PDF escaneado, vídeo e fala | `midia.py` | `test_rc5_pessoal_midia` | PARCIAL: a fala roda com modelo real, mas o acerto com voz de pessoa não foi medido |
+| C15 | Foto, PDF escaneado, vídeo e fala | `midia.py` | `test_rc5_pessoal_midia` | PASSA em foto, PDF e quadros; fala é EXPERIMENTAL, com cerca de 10% de palavras erradas em leitura limpa |
 | C16 | Padrões comerciais de tela | `padroes.py` | `test_rc5_pessoal_midia` | PASSA em páginas inventadas |
 | C17 | Quest, certificado, academia e mural | `jogo.py`, `certificado.py`, `portal/js/quest.js` | `test_rc5_quest`, `scripts/testar_portal.py` | PASSA; certificado conferido por fora no esquema oficial |
 | C18 | Marca, demonstração e guias | `marca/`, `docs/guias/` | `test_rc5_quest`, `scripts/gerar_marca.py conferir` | PASSA; telas dos aplicativos faltam, porque ninguém os abriu |

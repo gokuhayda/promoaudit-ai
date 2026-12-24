@@ -148,7 +148,7 @@ def transcrever(caminho, modelo="small", idioma="pt"):
             _rodar(["ffmpeg", "-v", "error", "-nostdin", "-i", p, "-ar", "16000", "-ac", "1", w])
             _rodar(["whisper-cli", "-m", modelo, "-l", idioma, "-oj", "-of", Path(t) / "a", "-f", w])
             fs = [(x["offsets"]["from"] / 1000, x["offsets"]["to"] / 1000, x["text"].strip()) for x in json.loads((Path(t) / "a.json").read_text(encoding="utf-8"))["transcription"]]
-    return {"arquivo": p.name, "leitor": q, "srt": srt(fs), "falas": len(fs), "aviso": "Transcrição de máquina erra número, data e valor. Ouça o trecho antes de citar. Não diz quem falou nem se é verdade."}
+    return {"arquivo": p.name, "leitor": q, "srt": srt(fs), "falas": len(fs), "aviso": "Recurso experimental. Transcrição de máquina erra nome, número, data e valor. Ouça o trecho antes de citar. Não diz quem falou nem se é verdade."}
 
 
 def srt(fs):
