@@ -344,9 +344,10 @@ def _luhn(t):
 def _emails(t):
     """Olha só em volta de cada arroba, para o custo crescer com o texto, não com o quadrado dele."""
     for m in ARROBA.finditer(t):
-        e = EMAIL.search(t, max(0, m.start() - 70), min(len(t), m.end() + 220))
-        if e:
-            yield e[0]
+        for e in EMAIL.finditer(t, max(0, m.start() - 70), min(len(t), m.end() + 220)):
+            if e.end() > m.start():  # o endereço desta arroba, não o de uma anterior que caiu na mesma janela
+                yield e[0]
+                break
 
 
 def _telefones(t):

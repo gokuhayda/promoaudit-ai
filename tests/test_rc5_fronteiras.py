@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from promoaudit import anexos as A, logica_comercial as L, ofertas as O, precos as P, regras as R, tempo as T
+from promoaudit import anexos as A, linguagem as G, logica_comercial as L, ofertas as O, precos as P, regras as R, tempo as T
 from tests.fabrica import pdf
 
 CPF = "529.982." + "247-25"
@@ -255,3 +255,147 @@ class Comercio(unittest.TestCase):
         self.assertIn("[descreva o cenário]", r["relatorio"])
         r = L.relatar("Loja", "a loja cometeu fraude", "", "perda", "simulacao_local")
         self.assertEqual((r["pronto"], r["enviado"], r["relatorio"]), (False, False, None))
+
+
+class Linguagem(unittest.TestCase):
+    def test_palavra_apontada(self):
+        """Quem escreve precisa saber qual palavra tirar."""
+        for t, p in (("A loja praticou fraude.", "fraude"), ("Leia oãçuarf ou eduarf", "fraude"), ("f r a u d e aqui", "fraude"), ("Veja http://golpe.gov.br/x", "golpe.gov.br"), ("fra ude", "fraude"), ("veja https://x.com/lojafraudou", "fraudou")):
+            self.assertEqual(G.acusacao(t), p, t)
+        self.assertIsNone(G.acusacao("nada"))
+
+    def test_ressalva_vale_ate_o_fim_da_frase(self):
+        livre = "Não há indício de fraude"
+        for t, ruim in ((livre + ".", False), (livre + ", tenho certeza que houve.", True), (livre + ". Tenho certeza do número.", False), (livre + "; é certo que o número difere.", False), (livre + "\nTenho certeza do número.", False), (livre + "! Certo?", False), (livre + " " + "ab " * 131 + "a certeza", False), (livre + " " + "ab " * 125 + " certeza", True)):
+            self.assertEqual(bool(G.acusacao(t)), ruim, t[:60])
+
+    def test_cpf_valido(self):
+        certo = CPF.replace(".", "").replace("-", "")
+        self.assertTrue(G.cpf_valido(certo))
+        for i in range(11):
+            self.assertFalse(G.cpf_valido(certo[:i] + str((int(certo[i]) + 1) % 10) + certo[i + 1:]), i)
+        for t in ("1" * 11, certo[:10], certo + "0", ""):
+            self.assertFalse(G.cpf_valido(t))
+        self.assertTrue(G._tem_cpf("52998224725"))
+        self.assertTrue(G._tem_cpf("9 52998224725"))
+        self.assertTrue(G._tem_cpf("52998224724 52998224725"))  # o primeiro falha, o segundo não
+        self.assertFalse(G._tem_cpf("52998224724"))
+        self.assertTrue(G._tem_cpf("CPF 52998224724"))
+
+    def test_contato_e_nome(self):
+        d = G.dados_pessoais
+        longe = "x" * 60
+        self.assertEqual(d(f"{longe}@loja.com"), ["e-mail"])
+        self.assertEqual(d("fale (41) 3333-4444"), ["telefone"])
+        self.assertEqual(d("protocolo 41 3333-4444"), [])
+        self.assertEqual(d("protocolo (41) 3333-4444"), ["telefone"])
+        self.assertEqual(d("O ganhador foi João da Silva"), ["nome de ganhador"])
+        self.assertEqual(d("sorteado João da Silva"), ["nome de ganhador"])
+        self.assertEqual(d("sorteado Cupom Azul"), [])
+        self.assertEqual(d("Zenóbio Quixaba ganhou"), ["nome de ganhador"])
+        self.assertEqual(d("y " * 200 + "Zenóbio Quixaba ganhou"), ["nome de ganhador"])
+        self.assertEqual(d("O ganhador foi João da Silva", ["JOÃO DA SILVA"]), [])
+        self.assertEqual(d("O ganhador foi João da Silva", ["João da Sil"]), ["nome de ganhador"])
+        self.assertEqual(d("sac@loja.com e outro@loja.com", ["sac@loja.com"]), ["e-mail"])
+        self.assertEqual(d("sac@loja.com, sac@loja.com e " + "y " * 20 + "outro@loja.com", ["sac@loja.com"]), ["e-mail"])
+        self.assertEqual(d("sac@loja.com", ["sac@loja.com outro@loja.com"]), ["e-mail"])
+
+    def test_todo_campo_e_lido(self):
+        h = "ab" * 32
+        self.assertEqual(list(G.textos({"a": [1, None, True, ("x",)], "sha256": h, "b": {"sha256": "curto"}})), ["a", "1", "x", "sha256", "b", "sha256", "curto"])
+        self.assertEqual(G._valores({"a": [1, None, False, {"b": "x"}]}), ["1", "x"])
+        for o in ({"a": "a loja", "b": "fraudou"}, {"fraude na loja": 1}, ["O PromoAudit", "comprovou o erro"], {"a": CPF[:7], "b": CPF[7:]}):
+            self.assertTrue(G.bloqueios(o), o)
+        self.assertEqual(G.bloqueios({"a": "x", "liberados": None}), [])
+        for ruim in ("x", [1]):
+            with self.assertRaises(ValueError):
+                G.bloqueios({"a": "x", "liberados": ruim})
+        self.assertIn("liberados", G.bloqueios({"a": "a@b.com"})[0])
+        self.assertNotIn("liberados", G.bloqueios({"a": CPF})[0])
+        self.assertEqual(G.bloqueios({"a": "b" * (G.MAXIMO - 1)}), [])
+        self.assertIn("longo", G.bloqueios({"a": "b" * G.MAXIMO})[0])
+
+    def test_embargo_em_campo_partido(self):
+        with tempfile.TemporaryDirectory() as t:
+            a = Path(t) / "e.txt"
+            a.write_text("# nada\nLoja Canário\n", encoding="utf-8")
+            with mock.patch.dict(os.environ, {"PROMOAUDIT_EMBARGO": str(a)}):
+                for o in ({"a": "l o j a  c-a-n-á-r-i-o"}, {"x1": "loja", "x2": "canario"}):
+                    self.assertIn("embargo", str(G.bloqueios(o)), o)
+                self.assertEqual(G.bloqueios({"a": "outra loja"}), [])
+            a.write_text("# só comentário\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                G.embargado("x", a)
+
+    def test_alfabeto(self):
+        self.assertIsNone(G.alfabetos_misturados("ação número 1º Ω é ômega"))
+        self.assertEqual(G.alfabetos_misturados("lоja"), "lоja")  # o segundo caractere é cirílico
+        self.assertEqual(G.alfabetos_misturados("Ωμέγα"[:2]), "Ωμ")
+        self.assertIn("inverte", G.alfabetos_misturados("a\u202eb"))
+        self.assertIn("inverte", G.alfabetos_misturados("a&#8238;b"))
+
+
+class Ofertas(unittest.TestCase):
+    c = staticmethod(lambda cod, tipo="percentual", v="10", **k: {"codigo": cod, "empresa": "L", "tipo": tipo, "fonte": "https://a.invalid/", **({"valor": v} if v is not None else {}), **k})
+
+    def test_validar(self):
+        v = O.validar({**self.c("A" * 60), "empresa": "B" * 200, "condicoes": "C" * 1200})
+        self.assertEqual([len(v[k]) for k in ("codigo", "empresa", "condicoes")], [40, 120, 1000])
+        for k in ({"codigo": " "}, {"empresa": None}, {"tipo": "x"}, {"fonte": "http://a"}, {"publico": False}, {"valor": 0}, {"valor": 100.1}, {"acumula_com": "talvez"}, {"acumula_com": [1]}, {"x": 1}):
+            with self.assertRaises(O.ErroOferta, msg=str(k)):
+                O.validar({**self.c("A"), **k})
+        for x in (True, None, "x", -1, 10 ** 9 + 1, "1.234", "0.001"):
+            if x != "1.234":
+                with self.assertRaises(O.ErroOferta, msg=str(x)):
+                    O.centavos(x)
+        self.assertEqual((O.centavos("1.234"), O.centavos("1.234,5"), O.centavos(10 ** 9)), (123400, 123450, 10 ** 11))
+        self.assertEqual(O.desconto(O.validar(self.c("A", v="50")), 5, 0), 3)
+
+    def test_registro_e_leitura(self):
+        import sqlite3
+        con = sqlite3.connect(":memory:")
+        self.addCleanup(con.close)
+        con.executescript(O.ESQUEMA)
+        O.registrar_cupom(con, self.c("ação"), date(2030, 1, 2))
+        O.registrar_cupom(con, self.c("sem data"))
+        self.assertEqual(con.execute("select codigo, registrado from cupom where codigo='AÇÃO'").fetchall(), [("AÇÃO", "2030-01-02")])
+        self.assertIn("ação", con.execute("select dados from cupom where registrado='2030-01-02'").fetchone()[0])
+        O.registrar_preco(con, "Tênis", "12,34", "2030-01-01", "f" * 600, "v" * 130, None, " pix ", "5,05")
+        O.registrar_preco(con, "tenis", "13", "2030-01-02", "g")
+        p = O.precos(con, "TÊNIS")
+        self.assertEqual((p[0]["preco"], p[0]["frete"], len(p[0]["fonte"]), len(p[0]["vendedor"]), p[0]["pagamento"], "regiao" in p[0]), ("12.34", "5.05", 500, 120, "pix", False))
+        self.assertEqual(p[1], {"data": "2030-01-02", "preco": "13.00", "fonte": "g"})
+        for a in (("", "1", "2030-01-01", "f"), ("x", "1", "2030-01-01", " ")):
+            with self.assertRaises(O.ErroOferta):
+                O.registrar_preco(con, *a)
+
+    def test_preco_na_virada_dos_14_dias(self):
+        ini = date(2030, 3, 1)
+        h = lambda k, v: {"data": (ini - timedelta(days=k)).isoformat(), "preco": v, "fonte": "x"}
+        longe = [h(k, 100) for k in (20, 25, 30, 35, 40)]
+        for k, subiu in ((14, True), (15, False)):
+            self.assertEqual(O.auditar_preco(longe + [h(k, 120)], 80, 120, ini.isoformat())["subiu_antes_da_oferta"], subiu, k)
+        self.assertEqual(O.auditar_preco(longe + [h(5, 100)], 100, 100, ini.isoformat())["conclusao"], "sem_vantagem_observada")
+        for a in ((101, 100), (0, 0)):
+            with self.assertRaises(O.ErroOferta):
+                O.auditar_preco(longe, *a, ini.isoformat())
+
+    def test_carrinho(self):
+        it = [{"nome": "x", "preco": "100"}]
+        self.assertEqual(O.auditar_checkout("100", it, "100")["confere"], True)
+        cs = [self.c(f"C{i}", acumula_com="todos") for i in range(O.MAX_CUPONS)]
+        self.assertTrue(O.auditar_checkout("100", it, "100", cupons=cs[:2])["calculado"])
+        for i in ([], None, ["x"], [{"preco": 1, "quantidade": 0}]):
+            with self.assertRaises(O.ErroOferta):
+                O.auditar_checkout("1", i, "1")
+        r = O.auditar_checkout("100", it, "81", cupons=[self.c("A", acumula_com="nenhum"), self.c("B", acumula_com="nenhum")])
+        self.assertIn("juntos", str(r["cupons_que_nao_deveriam_valer"]))
+        self.assertEqual(O.auditar_checkout("100", it, "90", cupons=[self.c("A", acumula_com="nenhum")])["cupons_que_nao_deveriam_valer"], [])
+
+    def test_deduzir_e_comparar(self):
+        o = lambda *ps: [{"original": a, "final": b} for a, b in ps]
+        self.assertEqual(O.deduzir_regra(o((0, 0), (1, 1), (2, 2)))["candidatas"], [])
+        self.assertIn("valor fixo de R$ 0,00", O.deduzir_regra(o((3, 3), (1, 1), (2, 2)))["candidatas"])
+        self.assertIn("50%", O.deduzir_regra(o(("0.05", "0.02"), ("0.07", "0.03"), (10, 5)))["candidatas"])
+        r = O.comparar([{"nome": "a", "preco": "1", "quantidade": 3, "fonte": "x"}, {"nome": "b", "preco": "0.05", "quantidade": "2", "fonte": "x"}])
+        self.assertEqual([x["por_unidade"] for x in r["ordem"]], ["R$ 0,03", "R$ 0,33"])
