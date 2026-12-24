@@ -7,7 +7,7 @@ The plugin lives in `plugin/`. Tests, site and lab are not installed. Download t
 | Agent | What it installs | Test status |
 |---|---|---|
 | Claude Code, Codex CLI, Gemini CLI | 12 skills and 14 tools | Installed, server connected, tools listed by the app itself |
-| Claude on the web and on mobile | Skills, with the engine inside `promoaudit`; no server | Engine tested alone with just that folder. Not tested in the app |
+| Claude on the web and on mobile | Skills, with the engine inside `promoaudit`; no server | Installed on an account: 12 skills loaded and 6 of 6 requests, using the engine inside the skill ([caveats](TESTS.en.md)). Phone not checked |
 | ChatGPT | A skill zip, or instructions in a project | Worked on Plus with the package attached to the chat, 6 of 6 requests. Project, skill and installed plugin: not tested ([caveats](TESTS.en.md)) |
 | Antigravity | 12 skills, 14 tools and one rule | Not confirmed in the app |
 | Cursor, VS Code | MCP server | Not tested in the app |

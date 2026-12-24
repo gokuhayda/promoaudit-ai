@@ -15,7 +15,9 @@ Versão 1.0.0, em 24/12/2026. Linux, salvo onde a linha diz outra coisa. Para re
 | Investigação adaptativa | Ver abaixo | `python -m harness.investigacao` |
 | Site em navegador real | 2.256 verificações, 11 páginas, 2 idiomas, sem violação automática de acessibilidade | `python scripts/testar_portal.py --axe ...` |
 | Instalação limpa | Pacote e código-fonte instalam sem outra biblioteca; a bateria roda a partir do pacote-fonte | `python scripts/testar_artefatos.py` |
-| ChatGPT Plus, GPT-6.2, Python 3.13.5 | Teste feito e relatado pelo mantenedor em 24/12/2026: 6 de 6 pedidos do [roteiro](HOMOLOGAR.md) certos, com o motor rodando nos dois que pedem conta. **Ressalvas:** tudo na mesma conversa; não se verificou se as instruções do projeto persistem; o motor rodou pelo pacote anexado, não por instalação nativa | [roteiro](HOMOLOGAR.md) |
+| Claude Opus 5.6, com o plugin instalado na conta, Python 3.13.18. **Com registro** de comandos, saídas e códigos de retorno | 6 de 6 pedidos do [roteiro](HOMOLOGAR.md) atenderam ao critério, em 24/12/2026. O motor rodou, e os 91 arquivos do plugin ficaram iguais antes e depois. **Ressalvas:** o modelo já tinha lido as respostas certas; tudo na mesma conversa; as skills foram chamadas pelo nome; o servidor MCP não estava disponível ali; celular não verificado | [roteiro](HOMOLOGAR.md) |
+| Dois resultados negativos do mesmo teste | `economizar` recusou os cupons do roteiro, porque exige a página pública de cada um; a conta certa saiu por `simular-checkout`. `calibrar` não apontou nada em "fraudou" e "provou": quem barrou a acusação foi `compartilhar-descoberta` | [roteiro](HOMOLOGAR.md) |
+| ChatGPT Plus, GPT-6.2, Python 3.13.5. **Só relatado**, sem registro dos comandos | Teste feito pelo mantenedor em 24/12/2026: 6 de 6 pedidos do [roteiro](HOMOLOGAR.md) certos, com o motor rodando nos dois que pedem conta. **Ressalvas:** tudo na mesma conversa; não se verificou se as instruções do projeto persistem; o motor rodou pelo pacote anexado, não por instalação nativa | [roteiro](HOMOLOGAR.md) |
 | Clientes reais | Claude Code, Codex e Gemini CLI instalam, listam 12 skills, conectam e desinstalam | `python scripts/testar_clientes.py` |
 | Correspondência | Rascunho, aprovação em cliente MCP real, envio SMTP a um servidor deste computador, leitura de volta e registro | `tests/test_correspondencia.py` |
 | Benchmark V1, 120 casos, por auditoria externa | 118 acertos sem o plugin, 120 com ele; p = 0,50. **Meta não atingida** | [protocolo](../specs/BENCHMARK.md) |
@@ -94,7 +96,8 @@ Quem auditou é do mesmo fornecedor de modelo que ajudou a escrever o código. N
 | Quantidade de bilhetes por extração, na página da CAIXA | O auditor a comparou com a tabela oficial pelo que um buscador guardou dela, e coincide; a página não abriu direto |
 | Fala com música, ruído, várias vozes ou preços ditos depressa | Só houve leitura limpa, e poucas frases. O recurso é experimental: ouça o trecho antes de citar |
 | Certificado num site validador de Open Badges | Conferido no esquema oficial, não num site validador |
-| Claude no navegador, no computador e no celular | A skill calcula sozinha numa pasta isolada; ninguém a abriu no aplicativo |
+| Claude no celular; respostas do Claude sem ter visto o gabarito | Fora do teste feito |
+| Servidor MCP nos aplicativos | Testado em Claude Code, Codex e Gemini CLI, não nos aplicativos de conversa |
 | Carimbo de tempo na rede pública | Rede bloqueada; o ciclo foi testado com calendário local |
 | ChatGPT em conversas separadas, com instruções de projeto ou com o plugin instalado | Fora do teste feito |
 | Escolha da skill por um modelo dentro de cada aplicativo | Exige conta em cada serviço |
