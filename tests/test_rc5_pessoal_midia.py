@@ -1,5 +1,6 @@
 """Cofre pessoal, notas fiscais, carteira, leitura de mídia e padrões de tela. Dados inventados; nada sai do computador."""
 import importlib.util
+import json
 import os
 import shutil
 import stat
@@ -177,7 +178,7 @@ class Carteira(ComPasta):
         self.assertIn("apuração em 10/05/2030: procure o resultado e confira", al(date(2030, 5, 11)))
         self.assertEqual([any("costume" in a for a in al(date(2030, 5, h))) for h in (9, 10, 11)], [True, True, False])
         mudou = Contexto(self.d, hoje=date(2030, 5, 2), baixador=servidor({2030: [promo(1, nome="Outro nome", situacao="CANCELADA"), promo(2)]}))
-        P.alertas(self.d, x.base(), "2030-05-01")
+        al(date(2030, 5, 1))
         executar("descobrir", {"anos": ["2030"]} if "anos" in __import__("promoaudit.comandos", fromlist=["x"]).COMANDOS["descobrir"].params else {}, mudou)
         self.assertIn("o cadastro mudou 1 vez", str(al(date(2030, 5, 2))))
         self.assertIn("nome, situacao", str(al(date(2030, 5, 2), marcar=True)))
@@ -188,6 +189,195 @@ class Carteira(ComPasta):
 
 
 PIL = importlib.util.find_spec("PIL")
+
+
+class MidiaFina(ComPasta):
+    """Fronteiras com programas de mentira: aqui se testa o que o PromoAudit faz com a resposta deles."""
+
+    def _so(self, *nomes, modulos=()):
+        """Só estes programas e bibliotecas existem."""
+        a = mock.patch.object(shutil, "which", side_effect=lambda n, **k: "/x/" + n if n in nomes else None)
+        b = mock.patch.object(MI, "_tem", side_effect=lambda m: m in modulos)
+        a.start(), b.start(), self.addCleanup(a.stop), self.addCleanup(b.stop)
+
+    def _arquivo(self, nome, tam=1):
+        with open(self.d / nome, "wb") as f:
+            f.truncate(tam)
+        return self.d / nome
+
+    def test_recursos_um_a_um(self):
+        self.assertTrue(MI._tem("json"))
+        self.assertFalse(MI._tem("biblioteca_que_nao_existe"))
+        nada = {"texto_em_foto": None, "pdf_escaneado": False, "quadros_de_video": False, "fala": None, "comparar_fotos": False, "credenciais_c2pa": None}
+        for prog, mods, muda in (((), (), {}), (("tesseract",), ("rapidocr",), {"texto_em_foto": "tesseract"}), ((), ("rapidocr",), {"texto_em_foto": "rapidocr"}), (("pdftoppm",), (), {"pdf_escaneado": True}), ((), ("pypdfium2",), {"pdf_escaneado": True}),
+                                 (("ffmpeg",), (), {"quadros_de_video": True, "comparar_fotos": True}), ((), ("PIL",), {"comparar_fotos": True}), (("whisper-cli",), ("faster_whisper",), {"fala": "faster-whisper"}), (("whisper-cli",), (), {"fala": "whisper.cpp"}),
+                                 (("c2patool",), ("c2pa",), {"credenciais_c2pa": "c2pa"}), (("c2patool",), (), {"credenciais_c2pa": "c2patool"})):
+            with mock.patch.object(shutil, "which", side_effect=lambda n, **k: n if n in prog else None), mock.patch.object(MI, "_tem", side_effect=lambda m: m in mods):
+                self.assertEqual({k: v for k, v in MI.recursos().items() if k != "como_instalar"}, {**nada, **muda})
+
+    def test_programa_que_falha_ou_demora(self):
+        import sys
+        self.assertEqual(MI._rodar([sys.executable, "-c", "print(1)"]).strip(), b"1")
+        with self.assertRaises(MI.ErroMidia) as e:
+            MI._rodar([sys.executable, "-c", "import sys; sys.stderr.write('A' + 'b' * 200); sys.exit(1)"])
+        self.assertTrue(str(e.exception).endswith("ler: " + "b" * 200))
+        self.assertIn(Path(sys.executable).name, str(e.exception))
+        with mock.patch.object(MI, "PRAZO", .2), self.assertRaisesRegex(MI.ErroMidia, "tempo"):
+            MI._rodar([sys.executable, "-c", "import time; time.sleep(5)"])
+        self.assertEqual((MI.MB, MI.PRAZO), (1048576, 300))
+
+    def test_tetos_de_tamanho(self):
+        mb = 1048576
+        for f, nome, teto in ((MI.ocr, "a.png", 40), (MI.impressao, "b.png", 40), (MI.ocr_pdf, "a.pdf", 40), (MI.transcrever, "a.mp3", 500), (lambda a: MI.quadros(a, self.d / "q"), "a.mp4", 2000)):
+            self._arquivo(nome, teto * mb + 1)
+            with self.assertRaisesRegex(MI.ErroMidia, f"maior que {teto} MB"):
+                f(self.d / nome)
+            self._arquivo(nome, teto * mb)
+            self.assertEqual(MI._arq(self.d / nome, {".png", ".pdf", ".mp3", ".mp4"}, teto).name, nome)
+
+    def test_tesseract_palavra_a_palavra(self):
+        self._so("tesseract")
+        a = self._arquivo("a.png")
+        cab = "level page block par line word left top width height conf text".replace(" ", "\t")
+        l = lambda p, b, r, n, conf, t: f"5\t{p}\t{b}\t{r}\t{n}\t1\t0\t0\t9\t9\t{conf}\t{t}"
+        tsv = "\n".join([cab, l(1, 1, 1, 1, 95.4, "Bilhete"), l(1, 1, 1, 1, 89.4, "042046"), l(1, 1, 1, 2, 90, "7"), l(1, 1, 2, 2, 0, "zero0"), l(1, 2, 2, 2, 96, "sem"), l(1, 2, 2, 2, -1, "fora"), l(1, 2, 2, 2, 96, " "), "curta\t1", l(2, 2, 2, 2, 91, "8")])
+        for linguas, usado in (("List\npor\neng\nfra", "por+eng"), ("por", "por"), ("fra", "eng")):
+            cmds = []
+            with mock.patch.object(MI, "_rodar", side_effect=lambda c, e=None: cmds.append(c) or (linguas if "--list-langs" in c else tsv).encode()):
+                r = MI.ocr(a)
+            self.assertEqual(cmds[1][cmds[1].index("-l") + 1], usado)
+            self.assertEqual(r["leitor"], f"tesseract ({usado})")
+        self.assertEqual([(x["texto"], x["confianca"]) for x in r["linhas"]], [("Bilhete 042046", 89), ("7", 90), ("zero0", 0), ("sem", 96), ("8", 91)])
+        self.assertEqual([(x["linha"], x["texto"]) for x in r["numeros_a_conferir"]], [(1, "Bilhete 042046"), (3, "zero0")])
+        self.assertEqual(r["texto"], "Bilhete 042046\n7\nzero0\nsem\n8")
+
+    def test_rapidocr(self):
+        self._so(modulos=("rapidocr",))
+        falso = mock.MagicMock()
+        with mock.patch.dict("sys.modules", {"rapidocr": falso}):
+            for txts, scores, sai in ((("Bilhete 7", "x"), (.894, .5), [("Bilhete 7", 89), ("x", 50)]), (None, None, [])):
+                falso.RapidOCR.return_value.return_value = mock.Mock(txts=txts, scores=scores)
+                r = MI.ocr(self._arquivo("a.png"))
+                self.assertEqual(([(x["texto"], x["confianca"]) for x in r["linhas"]], r["leitor"]), (sai, "rapidocr"))
+
+    def test_ocultar(self):
+        ls = lambda: [{"texto": f"CPF {CPF} do titular", "confianca": 99}, {"texto": "regra 5", "confianca": 99}]
+        r = MI._resultado(ls(), True)
+        self.assertEqual((r["texto"], r["dados_pessoais_ocultados"]), ("CPF [oculto] do titular\nregra 5", ["CPF"]))
+        self.assertIn(CPF, MI._resultado(ls(), False)["texto"])
+
+    def test_pdf_por_paginas(self):
+        a = self._arquivo("a.pdf")
+        self._so()
+        with self.assertRaisesRegex(MI.ErroMidia, "Poppler"):
+            MI.ocr_pdf(a)
+        vistos = []
+
+        def pop(c, e=None):
+            vistos.append(c)
+            for i in (1, 2):
+                Path(str(c[-1]) + f"-{i:02d}.png").write_bytes(b"x")
+            return b""
+        self._so("pdftoppm")
+        with mock.patch.object(MI, "_rodar", side_effect=pop), mock.patch.object(MI, "ocr", side_effect=lambda f, m: {"texto": f.name, "leitor": m, "linhas": [1]}):
+            r = MI.ocr_pdf(a)
+        self.assertEqual([(x["pagina"], x["texto"], x["leitor"]) for x in r["paginas"]], [(1, "p-01.png", True), (2, "p-02.png", True)])
+        self.assertNotIn("linhas", r["paginas"][0])
+        self.assertEqual(vistos[0][vistos[0].index("-l") + 1], 10)
+        self._so(modulos=("pypdfium2",))
+        falso, escalas = mock.MagicMock(), []
+        pag = mock.MagicMock()
+        pag.render.side_effect = lambda scale: escalas.append(scale) or mock.Mock(to_pil=lambda: mock.Mock(save=lambda f: Path(f).write_bytes(b"x")))
+        falso.PdfDocument.return_value.__len__.return_value = 12
+        falso.PdfDocument.return_value.__getitem__.return_value = pag
+        with mock.patch.dict("sys.modules", {"pypdfium2": falso}), mock.patch.object(MI, "ocr", side_effect=lambda f, m: {"texto": f.name}):
+            self.assertEqual([len(MI.ocr_pdf(a, n)["paginas"]) for n in (10, 11, 12, 13)], [10, 11, 12, 12])
+        self.assertEqual(set(escalas), {200 / 72})
+
+    def test_whisper_cpp(self):
+        self._so("whisper-cli")
+        cmds = []
+
+        def roda(c, e=None):
+            cmds.append([str(x) for x in c])
+            if c[0] == "whisper-cli":
+                Path(str(c[c.index("-of") + 1]) + ".json").write_text(json.dumps({"transcription": [{"offsets": {"from": 1500, "to": 2000}, "text": " série "}]}))
+            return b""
+        with mock.patch.object(MI, "_rodar", side_effect=roda):
+            r = MI.transcrever(self._arquivo("a.ogg"), "m/x.bin")
+        self.assertEqual((r["srt"], r["leitor"], r["falas"]), ("1\n00:00:01,500 --> 00:00:02,000\nsérie\n", "whisper.cpp", 1))
+        self.assertIn("16000", cmds[0])
+        for m, i in (("a b", "pt"), ("a" * 201, "pt"), ("a", "por"), ("a", "PT")):
+            with self.assertRaisesRegex(MI.ErroMidia, "inválido"):
+                MI.transcrever(self.d / "a.ogg", m, i)
+
+    def test_tempo_da_legenda(self):
+        for s, t in ((0, "00:00:00,000"), (1.9996, "00:00:02,000"), (59.9994, "00:00:59,999"), (60, "00:01:00,000"), (3599.9999, "01:00:00,000"), (3600, "01:00:00,000"), (36061.5, "10:01:01,500")):
+            self.assertEqual(MI.srt([(s, s, "x")]), f"1\n{t} --> {t}\nx\n")
+
+    def test_limites_dos_quadros(self):
+        self._so("ffmpeg")
+        a, n = self._arquivo("a.mp4"), [0]
+        cmds = []
+        fim = mock.Mock(stderr=" ".join(f"pts_time:{i}.126" for i in range(201)).encode())
+        with mock.patch.object(MI, "_rodar", side_effect=lambda c, e=None: cmds.append(c) or [(Path(c[-1]).parent / f"quadro_{i:04d}.jpg").write_bytes(b"x") for i in (1, 2, 3)]), mock.patch.object(subprocess, "run", return_value=fim):
+            for k in ({"cada": 1}, {"cada": 600}, {"maximo": 1}, {"maximo": 300}, {}):
+                n[0] += 1
+                r = MI.quadros(a, self.d / "p" / str(n[0]), **k)
+            for k in ({"cada": 0}, {"cada": 601}, {"maximo": 0}, {"maximo": 301}):
+                with self.assertRaisesRegex(MI.ErroMidia, "600"):
+                    MI.quadros(a, self.d / "outra", **k)
+        self.assertEqual([x["perto_de_segundos"] for x in r["quadros"]], [0, 5, 10])
+        self.assertEqual((cmds[-1][cmds[-1].index("-frames:v") + 1], len(r["mudancas_de_cena_segundos"]), r["mudancas_de_cena_segundos"][1]), (60, 200, 1.13))
+
+    def test_impressao_pela_definicao(self):
+        import random
+        g = random.Random(3)
+        a = self._arquivo("a.png")
+        for _ in range(20):
+            b = bytes(g.randrange(4) for _ in range(72))
+            with mock.patch.object(MI, "_cinza", return_value=b):
+                h = MI.impressao(a)
+            bits = [b[9 * y + x] < b[9 * y + x + 1] for y in range(8) for x in range(8)]
+            self.assertEqual([(h >> i) & 1 for i in range(65)], [int(x) for x in bits] + [0])
+
+    def test_limite_da_semelhanca(self):
+        self._so("ffmpeg")
+        hs = {"a": 0, "b": 0b111, "c": 0b1111, "d": 0xFF, "e": 0x1FF, "f": 0xFFFF << 40}
+        with mock.patch.object(MI, "impressao", side_effect=lambda a: hs[Path(a).name[0]]):
+            r = MI.parecidas(["a.png", "b.png", "c.png", "d.png", "e.png", "f.png"])
+            da = {x["b"]: (x["bits_diferentes"], x["leitura"][:5]) for x in r["parecidas"] if x["a"] == "a.png"}
+            self.assertEqual(da, {"b.png": (3, "a mes"), "c.png": (4, "parec"), "d.png": (8, "parec")})
+            self.assertEqual((r["comparadas"], r["impressoes"]["d.png"]), (6, "00000000000000ff"))
+            for n, ok in ((1, False), (2, True), (500, True), (501, False)):
+                with mock.patch.object(MI, "impressao", return_value=0) if ok else self.assertRaises(MI.ErroMidia):
+                    MI.parecidas(["a"] * 1 + ["b"] * (n - 1), limite=-1)
+        self._so()
+        with self.assertRaisesRegex(MI.ErroMidia, "pip"):
+            MI.parecidas(["a", "b"])
+
+    def test_credenciais(self):
+        a = self.d / "a.jpg"
+        self._so()
+        for b, tem in ((b"nada", False), (b"xx c2pa xx", True), (b"\0" * (40 * 1048576 - 3) + b"c2pa", False), (b"\0" * (40 * 1048576 - 4) + b"c2pa", True)):
+            a.write_bytes(b)
+            r = MI.credenciais(a)
+            self.assertEqual((r["tem_marca_c2pa"], r["conferida"], "falta o programa" in r["leitura"]), (tem, False, tem))
+        cheio = {"active_manifest": "m", "manifests": {"m": {"claim_generator": "Cam", "signature_info": {"issuer": "Org", "time": "2030"}}, "outro": {}}}
+        casos = ((cheio, (True, True, [], "Cam", "Org", "2030")), ({**cheio, "validation_status": [{"code": "hash.falhou"}]}, (True, False, ["hash.falhou"], "Cam", "Org", "2030")), ({"active_manifest": "m", "manifests": {"m": {}}}, (True, True, [], None, None, None)), (None, (False, False, None, None, None, None)))
+        campos = ("tem_marca_c2pa", "conferida", "problemas", "programa", "assinado_por", "assinado_em")
+        for d, sai in casos:
+            self._so("c2patool")
+            with mock.patch.object(MI, "_rodar", side_effect=[json.dumps(d).encode()] if d else MI.ErroMidia("x")):
+                r = MI.credenciais(a)
+            self.assertEqual(tuple(r.get(c) for c in campos), sai)
+            self._so(modulos=("c2pa",))
+            falso = mock.MagicMock()
+            falso.Reader.side_effect = (lambda ext, f: mock.Mock(json=lambda: json.dumps(d))) if d else ValueError
+            with mock.patch.dict("sys.modules", {"c2pa": falso}):
+                r = MI.credenciais(a)
+            self.assertEqual(tuple(r.get(c) for c in campos), sai)
+            self.assertEqual(falso.Reader.call_args[0][0], "jpg")
 
 
 class Midia(ComPasta):

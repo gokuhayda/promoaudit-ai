@@ -136,7 +136,9 @@ def transcrever(caminho, modelo="small", idioma="pt"):
 
 
 def srt(fs):
-    h = lambda s: f"{int(s) // 3600:02d}:{int(s) // 60 % 60:02d}:{int(s) % 60:02d},{int(round(s * 1000)) % 1000:03d}"
+    def h(s):
+        ms = round(s * 1000)  # tudo em milésimos: 1,9996 s é 2,000, e não 1,000
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
     return "\n".join(f"{i}\n{h(a)} --> {h(b)}\n{t}\n" for i, (a, b, t) in enumerate(fs, 1))
 
 
