@@ -36,6 +36,15 @@ class Guardado(unittest.TestCase):
     def test_estatistica(self):
         self._grupo("estatistica")
 
+    def test_inferencia(self):
+        self._grupo("inferencia")
+
+    def test_telas(self):
+        self._grupo("telas")
+
+    def test_percurso(self):
+        self._grupo("percurso")
+
 
 class Definicao(unittest.TestCase):
     def test_metricas_pela_definicao(self):

@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 
 from . import linguagem
 
-VALOR = re.compile(r"R\$\s*(\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2}|\d+)")
+VALOR = re.compile(r"R\$\s*(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:,\d{2})?)(?![\d.,]*\d)")
 CATEGORIAS = {"pre_marcado": ("ação forçada ou omissão", "opção paga já vem marcada", "pode haver marca que a própria pessoa fez, ou cadastro antigo"), "custo_no_fim": ("preço revelado aos poucos", "custo que não aparece no anúncio aparece no carrinho", "frete depende do CEP; o anúncio pode avisar em letra pequena"),
               "urgencia": ("urgência", "contador ou prazo que recomeça", "o relógio pode ser do dia, com renovação anunciada"), "escassez": ("escassez", "aviso de poucas unidades que não muda", "o estoque pode mesmo não ter mudado"), "vergonha": ("pressão", "botão de recusa com texto que constrange", "pode ser só humor da marca"),
               "assinatura": ("cancelamento difícil", "renovação automática citada longe do botão", "a informação pode estar também no resumo"), "prova_social": ("prova social", "número de pessoas vendo ou comprando", "o contador pode ser real")}

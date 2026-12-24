@@ -3,7 +3,7 @@
 Tudo aqui devolve número só quando a pessoa declara a suposição que o sustenta. Nada mede intenção.
 """
 from itertools import product
-from math import inf, log2, prod
+from math import log2, prod
 
 from . import regras
 
@@ -83,7 +83,7 @@ def rivais(hipoteses, evidencias, prioris=None):
             raise ErroInferencia(f"{n}: dê, para cada hipótese, a chance (0 a 1) de ver esta evidência se ela for verdadeira")
         m = max(float(x) for x in v.values())
         linhas.append({"evidencia": n, "compatibilidade": {h: "contradiz" if float(v[h]) == 0 else "inconsistente" if float(v[h]) < .2 * m else "fraca" if float(v[h]) < .5 * m else "consistente" for h in hs},
-                       "separa": m / min(float(x) for x in v.values()) if min(float(x) for x in v.values()) else inf, "diagnostica": min(float(x) for x in v.values()) < .5 * m, "chances": {h: float(v[h]) for h in hs}})
+                       "separa": m / min(float(x) for x in v.values()) if min(float(x) for x in v.values()) else None, "diagnostica": min(float(x) for x in v.values()) < .5 * m, "chances": {h: float(v[h]) for h in hs}})
     ps = {"iguais": {h: 1 / len(hs) for h in hs}, **({"suas": _dist(prioris, "prioris")} if prioris else {})}
     if prioris and set(ps["suas"]) != set(hs):
         raise ErroInferencia("as prioris devem citar as mesmas hipóteses")

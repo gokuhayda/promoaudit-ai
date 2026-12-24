@@ -10,7 +10,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "plugin/skills/promoaudit/scripts"))
-from promoaudit import estatistica as E, logica_comercial as L, mecanismo as M, metodo as T, ofertas as O, precos as P  # noqa: E402
+from promoaudit import estatistica as E, inferencia as I, jogo as J, logica_comercial as L, mecanismo as M, metodo as T, ofertas as O, padroes as PA, precos as P  # noqa: E402
 
 ARQ = Path(__file__).parent / "dados/congelado.json"
 D = lambda *x: [{"premio": a, "posicao": b} for a, b in x]
@@ -203,6 +203,75 @@ def estatistica():
     yield "bayes", tenta(E.bayes_sensibilidade, {"a": .9, "b": .1, "c": 0}, {"igual": {"a": 1 / 3, "b": 1 / 3, "c": 1 / 3}, "cetica": {"a": .01, "b": .98, "c": .01}})
 
 
+def inferencia():
+    ev = {"ata": {"custo": 2, "resultados": {"s": {"a": .9, "b": .2, "c": .5}, "n": {"a": .1, "b": .8, "c": .5}}}, "total": {"resultados": {"s": {"a": .3, "b": .3, "c": .9}, "n": {"a": .7, "b": .7, "c": .1}}}, "nada": {"custo": .5, "resultados": {"s": {"a": .4, "b": .4, "c": .4}, "n": {"a": .6, "b": .6, "c": .6}}}, "certeza": {"custo": 9, "resultados": {"x": {"a": 1, "b": 0, "c": 0}, "y": {"a": 0, "b": 1, "c": 0}, "z": {"a": 0, "b": 0, "c": 1}, "nunca": {"a": 0, "b": 0, "c": 0}}}}
+    for pr in ({"a": .5, "b": .3, "c": .2}, {"a": 1 / 3, "b": 1 / 3, "c": 1 / 3}, {"a": 0, "b": .5, "c": .5}):
+        yield f"ganho {list(pr.values())}", I.ganho(pr, ev)
+    yield "ganho um só", I.ganho({"a": .5, "b": .3, "c": .2}, {"ata": ev["ata"]})
+    yield "ganho dois", I.ganho({"a": .9, "b": .1}, {n: {"custo": k, "resultados": {"s": {"a": x, "b": y}, "n": {"a": 1 - x, "b": 1 - y}}} for n, k, x, y in (("p", 1, .9, .2), ("q", 1.5, .99, .5))})
+    for pr in ({"a": 1}, {"a": .6, "b": .5}, {"a": 1.2, "b": -.2}, {"a": .5, "b": .4999}, {}):
+        yield f"prioris {pr}", tenta(I.ganho, pr, {})
+    for nome, e in (("custo zero", {"custo": 0, "resultados": {"s": {"a": 1, "b": 1}, "n": {"a": 0, "b": 0}}}), ("um resultado", {"resultados": {"s": {"a": 1, "b": 1}}}), ("fora de zero a um", {"resultados": {"s": {"a": 1.5, "b": 1}, "n": {"a": -.5, "b": 0}}}), ("hipótese a mais", {"resultados": {"s": {"a": 1, "b": 1, "c": 1}, "n": {"a": 0, "b": 0, "c": 0}}})):
+        yield f"evidência {nome}", tenta(I.ganho, {"a": .5, "b": .5}, {"x": e})
+    e2 = {"um": {"a": 1, "b": .5, "c": .2}, "dois": {"a": .1, "b": .049, "c": .02}, "três": {"a": .3, "b": .3, "c": .3}, "quatro": {"a": .4, "b": .9, "c": .08}}
+    for nome, h, x, pr in (("três", "abc", e2, None), ("com prioris", "abc", e2, {"a": .1, "b": .2, "c": .7}), ("zero", "abc", {**e2, "cinco": {"a": 0, "b": .5, "c": 1}}, None), ("todas caem", "ab", {"p": {"a": 0, "b": 1}, "q": {"a": 1, "b": 0}}, None), ("forte", "ab", {"p": {"a": .9, "b": .01}}, None), ("duas fortes", "ab", {"p": {"a": .9, "b": .3}, "q": {"a": .1, "b": .4}}, None),
+                           ("priori de outra", "ab", {"p": {"a": .9, "b": .3}}, {"a": .5, "x": .5}), ("falta hipótese", "abc", {"p": {"a": .9, "b": .3}}, None), ("fora", "ab", {"p": {"a": 1.1, "b": .3}}, None)):
+        yield f"rivais {nome}", tenta(I.rivais, list(h), x, pr)
+    for a in (([], 3, 0, 1), ([1, 2, 3], 0, 1, 3), ([2], 5, 2, 9), ([.5], 1, .5, .5), ([], 0, 0, 1), ([1], -1, 0, 1), ([1], 1, 2, 1), ([5], 1, 0, 4), ([0, 4], 2, 0, 4)):
+        yield f"media {a}", tenta(I.limites_media, *a)
+    for a in ((10, [3], 1, 1), (10, [3], 1, 10), (10, [3, 4], 2, 4), (10, [0, 9], 3, 5), (10, [2, 5, 7], 4, 6), (10, [2, 5, 7], 3, 5), (10, list(range(10)), 10, 10), (10, [3], 2, 3, "alternado"), (10, [3], 2, 3, "superior", False)):
+        yield f"chance {a}", tenta(I.limites_da_chance, *a)
+    g = random.Random(4)
+    for nome, r in (("resto", um(29, [(1, 2), (2, 2)], "subtrair_ate_caber")), ("a partir de um", um(30, [(1, 1), (2, 1)], "somar_ou_subtrair_ate_caber", 1)), ("cinco finais", um(99999, [(i, 1) for i in range(1, 6)])), ("ao contrário", um(999, [(3, 2), (2, 2), (1, 2)])), ("mesmo bilhete", um(9999, [(2, p) for p in (4, 3, 2, 1)])), ("duas partes", regra(25, 3, None))):
+        for k in (1, 2, 3):
+            cs = []
+            for _ in range(k):
+                bs = [f"{g.randrange(90000):05d}" for _ in range(5)]
+                cs.append({"bilhetes": bs, "publicado": I.regras.apurar(r, bs)["numero"]})
+            x = tenta(I.regra_provavel, r, cs, 3)
+            yield f"regra provável {nome} {k}", x
+            perto = {"componentes": [{**c, "digitos": c["digitos"][::-1]} for c in r["componentes"]]}
+            yield f"regra provável invertida {nome} {k}", tenta(I.regra_provavel, perto, cs, 2)
+    yield "regra provável sem caso", tenta(I.regra_provavel, um(9, [(1, 1)]), [])
+    yield "regra provável impossível", I.regra_provavel(um(9, [(1, 1)]), [{"bilhetes": ["11111"] * 5, "publicado": "2"}])
+
+
+def telas():
+    pg = lambda tipo, h, **k: {"tipo": tipo, "html": h, **k}
+    ex = lambda *ps: tenta(PA.examinar, list(ps))
+    for nome, h in (("rótulo em volta", "<label><input type=checkbox checked> Seguro R$ 9,90</label>"), ("rótulo por id", "<label for=a>Garantia</label><p>x</p><p>y</p><p>z</p><p>w</p><input type=checkbox id=a checked>"), ("texto ao lado", "<input type=checkbox checked><span>Doação de R$ 1,00</span>"), ("opção única", "<label><input type=radio checked> Seguro R$ 9,90</label>"), ("texto comum", "<input type=text checked><label>Seguro</label>"),
+                    ("sem marca", "<label><input type=checkbox> Seguro R$ 9,90</label>"), ("custo zero", "<label><input type=checkbox checked> Embalagem R$ 0,00</label>"), ("longo", f"<label><input type=checkbox checked> Seguro {'x' * 300} R$ 9,90</label>"), ("script", "<script>var a='Seguro';</script><style>.a{}</style><p>oi</p><noscript>37 pessoas vendo</noscript><p>12 clientes compraram</p>"), ("botões", "<button>Não quero economizar</button><a href=x>Prefiro perder a oferta</a><button>Não, obrigado</button><button>Não preciso de desconto</button><button>Comprar</button>"),
+                    ("renovação curta", "<p>Renovação automática</p>"), ("renovação 200", "<p>" + "a" * 178 + " renovação automática</p>"), ("renovação 201", "<p>" + "a" * 180 + " renovação automática</p>")):
+        yield f"tela {nome}", ex(pg("carrinho", h))
+    dia = lambda d, h: pg("produto", h, visto_em=d, nome=f"visita {d}")
+    for nome, a, b in (("igual", "<p>Restam 3 unidades</p>", "<p>Restam 3 unidades</p>"), ("muda", "<p>Restam 3 unidades</p>", "<p>Restam 2 unidades</p>"), ("relógio", "<p>Termina em 01:22:33</p>", "<p>Termina em 05:00:09</p>"), ("horas", "<p>Acaba em 5 horas</p>", "<p>Acaba em 3 horas</p>")):
+        yield f"visitas {nome}", ex(dia("2030-01-01T10:00", a), dia("2030-01-02T09:00", b))
+        yield f"mesmo dia {nome}", ex(dia("2030-01-01T10:00", a), dia("2030-01-01T19:00", b))
+    an = "<p>Tênis</p><p>De R$ 1.200 por R$ 999,90</p>"
+    for nome, h in (("taxa", "<p>Taxa de serviço: R$ 10,00</p><p>Total: R$ 1.009,90</p>"), ("valor na linha de baixo", "<p>Entrega</p><p>R$ 30,00</p><p>Subtotal</p><p>R$ 999,90</p><p>Total</p><p>R$ 1.029,90</p>"), ("entrega sem valor", "<p>Entrega</p><p>em 3 dias</p>"), ("taxa zero", "<p>Taxa R$ 0,00</p><p>Total de itens: 3</p>"), ("entrega no fim", "<p>Entrega</p>"), ("dois totais", "<p>Total R$ 1.000,00</p><p>Total com desconto R$ 950,00</p>")):
+        yield f"fim {nome}", ex(pg("anuncio", an), pg("checkout", h))
+        yield f"fim avisado {nome}", ex(pg("anuncio", an + "<p>Mais entrega e taxa</p>"), pg("checkout", h))
+    yield "vinte páginas", len(ex(*[pg("anuncio", "<p>a</p>")] * 20)["nao_apareceu"])
+    for n, ps in (("vinte e uma", [pg("anuncio", "a")] * 21), ("nenhuma", []), ("tipo", [pg("x", "a")]), ("sem html", [{"tipo": "anuncio"}])):
+        yield f"recusa {n}", ex(*ps)
+
+
+def percurso():
+    ds = [("regular", 4), ("ambiguo", 3), ("sem_dados", 2), ("divergente", 5)]
+    ev, k = [], 0
+    for c, n in ds:
+        for _ in range(n):
+            k += 1
+            ev.append({"tipo": "desafio", "id": f"{k:02d}", "conclusao": c})
+            r = J.resumo(ev)
+            yield f"depois de {k} desafios", [r["pontos"], r["nivel"]["numero"], r["faltam_para_o_proximo"], [[x["id"] for x in r[y]] for y in ("medalhas", "figurinhas", "trofeus", "ocultas")]]
+    for i in range(1, 13):
+        ev.append({"tipo": "ovo", "id": f"OVO-{i:02d}"})
+        r = J.resumo(ev)
+        yield f"depois do ovo {i}", [r["pontos"], r["nivel"]["numero"], r["faltam_para_o_proximo"], [[x["id"] for x in r[y]] for y in ("medalhas", "figurinhas", "ocultas")]]
+    yield "contagem", [r["contagem"], r["feitos"]]
+
+
 FIXOS = {"significado", "limite", "como_ler", "nota", "nao_significa", "explicacoes_a_testar", "criterios", "como_usar"}  # texto que não muda com a entrada
 
 
@@ -214,14 +283,14 @@ def _arruma(o):
     return [_arruma(x) for x in o] if isinstance(o, (list, tuple)) else o
 
 
-GRUPOS = {"mecanismo": mecanismo, "fontes": fontes, "comercio": comercio, "cupons": cupons, "estatistica": estatistica}
+GRUPOS = {"mecanismo": mecanismo, "fontes": fontes, "comercio": comercio, "cupons": cupons, "estatistica": estatistica, "inferencia": inferencia, "telas": telas, "percurso": percurso}
 
 
 def medir(grupo):
     r = {}
     for k, v in GRUPOS[grupo]():
         assert k not in r, k
-        r[k] = json.loads(json.dumps(_arruma(v), ensure_ascii=False))
+        r[k] = json.loads(json.dumps(_arruma(v), ensure_ascii=False, allow_nan=False))  # Infinity e NaN quebram quem lê JSON
     return r
 
 

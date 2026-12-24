@@ -42,6 +42,45 @@ class Federal(unittest.TestCase):
                 w, t = F.chance(r, n, {"cupom": v})
                 self.assertEqual(Fraction(w, t), Fraction(real[regras.formatar(r, {"cupom": v})], sum(real.values())))
 
+    def test_todas_as_medidas_pela_definicao(self):
+        """Refaz cada campo a partir de todos os bilhetes, com faixa que não começa em zero, ajuste nos dois sentidos e extração sem resultado."""
+        g, vistos = random.Random(17), Counter()
+        for _ in range(30):
+            lo, n = g.choice((0, 1, 4)), g.choice((23, 50, 87, 100))
+            hi = lo + g.randint(2, 40)
+            aj = g.choice(("nenhum", "subtrair_ate_caber", "somar_ou_subtrair_ate_caber"))
+            cs = [{"nome": "serie", "faixa": [lo, hi], "ajuste": aj, "digitos": D((1, 2), (1, 1))}] + ([{"nome": "cupom", "faixa": [0, 9], "digitos": D((g.randint(1, 2), 1))}] if g.random() < .6 else [])
+            r, q, sem = {"componentes": cs}, Counter(), 0
+            dois = any(d["premio"] == 2 for c in cs for d in c["digitos"])
+            for a in range(1, n + 1):
+                for b in range(1, n + 1) if dois else (1,):
+                    try:
+                        q[regras.apurar(r, [f"{a:06d}", f"{b:06d}"])["numero"]] += 1
+                    except regras.ErroRegra:
+                        sem += 1
+            if not q:
+                continue
+            x, u = F.emissao(r, n), regras.tamanho_universo(r)
+            s, tot, dentro = x["com_a_emissao"], n ** (1 + dois), sum(q.values())
+            pesos = Counter(q.values()) + Counter({0: u - len(q)})
+            self.assertEqual((s["universo"], s["nunca_saem"]), (u, u - len(q)))
+            for k, v in (("parte_que_nunca_sai", (u - len(q)) / u), ("maior_sobre_menor", max(q.values()) / min(q.values())), ("distancia_da_uniforme", sum(c * abs(w / dentro - 1 / u) for w, c in pesos.items()) / 2),
+                         ("chance_maior", max(q.values()) / tot), ("chance_menor", min(q.values()) / tot), ("chance_se_uniforme", 1 / u), ("extracoes_sem_resultado", sem / tot)):
+                self.assertAlmostEqual(s[k], v, msg=(k, r, n))
+            self.assertEqual([(round(f["chance"] * tot), f["numeros"]) for f in s["faixas_de_chance"]], sorted(pesos.items(), reverse=True)[:12])
+            self.assertEqual(len(s["exemplos_que_nunca_saem"]) > 0, u > len(q))
+            for e in s["exemplos_que_nunca_saem"]:
+                if len(cs) == 1:
+                    self.assertEqual(q[e.split()[-1]], 0)
+                    self.assertTrue(lo <= int(e.split()[-1]) <= hi)
+            vistos.update(sem=sem > 0, nunca=u > len(q), dois=dois, muda=x["a_emissao_muda_a_conta"], igual=not x["a_emissao_muda_a_conta"])
+        self.assertTrue(all(vistos[k] for k in ("sem", "nunca", "dois", "muda", "igual")), vistos)
+
+    def test_limites_de_bilhetes(self):
+        r = UM([0, 9], D((1, 1)))
+        self.assertEqual(F.chance(r, 1, {"cupom": 1}), (1, 1))
+        self.assertEqual(F.chance(r, 100000, {"cupom": 1}), (10000, 100000))
+
     def test_faixa_que_nao_comeca_em_zero_e_componentes_ligados(self):
         r = {"componentes": [{"nome": "serie", "faixa": [3, 9], "digitos": D((1, 2)), "ajuste": "somar_ou_subtrair_ate_caber"}, {"nome": "cupom", "faixa": [0, 9], "digitos": D((1, 1))}]}
         real = bruta(r, 83)
@@ -89,6 +128,9 @@ class Federal(unittest.TestCase):
         x = F.dia("2026-12-23")
         self.assertEqual((x["emissao_provavel"]["tipo"], x["emissao_provavel"]["bilhetes"]), ("natal", 85000))
         self.assertEqual(F.dia("2026-08-05")["emissao_provavel"]["bilhetes"], 92000)
+        outros = lambda d: {e["tipo"] for e in F.dia(d)["tambem_pode_ser"]}
+        self.assertEqual([outros(d) for d in ("2026-08-05", "2026-08-09", "2026-12-06", "2026-12-02", "2026-12-23", "2026-08-06")], [set(), {"enricou"}, {"enricou", "natal"}, {"natal"}, set(), set()])
+        self.assertIsNone(F.dia("2026-08-06")["emissao_provavel"])
         self.assertIsNone(F.dia("2020-08-05")["emissao_provavel"])  # antes do que foi conferido, não se supõe
 
     def test_dados_tem_fonte_e_data(self):

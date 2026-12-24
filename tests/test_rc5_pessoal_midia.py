@@ -235,6 +235,10 @@ class Padroes(ComPasta):
             with self.assertRaises(PA.ErroPadroes):
                 PA.examinar(ps)
 
+    def test_valor_escrito_sem_centavos(self):
+        for t, v in (("R$ 1.200", ["1200"]), ("R$1.234,56", ["1234.56"]), ("R$ 10", ["10"]), ("R$ 1.200.", ["1200"]), ("R$ 5,00, frete", ["5.00"]), ("R$ 1234,5", []), ("de R$ 90 por R$ 80,10", ["90", "80.10"])):
+            self.assertEqual([str(PA._dec(x)) for x in PA.VALOR.findall(t)], v, t)
+
     def test_pelo_comando(self):
         (self.d / "a.html").write_text("<p>Tênis R$ 100,00</p>", encoding="utf-8")
         (self.d / "b.html").write_text("<p>Taxa de entrega R$ 9,00</p><p>Total R$ 109,00</p>", encoding="utf-8")
