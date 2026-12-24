@@ -6,7 +6,7 @@
 | Carimbo de tempo em rede pública | Testado só com calendário de teste | Uma prova real, confirmada no Bitcoin |
 | Piloto com promoções reais | Protocolo congelado; parte sintética feita | Coletar a amostra e uma segunda pessoa para conferir |
 | Revisão jurídica | Não feita | Advogado revisar políticas e minutas |
-| Claude no navegador e no celular, ChatGPT, Antigravity, Cursor | Não homologados. Receitas prontas; o motor foi testado só com a pasta da skill | Alguém com conta testar e relatar |
+| Claude no navegador e no celular, Antigravity, Cursor; plugin instalado no ChatGPT | Não homologados. No ChatGPT Plus, passou com o pacote anexado | Alguém com conta testar e relatar |
 | Envio por Gmail, Outlook e outros | Fluxo pronto e testado com SMTP em servidor local; nenhuma integração homologada | Um envio real, autorizado pelo dono da conta, lido de volta |
 | Fala em vídeo e áudio | Experimental: cerca de 10% de palavras erradas em leitura limpa, sem medida em propaganda real | Áudios reais, com autorização |
 | Certificado em site validador de Open Badges | Conferido por fora no esquema oficial | Passar num site validador público |

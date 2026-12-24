@@ -15,6 +15,7 @@ Versão 1.0.0, em 24/12/2026. Linux, salvo onde a linha diz outra coisa. Para re
 | Investigação adaptativa | Ver abaixo | `python -m harness.investigacao` |
 | Site em navegador real | 2.256 verificações, 11 páginas, 2 idiomas, sem violação automática de acessibilidade | `python scripts/testar_portal.py --axe ...` |
 | Instalação limpa | Pacote e código-fonte instalam sem outra biblioteca; a bateria roda a partir do pacote-fonte | `python scripts/testar_artefatos.py` |
+| ChatGPT Plus, GPT-6.2, Python 3.13.5 | Teste feito e relatado pelo mantenedor em 24/12/2026: 6 de 6 pedidos do [roteiro](HOMOLOGAR.md) certos, com o motor rodando nos dois que pedem conta. **Ressalvas:** tudo na mesma conversa; não se verificou se as instruções do projeto persistem; o motor rodou pelo pacote anexado, não por instalação nativa | [roteiro](HOMOLOGAR.md) |
 | Clientes reais | Claude Code, Codex e Gemini CLI instalam, listam 12 skills, conectam e desinstalam | `python scripts/testar_clientes.py` |
 | Correspondência | Rascunho, aprovação em cliente MCP real, envio SMTP a um servidor deste computador, leitura de volta e registro | `tests/test_correspondencia.py` |
 | Benchmark V1, 120 casos, por auditoria externa | 118 acertos sem o plugin, 120 com ele; p = 0,50. **Meta não atingida** | [protocolo](../specs/BENCHMARK.md) |
@@ -95,6 +96,7 @@ Quem auditou é do mesmo fornecedor de modelo que ajudou a escrever o código. N
 | Certificado num site validador de Open Badges | Conferido no esquema oficial, não num site validador |
 | Claude no navegador, no computador e no celular | A skill calcula sozinha numa pasta isolada; ninguém a abriu no aplicativo |
 | Carimbo de tempo na rede pública | Rede bloqueada; o ciclo foi testado com calendário local |
+| ChatGPT em conversas separadas, com instruções de projeto ou com o plugin instalado | Fora do teste feito |
 | Escolha da skill por um modelo dentro de cada aplicativo | Exige conta em cada serviço |
 | Envio por Gmail, Outlook ou outro serviço | Exige autorização do dono da conta |
 | Antigravity | O comando `agy` não está disponível; os arquivos seguem a documentação |

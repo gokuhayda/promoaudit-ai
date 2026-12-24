@@ -42,4 +42,4 @@ Requisito, onde está, como se confere e o resultado na versão 1.0.0. Os testes
 | C15 | Foto, PDF escaneado, vídeo e fala | `midia.py` | `test_rc5_pessoal_midia` | PASSA em foto, PDF e quadros; fala é EXPERIMENTAL, com cerca de 10% de palavras erradas em leitura limpa |
 | C16 | Padrões comerciais de tela | `padroes.py` | `test_rc5_pessoal_midia` | PASSA em páginas inventadas |
 | C17 | Quest, certificado, academia e mural | `jogo.py`, `certificado.py`, `portal/js/quest.js` | `test_rc5_quest`, `scripts/testar_portal.py` | PASSA; certificado conferido por fora no esquema oficial |
-| C18 | Marca, demonstração e guias | `marca/`, `docs/guias/` | `test_rc5_quest`, `scripts/gerar_marca.py conferir` | PASSA; telas dos aplicativos faltam, porque ninguém os abriu |
+| C18 | Marca, demonstração e guias | `marca/`, `docs/guias/` | `test_rc5_quest`, `scripts/gerar_marca.py conferir` | PASSA; faltam telas dos aplicativos |
